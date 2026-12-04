@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.">
+  <meta name="theme-color" content="#10172b">
+  <title>Multimodal microscopy · Rafael Proença</title>
+  <link rel="canonical" href="https://rafallex.github.io/microscopy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rafallex.github.io/microscopy.html">
+  <meta property="og:title" content="Multimodal microscopy · Rafael Proença">
+  <meta property="og:description" content="How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rafael Proença, computer vision and applied ML, beside a synthetic fluorescence microscopy field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home"><span class="monogram" aria-hidden="true">RP</span> Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#research">Research</a><a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="quiet-link header-github" href="https://github.com/rafallex">GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#work">Back to selected work</a>
+        <p class="eyebrow">Computer vision · Uppsala University</p>
+        <h1 id="case-title">Multimodal microscopy</h1>
+        <p class="case-deck">I used paired brightfield and fluorescence images to classify individual oral cells and measured how adding soft labels changed performance on a Kaggle benchmark.</p>
+        <dl class="case-facts">
+          <div><dt>Public leaderboard ROC AUC</dt><dd>0.8236</dd></div>
+          <div><dt>Gain over v19 baseline</dt><dd>+0.0781</dd></div>
+          <div><dt>Patients with labeled training data</dt><dd>12</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Case study and materials">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>Training with two views</h2>
+          <p>Each cell had paired 128 × 128 grayscale images. I encoded brightfield and fluorescence in separate EfficientNet-B0 branches, then joined their features for classification. The supervised recipe used a patient-level auxiliary loss and adapted batch-normalization statistics to account for differences across patients.</p>
+
+          <h2>What changed the score</h2>
+          <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
+          <figure class="case-figure">
+            <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
+            <figcaption>Public leaderboard ROC AUC across four model versions. <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/presentation/figures/lb_progression.png">Source figure</a></figcaption>
+          </figure>
+
+          <h2>What the evaluation measured</h2>
+          <p>Kaggle assigned different patients to the labeled training set and test set. The distillation recipe used unlabeled images from those test patients, making the result transductive. The reported gain applies to the public leaderboard and compares full recipes that differed in other settings as well as how they used pseudo-labels.</p>
+
+          <h2>Run the final recipe</h2>
+          <ol>
+            <li>Import the <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/notebooks/improvedv46_source.ipynb">v46 notebook</a> into Kaggle and attach the <a href="https://www.kaggle.com/competitions/multimodal-cancer-classification-challenge-2026">competition data</a>.</li>
+            <li>Attach the <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/results/v44/submission_seed1.csv">v44 seed 1 teacher predictions</a> in a dataset named <code>submissionv44</code>, with the file named <code>submission.csv</code>.</li>
+            <li>Enable two T4 GPUs and run all cells. Check the log for loaded pseudo-labels. A missing teacher file triggers a warning and the notebook continues with labeled data alone.</li>
+          </ol>
+        </article>
+        <aside class="case-aside" aria-label="Microscopy project links">
+          <h2>Project materials</h2>
+          <ul>
+            <li><a href="https://github.com/rafallex/multimodal-microscopy-distillation">Source repository</a></li>
+            <li><a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/LB_HISTORY.md">Experiment log</a></li>
+            <li><a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/overleaf-report/report.tex">Methodology report</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <div class="frame"><a href="index.html#work">Back to selected work</a><a href="furhat.html">Emotion-aware Furhat tutor</a></div>
+  </footer>
+</body>
+</html>

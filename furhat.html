@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.">
+  <meta name="theme-color" content="#10172b">
+  <title>Emotion-aware Furhat tutor · Rafael Proença</title>
+  <link rel="canonical" href="https://rafallex.github.io/furhat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rafallex.github.io/furhat.html">
+  <meta property="og:title" content="Emotion-aware Furhat tutor · Rafael Proença">
+  <meta property="og:description" content="How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rafael Proença, computer vision and applied ML, beside a synthetic fluorescence microscopy field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html#top" aria-label="Rafael Proença, home"><span class="monogram" aria-hidden="true">RP</span> Rafael Proença</a>
+      <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#contact">Contact</a></nav>
+      <a class="quiet-link header-github" href="https://github.com/rafallex">GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#work">Back to selected work</a>
+        <p class="eyebrow">ROBOTICS &amp; COMPUTER VISION</p>
+        <h1 id="case-title">Emotion-aware Furhat tutor</h1>
+        <p class="case-deck">A study tutor that uses facial-expression predictions to adjust how it speaks and gestures.</p>
+        <dl class="case-facts">
+          <div><dt>My contribution</dt><dd>Vision model and API</dd></div>
+          <div><dt>Test-set macro F1</dt><dd>0.93</dd></div>
+          <div><dt>RAF-DB test subset</dt><dd>2,154 images</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Case study">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>How the system fits together</h2>
+          <p>I fine-tuned the ViT-Base classifier and built the FastAPI service for this Uppsala University group project. My team built the conversation logic and robot integration together.</p>
+          <ol class="case-flow">
+            <li><strong>Capture.</strong> A background worker reads webcam frames and crops the largest detected face.</li>
+            <li><strong>Classify.</strong> ViT-Base predicts one of four labels. FastAPI exposes the latest label and confidence through <code>GET /mood</code>.</li>
+            <li><strong>Respond.</strong> The dialogue controller reads the prediction each turn and asks Gemini for a reply and a gesture. A missing face or a failed API call triggers the neutral response style.</li>
+          </ol>
+          <h2>What the evaluation showed</h2>
+          <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Test accuracy rose from 0.76 in the earlier run to 0.96 in the two-stage run, which also used a longer schedule.</p>
+          <figure class="case-figure">
+            <img src="assets/furhat-confusion.png" width="800" height="600" alt="Confusion matrix for angry, happy, neutral, and sad on the 2,154-image test subset. Sad had the lowest recall at 0.83." decoding="async">
+            <figcaption>The happy class accounts for 1,185 of 2,154 test images. Sad had the lowest recall at 0.83. <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/classification_report.txt">Classification report</a></figcaption>
+          </figure>
+          <p>The scores measure agreement with four annotated facial-expression classes in RAF-DB. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
+        </article>
+        <aside class="case-aside" aria-label="Project resources">
+          <h2>Explore the project</h2>
+          <p>The end-to-end demo uses a physical or virtual Furhat robot, a webcam, a Gemini API key, and a locally trained checkpoint. The notebook and evaluation artifacts are public.</p>
+          <ul>
+            <li><a href="https://github.com/rafallex/furhat-emotion-tutor">Project repository</a></li>
+            <li><a href="https://github.com/rafallex/furhat-emotion-tutor#running-it">Setup instructions</a></li>
+            <li><a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/facial-emotion-recognition-raf-db.ipynb">Training notebook</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <div class="frame"><a href="index.html#work">Selected work</a><a href="football.html">Football pass danger</a></div>
+  </footer>
+</body>
+</html>
