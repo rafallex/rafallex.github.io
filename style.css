@@ -5,8 +5,9 @@
   --ink: #1b2a25;
   --muted: #4a5b54;
   --accent: #185345;
+  --accent-hover: #123f35;
   --line: #d3ded7;
-  --field-line: #8c9f96;
+  --field-line: #71867b;
   --frame: 70rem;
   --body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: Georgia, "Times New Roman", serif;
@@ -120,6 +121,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .bar nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   color: var(--muted);
   text-decoration: none;
 }
@@ -129,12 +133,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   text-decoration: underline;
 }
 
+.intro {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, var(--paper) 48%, var(--panel));
+}
+
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(13rem, 15.5rem);
-  gap: 2rem clamp(2rem, 6vw, 5.5rem);
-  align-items: end;
-  padding-block: clamp(3.75rem, 8vw, 6.5rem) clamp(3.5rem, 7vw, 5.1rem);
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 16.5rem);
+  gap: 1.65rem clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+  padding-block: clamp(2.75rem, 5.1vw, 4.5rem);
 }
 
 .lede {
@@ -152,9 +161,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 1.05rem;
 }
 
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: .5rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .profile-note {
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--field-line);
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
   color: var(--muted);
 }
 
@@ -177,8 +207,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-top: 1px solid var(--line);
 }
 
-#work > h2 {
-  margin-bottom: .65rem;
+.selected-work {
+  border-top: 0;
+}
+
+.selected-work > h2 {
+  margin-bottom: .85rem;
+}
+
+.selected-work .work-row:first-of-type {
+  padding-top: 1.35rem;
 }
 
 .work-row {
@@ -220,7 +258,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .work-copy .work-result {
   margin-top: 1rem;
+  padding-left: .8rem;
+  border-left: 2px solid var(--field-line);
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .work-links {
@@ -233,14 +274,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   place-items: center;
   padding: clamp(.55rem, 2vw, 1.1rem);
   border: 1px solid var(--line);
+  border-radius: 4px;
   background: white;
 }
 
-.work-image img {
+.work-image picture, .work-image img {
   display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
+}
+
+.work-image img {
   object-fit: contain;
 }
 
@@ -264,7 +309,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .project-tools {
-  margin: 1.45rem 0 .85rem;
+  margin-top: 1.35rem;
+  padding: .85rem 1rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
 }
 
 .project-controls {
@@ -285,7 +334,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .project-controls input, .project-controls select {
   width: 100%;
   min-inline-size: 0;
-  min-height: 2.65rem;
+  min-height: 2.75rem;
   padding: .42rem .65rem;
   border: 1px solid var(--field-line);
   border-radius: 3px;
@@ -307,7 +356,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .reset-filters {
-  min-height: 2.65rem;
+  min-height: 2.75rem;
   padding: .42rem .75rem;
   border: 1px solid var(--field-line);
   border-radius: 3px;
@@ -543,13 +592,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin: 1.25rem 0 1.5rem;
 }
 
-.case-figure > img {
+.case-figure > img, .case-figure > picture > img {
   display: block;
   width: 100%;
   height: auto;
   padding: .7rem;
   border: 1px solid var(--line);
   background: white;
+}
+
+.figure-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: .35rem;
+}
+
+.figure-links a {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
 }
 
 .data-attribution {
@@ -566,25 +628,50 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .case-footer {
-  padding-block: 1rem;
+  padding-block: .9rem;
 }
 
-.case-footer .frame {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .3rem 1rem;
+.case-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem 1.25rem;
+}
+
+.case-navigation a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  justify-content: center;
+  flex-direction: column;
+  padding-block: .35rem;
+  font-weight: 600;
+}
+
+.case-navigation-direction {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.case-navigation-previous {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.case-navigation-home {
+  grid-column: 2;
+}
+
+.case-navigation-next {
+  grid-column: 3;
+  justify-self: end;
+  text-align: right;
 }
 
 @media (max-width: 51rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(11rem, 13rem);
     gap: 1.5rem 1.8rem;
-    align-items: start;
-  }
-
-  .profile-note {
-    align-self: end;
   }
 
   .work-row, .research, .case-grid {
@@ -613,19 +700,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   }
 
   .bar nav {
-    gap: .22rem 1rem;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 .15rem;
+    font-size: .875rem;
   }
 
   .hero {
     grid-template-columns: 1fr;
-    padding-block: 2.8rem 2.6rem;
+    padding-block: 2.55rem 2.2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 11.5vw, 3rem);
   }
 
   .work-row {
     padding-block: 1.8rem;
   }
 
-  .project-controls, .project-card {
+  .project-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .project-controls label[for="project-query"] {
+    grid-column: 1 / -1;
+  }
+
+  .project-card {
     grid-template-columns: 1fr;
   }
 
@@ -643,6 +745,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
   .project-topic {
     margin-bottom: -.08rem;
+  }
+
+  .case-navigation {
+    grid-template-columns: 1fr;
+  }
+
+  .case-navigation a {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
   }
 }
 

@@ -26,14 +26,14 @@
     <div class="frame bar">
       <a class="wordmark" href="index.html#top">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
-        <a href="index.html#projects">Projects</a>
+        <a href="index.html#work">Selected work</a>
         <a href="index.html#research">Background</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
         <a class="case-back" href="index.html#work">Back to selected work</a>
@@ -70,7 +70,13 @@
           <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Test accuracy rose from 0.76 in the earlier run to 0.96 in the two-stage run, which also used a longer schedule.</p>
           <figure class="case-figure">
             <img src="assets/furhat-confusion.png" width="800" height="600" alt="Confusion matrix for angry, happy, neutral, and sad on the 2,154-image test subset. Sad had the lowest recall at 0.83." decoding="async">
-            <figcaption>The happy class accounts for 1,185 of 2,154 test images. Sad had the lowest recall at 0.83. <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/classification_report.txt">Classification report</a></figcaption>
+            <figcaption>
+              The happy class accounts for 1,185 of 2,154 test images. Sad had the lowest recall at 0.83.
+              <span class="figure-links">
+                <a href="assets/furhat-confusion.png" aria-label="View full-size figure for the Furhat confusion matrix">View full-size figure</a>
+                <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/classification_report.txt">Classification report</a>
+              </span>
+            </figcaption>
           </figure>
           <p>The scores measure agreement with four annotated facial-expression classes in RAF-DB. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
         </article>
@@ -87,10 +93,17 @@
     </section>
   </main>
   <footer class="case-footer">
-    <div class="frame">
-      <a href="index.html#work">Selected work</a>
-      <a href="football.html">Football pass danger</a>
-    </div>
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-previous" href="microscopy.html">
+        <span class="case-navigation-direction">Previous case study</span>
+        Multimodal microscopy
+      </a>
+      <a class="case-navigation-home" href="index.html#work">Selected work</a>
+      <a class="case-navigation-next" href="football.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Football pass danger
+      </a>
+    </nav>
   </footer>
 </body>
 </html>

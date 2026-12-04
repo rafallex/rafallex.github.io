@@ -26,17 +26,17 @@
     <div class="frame bar">
       <a class="wordmark" href="index.html#top">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
-        <a href="index.html#projects">Projects</a>
+        <a href="index.html#work">Selected work</a>
         <a href="index.html#research">Background</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
-        <a class="case-back" href="index.html#projects">All projects</a>
+        <a class="case-back" href="index.html#work">Back to selected work</a>
         <h1 id="case-title">Football pass danger</h1>
         <p class="case-deck">I built a model that scores completed passes by how likely a shot is to follow within ten seconds in the same possession.</p>
         <dl class="case-facts">
@@ -63,12 +63,18 @@
           <h2>Evaluating a rare outcome</h2>
           <p>I trained a gradient-boosted classifier on a stratified 80/20 split of 8,787 passes. About 6.5% of the test passes had a positive label, so I reported average precision alongside ROC-AUC. The positive rate gives a reference point for interpreting precision across different thresholds.</p>
           <figure class="case-figure">
-            <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the gradient-boosted model, with average precision of 0.390 and a dashed baseline at 0.065.">
+            <picture>
+              <source type="image/webp" srcset="assets/football-precision-recall-640.webp 640w, assets/football-precision-recall-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) calc(100vw - 5rem), (max-width: 74rem) calc(94vw - 20.5rem), 48rem">
+              <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the gradient-boosted model, with average precision of 0.390 and a dashed baseline at 0.065.">
+            </picture>
             <figcaption>
               Precision–recall on the held-out Premier League passes.
-              <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png">Original figure</a>
+              <span class="figure-links">
+                <a href="assets/football-precision-recall.png" aria-label="View full-size figure for the football precision–recall curve">View full-size figure</a>
+                <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png">Original figure</a>
+              </span>
               <span class="data-attribution">
-                <img src="assets/statsbomb-logo.png" width="5885" height="943" loading="lazy" decoding="async" alt="StatsBomb logo">
+                <img src="assets/statsbomb-logo-320.png" width="320" height="51" loading="lazy" decoding="async" alt="">
                 <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
               </span>
             </figcaption>
@@ -89,10 +95,13 @@
     </section>
   </main>
   <footer class="case-footer">
-    <div class="frame">
-      <a href="index.html#projects">Project archive</a>
-      <a href="microscopy.html">Multimodal microscopy</a>
-    </div>
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-previous" href="furhat.html">
+        <span class="case-navigation-direction">Previous case study</span>
+        Emotion-aware Furhat tutor
+      </a>
+      <a class="case-navigation-home" href="index.html#work">Selected work</a>
+    </nav>
   </footer>
 </body>
 </html>

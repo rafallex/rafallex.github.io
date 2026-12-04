@@ -27,33 +27,36 @@
     <div class="frame bar">
       <a class="wordmark" href="#top" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
+        <a href="#work">Selected work</a>
         <a href="#research">Background</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="frame hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Rafael Proença</h1>
-        <p class="lede">Computer vision &amp; applied machine learning</p>
-        <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how their predictions can be used in systems such as social robots.</p>
-      </div>
-      <aside class="profile-note" aria-label="Profile">
-        <p class="note-label">Research internship</p>
-        <p class="note-name">Furhat Robotics</p>
-        <p>Multimodal perception for human–robot interaction.</p>
-        <div class="profile-links">
-          <a href="https://github.com/rafallex">GitHub</a>
-          <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
+  <main id="main" tabindex="-1">
+    <section class="intro" id="top" aria-labelledby="hero-title">
+      <div class="frame hero">
+        <div class="hero-copy">
+          <h1 id="hero-title">Rafael Proença</h1>
+          <p class="lede">Computer vision &amp; applied machine learning</p>
+          <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how their predictions can be used in systems such as social robots.</p>
+          <a class="primary-link" href="#work">Explore selected work</a>
         </div>
-      </aside>
+        <aside class="profile-note" aria-label="Profile">
+          <p class="note-label">Research internship</p>
+          <p class="note-name">Furhat Robotics</p>
+          <p>Multimodal perception for human–robot interaction.</p>
+          <div class="profile-links">
+            <a href="https://github.com/rafallex">GitHub</a>
+            <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <section class="section frame" id="work" aria-labelledby="feature-title">
+    <section class="section frame selected-work" id="work" aria-labelledby="feature-title">
       <h2 id="feature-title">Selected work</h2>
 
       <article class="work-row">
@@ -68,7 +71,10 @@
         </div>
         <figure class="work-figure">
           <div class="work-image">
-            <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" decoding="async" alt="Public leaderboard ROC AUC rose from 0.7455 to 0.8236 across four submissions.">
+            <picture>
+              <source type="image/webp" srcset="assets/microscopy-leaderboard-640.webp 640w, assets/microscopy-leaderboard-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 40rem) calc(100vw - 5.5rem), (max-width: 51rem) 34rem, (max-width: 74rem) calc(47vw - 3rem), 32rem">
+              <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" decoding="async" alt="Public leaderboard ROC AUC rose from 0.7455 to 0.8236 across four submissions.">
+            </picture>
           </div>
           <figcaption>Public leaderboard scores across four submissions.</figcaption>
         </figure>
@@ -104,17 +110,48 @@
         </div>
         <figure class="work-figure">
           <div class="work-image">
-            <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the pass-danger model, with average precision of 0.390 and a baseline of 0.065.">
+            <picture>
+              <source type="image/webp" srcset="assets/football-precision-recall-640.webp 640w, assets/football-precision-recall-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 40rem) calc(100vw - 5.5rem), (max-width: 51rem) 34rem, (max-width: 74rem) calc(47vw - 3rem), 32rem">
+              <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the pass-danger model, with average precision of 0.390 and a baseline of 0.065.">
+            </picture>
           </div>
           <figcaption>
             Precision–recall on held-out passes.
             <span class="data-attribution">
-              <img src="assets/statsbomb-logo.png" width="5885" height="943" loading="lazy" decoding="async" alt="StatsBomb logo">
+              <img src="assets/statsbomb-logo-320.png" width="320" height="51" loading="lazy" decoding="async" alt="">
               <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
             </span>
           </figcaption>
         </figure>
       </article>
+    </section>
+
+    <section class="section frame research" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research &amp; education</h2>
+      <div class="timeline">
+        <article>
+          <p class="timeline-meta">Jan–Jun 2027</p>
+          <div>
+            <h3>AI Sweden</h3>
+            <p>Planned master’s thesis on selecting useful frames for self-supervised learning from driving video.</p>
+            <a href="https://aidotse.github.io/cafl4ds/">Research project overview</a>
+          </div>
+        </article>
+        <article>
+          <p class="timeline-meta">Jun–Dec 2026</p>
+          <div>
+            <h3>Furhat Robotics</h3>
+            <p>Research internship on estimating attention and engagement from a robot’s multimodal recordings.</p>
+          </div>
+        </article>
+        <article>
+          <p class="timeline-meta">Education</p>
+          <div>
+            <h3>Uppsala University</h3>
+            <p>M.Sc. in Image Analysis and Machine Learning. B.Sc. in Data Science from NOVA IMS, with an exchange semester at Lund University.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section archive" id="projects" aria-labelledby="projects-title">
@@ -284,34 +321,6 @@
           </article>
         </div>
         <p class="empty-projects" hidden>No projects match these filters.</p>
-      </div>
-    </section>
-
-    <section class="section frame research" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research &amp; education</h2>
-      <div class="timeline">
-        <article>
-          <p class="timeline-meta">Jan–Jun 2027</p>
-          <div>
-            <h3>AI Sweden</h3>
-            <p>Planned master’s thesis on selecting useful frames for self-supervised learning from driving video.</p>
-            <a href="https://aidotse.github.io/cafl4ds/">Research project overview</a>
-          </div>
-        </article>
-        <article>
-          <p class="timeline-meta">Jun–Dec 2026</p>
-          <div>
-            <h3>Furhat Robotics</h3>
-            <p>Research internship on estimating attention and engagement from a robot’s multimodal recordings.</p>
-          </div>
-        </article>
-        <article>
-          <p class="timeline-meta">Education</p>
-          <div>
-            <h3>Uppsala University</h3>
-            <p>M.Sc. in Image Analysis and Machine Learning. B.Sc. in Data Science from NOVA IMS, with an exchange semester at Lund University.</p>
-          </div>
-        </article>
       </div>
     </section>
   </main>

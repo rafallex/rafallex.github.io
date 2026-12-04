@@ -26,14 +26,14 @@
     <div class="frame bar">
       <a class="wordmark" href="index.html#top">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
-        <a href="index.html#projects">Projects</a>
+        <a href="index.html#work">Selected work</a>
         <a href="index.html#research">Background</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
         <a class="case-back" href="index.html#work">Back to selected work</a>
@@ -65,8 +65,17 @@
           <h2>What changed the score</h2>
           <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
           <figure class="case-figure">
-            <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
-            <figcaption>Public leaderboard ROC AUC across four model versions. <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/presentation/figures/lb_progression.png">Source figure</a></figcaption>
+            <picture>
+              <source type="image/webp" srcset="assets/microscopy-leaderboard-640.webp 640w, assets/microscopy-leaderboard-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) calc(100vw - 5rem), (max-width: 74rem) calc(94vw - 20.5rem), 48rem">
+              <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
+            </picture>
+            <figcaption>
+              Public leaderboard ROC AUC across four model versions.
+              <span class="figure-links">
+                <a href="assets/microscopy-leaderboard.png" aria-label="View full-size figure for the microscopy leaderboard">View full-size figure</a>
+                <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/presentation/figures/lb_progression.png">Source figure</a>
+              </span>
+            </figcaption>
           </figure>
 
           <h2>What the evaluation measured</h2>
@@ -91,10 +100,13 @@
     </section>
   </main>
   <footer class="case-footer">
-    <div class="frame">
-      <a href="index.html#work">Selected work</a>
-      <a href="furhat.html">Emotion-aware Furhat tutor</a>
-    </div>
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-home" href="index.html#work">Selected work</a>
+      <a class="case-navigation-next" href="furhat.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Emotion-aware Furhat tutor
+      </a>
+    </nav>
   </footer>
 </body>
 </html>
