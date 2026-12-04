@@ -507,6 +507,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 1.12rem;
 }
 
+.case-byline {
+  margin-top: .55rem;
+  color: var(--muted);
+}
+
+.case-actions {
+  margin-top: 1.25rem;
+}
+
+.case-actions .primary-link {
+  margin-top: 0;
+}
+
 .case-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
@@ -612,6 +625,92 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: inline-flex;
   min-height: 2rem;
   align-items: center;
+}
+
+.stopping-explorer {
+  margin-top: 1.75rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.stopping-explorer > h2 {
+  margin-top: 0;
+}
+
+.stopping-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .45rem 1.25rem;
+}
+
+.stopping-controls label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stopping-controls input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.stopping-explorer #stopping-result {
+  color: var(--ink);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.stopping-explorer button {
+  min-height: 2.75rem;
+  padding: .42rem .75rem;
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.stopping-explorer button:hover {
+  background: white;
+  text-decoration: underline;
+}
+
+.comparison-table {
+  width: 100%;
+  margin: 1.15rem 0 1.35rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-table caption {
+  margin-bottom: .45rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+.comparison-table th, .comparison-table td {
+  padding: .5rem clamp(.3rem, 1.5vw, .65rem);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.comparison-table thead {
+  background: var(--panel);
+}
+
+.comparison-table tbody th {
+  font-weight: 550;
+}
+
+.comparison-table td {
+  white-space: nowrap;
 }
 
 .data-attribution {
@@ -755,6 +854,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     grid-column: 1;
     justify-self: start;
     text-align: left;
+  }
+
+  .comparison-table {
+    font-size: .9rem;
   }
 }
 

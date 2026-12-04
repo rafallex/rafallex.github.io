@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.">
+  <meta name="theme-color" content="#fafbf9">
+  <title>Neural networks from scratch · Rafael Proença</title>
+  <link rel="canonical" href="https://rafallex.github.io/mnist.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rafallex.github.io/mnist.html">
+  <meta property="og:title" content="Neural networks from scratch · Rafael Proença">
+  <meta property="og:description" content="MNIST coursework comparing a NumPy classifier and PyTorch models with convolution, Adam, residual blocks and regularisation.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rafael Proença, computer vision and applied ML, beside a synthetic fluorescence microscopy field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html#top">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Selected work</a>
+        <a href="index.html#research">Background</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#projects">Back to the project archive</a>
+        <p class="eyebrow">Uppsala University deep learning coursework · 1RT720</p>
+        <h1 id="case-title">Neural networks from scratch</h1>
+        <p class="case-deck">I implemented backpropagation in NumPy, then used PyTorch to compare convolutional models, optimisers and regularisation on MNIST.</p>
+        <div class="work-links case-actions">
+          <a class="primary-link" href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha2-cnn-pytorch/HA2_Report.pdf">Read the CNN report (PDF)</a>
+          <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet">Project repository</a>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>NumPy model test accuracy</dt>
+            <dd>98.04%</dd>
+          </div>
+          <div>
+            <dt>Parameters in the plain CNN</dt>
+            <dd>21,578</dd>
+          </div>
+          <div>
+            <dt>Best MNIST test accuracy</dt>
+            <dd>99.29%</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Case study and materials">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>Implementing the baseline</h2>
+          <p>For the first assignment, I wrote the forward pass, backpropagation and mini-batch stochastic gradient descent in NumPy. I used a numerically stable softmax and cross-entropy loss. After 50 epochs the two-hidden-layer network reached 98.04% test accuracy, compared with 92.69% for the linear baseline.</p>
+
+          <h2>Comparing models in PyTorch</h2>
+          <p>In the second assignment, a CNN with three convolutional layers matched the dense PyTorch baseline’s 98.20% test accuracy with about 80% fewer parameters. The dense model trained for 50 epochs and the CNN for 20. The optimiser comparison kept the CNN architecture fixed. Adam reached about 98% test accuracy after one epoch and finished at 98.99%, compared with 98.20% with SGD.</p>
+
+          <table class="comparison-table">
+            <caption>Reported MNIST results from the PyTorch coursework</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model and optimiser</th>
+                <th scope="col">Parameters</th>
+                <th scope="col">Test accuracy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Dense network, SGD</th><td>109,386</td><td>98.20%</td></tr>
+              <tr><th scope="row">Plain CNN, SGD</th><td>21,578</td><td>98.20%</td></tr>
+              <tr><th scope="row">Plain CNN, Adam</th><td>21,578</td><td>98.99%</td></tr>
+              <tr><th scope="row">Residual CNN, Adam</th><td>45,882</td><td>99.15%</td></tr>
+              <tr><th scope="row">Residual CNN with batch normalisation, Adam</th><td>Unreported</td><td>99.12%</td></tr>
+              <tr><th scope="row">Residual CNN with dropout, Adam</th><td>Unreported</td><td>99.29%</td></tr>
+            </tbody>
+          </table>
+
+          <p>Adding residual blocks increased the parameter count. I then tested two variants of the residual network. Dropout had the highest test accuracy in these runs, and the confusion matrix in the report shows where it still made mistakes, including handwritten 7s predicted as 2s.</p>
+        </article>
+        <aside class="case-aside" aria-label="Code and report materials">
+          <h2>Code and reports</h2>
+          <ul>
+            <li><a href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha1-mnist-numpy/hand_in_1.ipynb">NumPy notebook and plots</a></li>
+            <li><a href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha1-mnist-numpy/Report.pdf">NumPy report (PDF)</a></li>
+            <li><a href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha2-cnn-pytorch/HA2_Code.py">PyTorch experiment code</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-home" href="index.html#projects">Project archive</a>
+    </nav>
+  </footer>
+</body>
+</html>
