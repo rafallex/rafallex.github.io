@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rafael Proença works on computer vision, multimodal machine learning, and robotics. Explore selected research and public projects.">
-  <meta name="theme-color" content="#10172b">
-  <title>Rafael Proença · Computer vision & applied ML</title>
+  <meta name="theme-color" content="#fafbf9">
+  <title>Rafael Proença · Computer vision &amp; applied ML</title>
   <link rel="canonical" href="https://rafallex.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rafallex.github.io/">
-  <meta property="og:title" content="Rafael Proença · Computer vision & applied ML">
+  <meta property="og:title" content="Rafael Proença · Computer vision &amp; applied ML">
   <meta property="og:description" content="Rafael Proença works on computer vision, multimodal machine learning, and robotics. Explore selected research and public projects.">
   <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -25,129 +25,309 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="frame bar">
-      <a class="wordmark" href="#top" aria-label="Rafael Proença, home"><span class="monogram" aria-hidden="true">RP</span> Rafael Proença</a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
-      <a class="quiet-link header-github" href="https://github.com/rafallex">GitHub</a>
+      <a class="wordmark" href="#top" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="frame hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span> COMPUTER VISION &amp; APPLIED ML</p>
-          <h1 id="hero-title">Rafael<br>Proença<span>.</span></h1>
-          <p class="lede">I build machine learning systems for images, video, and robots.</p>
-          <p class="hero-detail">M.Sc. student in Image Analysis and Machine Learning at Uppsala University. My work spans multimodal microscopy, self-supervised learning, and human–robot interaction.</p>
-          <div class="actions"><a class="primary" href="#work">Explore my work</a><a class="outline" href="https://github.com/rafallex">View GitHub</a></div>
+    <section class="frame hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Rafael Proença</h1>
+        <p class="lede">Computer vision &amp; applied machine learning</p>
+        <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how their predictions can be used in systems such as social robots.</p>
+      </div>
+      <aside class="profile-note" aria-label="Profile">
+        <p class="note-label">Research internship</p>
+        <p class="note-name">Furhat Robotics</p>
+        <p>Multimodal perception for human–robot interaction.</p>
+        <div class="profile-links">
+          <a href="https://github.com/rafallex">GitHub</a>
+          <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
         </div>
-        <figure class="specimen">
-          <div class="specimen-top"><span>MULTIMODAL MICROSCOPY</span></div>
-          <div class="slide">
-            <img class="micrograph" data-image="fluorescence" src="assets/fluorescence.jpg" width="820" height="680" alt="Synthetic fluorescence illustration of a microscopic cell field." fetchpriority="high">
-            <img class="micrograph" data-image="brightfield" src="assets/brightfield.jpg" width="820" height="680" alt="The same synthetic microscopic field in brightfield." hidden>
-            <span class="corner top-left" aria-hidden="true"></span><span class="corner top-right" aria-hidden="true"></span><span class="corner bottom-left" aria-hidden="true"></span><span class="corner bottom-right" aria-hidden="true"></span>
+      </aside>
+    </section>
+
+    <section class="section frame" id="work" aria-labelledby="feature-title">
+      <h2 id="feature-title">Selected work</h2>
+
+      <article class="work-row">
+        <div class="work-copy">
+          <h3><a href="microscopy.html">Multimodal microscopy</a></h3>
+          <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me make use of unlabelled competition images.</p>
+          <p class="work-result"><strong>0.8236 ROC AUC</strong> on the public Kaggle leaderboard</p>
+          <div class="work-links">
+            <a href="microscopy.html" aria-label="Multimodal microscopy case study">Case study</a>
+            <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy on GitHub">GitHub</a>
           </div>
-          <figcaption class="specimen-bottom">
-            <span>Synthetic illustration</span>
-            <div class="mode" role="group" aria-label="Microscopy channel">
-              <button type="button" data-channel="brightfield" aria-pressed="false">Brightfield</button>
-              <button type="button" data-channel="fluorescence" aria-pressed="true">Fluorescence</button>
-            </div>
+        </div>
+        <figure class="work-figure">
+          <div class="work-image">
+            <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" decoding="async" alt="Public leaderboard ROC AUC rose from 0.7455 to 0.8236 across four submissions.">
+          </div>
+          <figcaption>Public leaderboard scores across four submissions.</figcaption>
+        </figure>
+      </article>
+
+      <article class="work-row">
+        <div class="work-copy">
+          <h3><a href="furhat.html">Facial expression recognition for Furhat</a></h3>
+          <p>I fine-tuned a Vision Transformer and built the vision service for a group-built tutor. The robot used the classifier’s output to adapt its dialogue and gestures.</p>
+          <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 images from the RAF-DB test set</p>
+          <div class="work-links">
+            <a href="furhat.html" aria-label="Furhat tutor case study">Case study</a>
+            <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Furhat tutor on GitHub">GitHub</a>
+          </div>
+        </div>
+        <figure class="work-figure">
+          <div class="work-image">
+            <img src="assets/furhat-confusion.png" width="800" height="600" loading="lazy" decoding="async" alt="Confusion matrix for four facial-expression classes. Sad had the lowest recall at 0.83.">
+          </div>
+          <figcaption>Confusion matrix for the four expression classes.</figcaption>
+        </figure>
+      </article>
+
+      <article class="work-row">
+        <div class="work-copy">
+          <h3><a href="football.html">Football pass danger</a></h3>
+          <p>I trained a gradient-boosted model on StatsBomb events to predict whether a completed pass leads to a shot within ten seconds in the same possession.</p>
+          <p class="work-result"><strong>0.390 average precision</strong> on held-out Premier League passes</p>
+          <div class="work-links">
+            <a href="football.html" aria-label="Football pass danger case study">Case study</a>
+            <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
+          </div>
+        </div>
+        <figure class="work-figure">
+          <div class="work-image">
+            <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the pass-danger model, with average precision of 0.390 and a baseline of 0.065.">
+          </div>
+          <figcaption>
+            Precision–recall on held-out passes.
+            <span class="data-attribution">
+              <img src="assets/statsbomb-logo.png" width="5885" height="943" loading="lazy" decoding="async" alt="StatsBomb logo">
+              <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
+            </span>
           </figcaption>
         </figure>
-      </div>
+      </article>
     </section>
-    <section class="feature section" id="work" aria-labelledby="feature-title">
-      <div class="frame">
 
-        <h2 id="feature-title">Selected work</h2>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-visual result-visual">
-              <div class="result-meta">KAGGLE PUBLIC LEADERBOARD <span>ROC AUC</span></div>
-              <div class="result-data"><strong>0.8236</strong><span>+0.0781 AUC<br>vs. supervised baseline</span></div>
-              <div class="scores" aria-label="Supervised baseline 0.7455. Soft-target distillation 0.8236.">
-                <div><span>Supervised baseline</span><b>0.7455</b><i style="--score:74.55%"></i></div>
-                <div><span>Soft-target distillation</span><b>0.8236</b><i style="--score:82.36%"></i></div>
-              </div>
-            </div>
-            <div class="feature-body"><p class="tag">VISION · RESEARCH</p><h3>Multimodal microscopy</h3><p>Classified oral cancer cells from paired brightfield and fluorescence images. A three-seed ensemble used soft targets from unlabeled competition images.</p><a class="text-link" href="microscopy.html">Read the microscopy case study</a><details class="evidence"><summary>Leaderboard progression</summary><figure><img src="assets/microscopy-leaderboard.png" width="3872" height="1919" loading="lazy" decoding="async" alt="Kaggle public leaderboard AUC increased from 0.7455 at v19 to 0.8236 at v46."><figcaption>Public leaderboard scores across four model versions. <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/presentation/figures/lb_progression.png">Source figure</a></figcaption></figure></details></div>
-          </article>
-          <article class="feature-card">
-            <div class="feature-visual api-visual">
-              <div class="result-meta">FURHAT VISION SERVICE <span>FASTAPI</span></div>
-              <div class="api-terminal"><div><span></span><span></span><span></span><small>Example API response</small></div><code><b>GET</b> /mood</code><pre><span>{</span>
-  <em>"emotion"</em>: <strong>"happy"</strong>,
-  <em>"confidence"</em>: <strong>0.92</strong>
-<span>}</span></pre></div>
-            </div>
-            <div class="feature-body"><p class="tag">ROBOTICS · COMPUTER VISION</p><h3>Emotion-aware Furhat tutor</h3><p>I built the vision classifier and FastAPI service for a group project. The robot uses the vision prediction to adapt its dialogue and gestures.</p><a class="text-link" href="furhat.html">Read the Furhat case study</a><details class="evidence"><summary>Four-class evaluation</summary><figure><img src="assets/furhat-confusion.png" width="800" height="600" loading="lazy" decoding="async" alt="Confusion matrix for angry, happy, neutral, and sad predictions on the RAF-DB test subset."><figcaption>RAF-DB test subset, 2,154 images and 0.93 macro F1. <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/c7a8b0fda26fb7bf47c79fa560ce9428396466bd/output/confusion_matrix.png">Source figure</a></figcaption></figure></details></div>
-          </article>
+    <section class="section archive" id="projects" aria-labelledby="projects-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="projects-title">Project archive</h2>
+          <a href="https://github.com/rafallex?tab=repositories">All GitHub repositories</a>
         </div>
-        <article class="feature-strip">
-          <div>
-            <p class="tag">MACHINE LEARNING · SPORTS ANALYTICS</p>
-            <h3>Football pass danger</h3>
-            <p>Used StatsBomb event data to predict whether a completed pass leads to a shot in the same possession.</p>
-            <a class="text-link" href="football.html">Read the football case study</a>
-          </div>
-          <dl class="strip-metrics">
-            <div><dt>ROC-AUC</dt><dd>0.872</dd></div>
-            <div><dt>Average precision</dt><dd>0.390</dd></div>
-          </dl>
-        </article>
-      </div>
-    </section>
-    <section class="section project-section" id="projects" aria-labelledby="projects-title">
-      <div class="frame">
-
-        <div class="section-head"><h2 id="projects-title">Project archive</h2><a class="quiet-link" href="https://github.com/rafallex?tab=repositories">All GitHub repositories</a></div>
         <div class="project-tools" hidden>
           <div class="project-controls">
-            <label class="project-search" for="project-query">
-              <span>Search projects</span>
-              <input id="project-query" type="search" placeholder="Try PyTorch, Furhat, or microscopy" autocomplete="off">
+            <label for="project-query">Search projects
+              <input id="project-query" type="search" placeholder="e.g. PyTorch" autocomplete="off">
+            </label>
+            <label for="project-topic">Topic
+              <select id="project-topic"><option value="">All topics</option></select>
             </label>
             <button type="button" class="reset-filters">Clear filters</button>
           </div>
-          <div class="project-filter-row">
-            <div class="filters" role="group" aria-label="Filter by topic"></div>
-            <p class="filter-status" id="filter-status" role="status"></p>
-          </div>
+          <p class="filter-status" id="filter-status" role="status"></p>
         </div>
-        <div class="project-grid" id="project-grid"><article class="project-card" data-category="Vision"><p class="tag">Vision</p><h3>Multimodal microscopy distillation</h3><p>Classified oral cancer cells from paired brightfield and fluorescence images. Used a dual-branch EfficientNet and soft-label distillation with unlabeled Kaggle test images.</p><p class="project-result">0.7455 to 0.8236 public leaderboard AUC</p><ul class="pills" aria-label="Tools"><li>PyTorch</li><li>EfficientNet</li><li>Kaggle</li></ul><div class="project-links"><a class="text-link" href="microscopy.html" aria-label="Multimodal microscopy case study">Case study</a><a class="text-link" href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy on GitHub">GitHub</a></div></article>
-<article class="project-card" data-category="Robotics"><p class="tag">Robotics</p><h3>Emotion-aware Furhat tutor</h3><p>Fine-tuned a Vision Transformer on four RAF-DB expression classes and built the FastAPI vision service used by a Furhat study tutor. The robot and dialogue integration were a team project.</p><p class="project-result">0.93 macro F1 on 2,154 images</p><ul class="pills" aria-label="Tools"><li>PyTorch</li><li>ViT</li><li>FastAPI</li><li>Furhat</li></ul><div class="project-links"><a class="text-link" href="furhat.html" aria-label="Furhat tutor case study">Case study</a><a class="text-link" href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Furhat tutor on GitHub">GitHub</a></div></article>
-<article class="project-card" data-category="Robotics"><p class="tag">Robotics</p><h3><a href="https://github.com/rafallex/HRI_Furhat">Furhat wellbeing check-ins</a></h3><p>Compared empathetic and neutral robot behavior during student wellbeing check-ins. Contributed to study design and analysis and added a Gemini dialogue backend.</p><p class="project-result">23 participants</p><ul class="pills" aria-label="Tools"><li>Furhat</li><li>Gemini</li><li>RoBERTa</li></ul></article>
-<article class="project-card" data-category="ML"><p class="tag">ML</p><h3>Football pass danger</h3><p>Trained a gradient-boosted model on StatsBomb events to score passes by the likelihood of a shot in the next ten seconds. Used the model to rank passers across five leagues.</p><p class="project-result">0.872 reported ROC-AUC</p><ul class="pills" aria-label="Tools"><li>Python</li><li>scikit-learn</li><li>StatsBomb</li></ul><div class="project-links"><a class="text-link" href="football.html" aria-label="Football pass danger case study">Case study</a><a class="text-link" href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a></div></article>
-<article class="project-card" data-category="Statistics"><p class="tag">Statistics</p><h3><a href="https://github.com/rafallex/bacterial-growth-detection">Detecting antibiotic effects</a></h3><p>Benchmarked statistical methods for detecting when treated and untreated bacterial growth curves begin to diverge in microfluidic time-lapse data.</p><ul class="pills" aria-label="Tools"><li>Gaussian processes</li><li>Changepoints</li><li>Hidden Markov models</li></ul></article>
-<article class="project-card" data-category="Robotics"><p class="tag">Robotics</p><h3><a href="https://github.com/rafallex/aang-furhat">Aang on Furhat</a></h3><p>Built a Python app that drives a conversational Furhat character through its Realtime API, coordinating dialogue, facial animation, and voice effects.</p><ul class="pills" aria-label="Tools"><li>Python</li><li>Furhat Realtime API</li></ul></article>
-<article class="project-card" data-category="Vision"><p class="tag">Vision</p><h3><a href="https://github.com/rafallex/classical-image-analysis">Classical image analysis</a></h3><p>Implemented thresholding, histogram equalisation, segmentation and intensity- and feature-based registration. Worked with natural images and multispectral Landsat scenes.</p><ul class="pills" aria-label="Tools"><li>MATLAB</li><li>SIFT</li><li>Landsat</li></ul></article>
-<article class="project-card" data-category="ML"><p class="tag">ML</p><h3><a href="https://github.com/rafallex/mnist-from-scratch-to-resnet">Neural networks from scratch</a></h3><p>Built a fully connected network with hand-written backpropagation in NumPy, then compared PyTorch models up to a residual CNN on MNIST.</p><ul class="pills" aria-label="Tools"><li>NumPy</li><li>PyTorch</li><li>MNIST</li></ul></article>
-<article class="project-card" data-category="ML"><p class="tag">ML</p><h3><a href="https://github.com/rafallex/llm-trustworthiness-eval">LLM trustworthiness evaluation</a></h3><p>Evaluated Gemma 2B across fairness, stereotype and toxicity tasks with DecodingTrust. Tested whether prompt-based mitigation changed the results.</p><ul class="pills" aria-label="Tools"><li>Gemma</li><li>DecodingTrust</li><li>Hugging Face</li></ul></article>
-<article class="project-card" data-category="Robotics"><p class="tag">Robotics</p><h3><a href="https://github.com/rafallex/jules-furhat-redteam">Content safety for a social robot</a></h3><p>Built and evaluated a layered content filter for a Furhat character. The project documents the findings and the filtering architecture.</p><ul class="pills" aria-label="Tools"><li>Furhat</li><li>Python</li><li>Flask</li></ul></article>
-<article class="project-card" data-category="Statistics"><p class="tag">Statistics</p><h3><a href="https://github.com/rafallex/markov-processes-simulations">Markov process simulations</a></h3><p>Used simulation to check mixing times, random-walk recurrence and absorption probabilities, including a card shuffle and the secretary problem.</p><ul class="pills" aria-label="Tools"><li>Python</li><li>Monte Carlo</li><li>Markov chains</li></ul></article>
-<article class="project-card" data-category="ML"><p class="tag">ML</p><h3><a href="https://github.com/rafallex/greek-mythology-chatbot">Greek mythology chatbot</a></h3><p>Fine-tuned Qwen3 with LoRA on a small mythology corpus. A side-by-side Gradio interface compares the base and adapted models.</p><ul class="pills" aria-label="Tools"><li>Qwen3</li><li>LoRA</li><li>Gradio</li></ul></article>
-<article class="project-card" data-category="Software"><p class="tag">Software</p><h3><a href="https://github.com/rafallex/mushroom-id-chatbot">Multimodal mushroom chatbot</a></h3><p>Built a Gradio interface for mushroom photos and text with streamed responses. The project compares Gemini with a Hugging Face caption-and-language pipeline.</p><ul class="pills" aria-label="Tools"><li>Python</li><li>Gradio</li><li>Gemini</li><li>Hugging Face</li></ul></article></div>
+        <div class="project-list">
+          <article class="project-card" data-category="Vision">
+            <p class="project-topic">Vision</p>
+            <div class="project-summary">
+              <h3>Multimodal microscopy distillation</h3>
+              <p>Classified oral cancer cells from paired microscopy images with a dual-branch EfficientNet and soft-label distillation.</p>
+              <ul class="project-stack" aria-label="Tools"><li>PyTorch</li><li>EfficientNet</li><li>Kaggle</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy distillation on GitHub">GitHub</a>
+              <a href="microscopy.html" aria-label="Multimodal microscopy distillation case study">Case study</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Robotics">
+            <p class="project-topic">Robotics</p>
+            <div class="project-summary">
+              <h3>Emotion-aware Furhat tutor</h3>
+              <p>Fine-tuned a Vision Transformer on four RAF-DB expression classes and built the FastAPI vision service for a group-built Furhat tutor.</p>
+              <ul class="project-stack" aria-label="Tools"><li>PyTorch</li><li>ViT</li><li>FastAPI</li><li>Furhat</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Emotion-aware Furhat tutor on GitHub">GitHub</a>
+              <a href="furhat.html" aria-label="Emotion-aware Furhat tutor case study">Case study</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="ML">
+            <p class="project-topic">ML</p>
+            <div class="project-summary">
+              <h3>Football pass danger</h3>
+              <p>Trained a gradient-boosted model to score passes by their likelihood of leading to a shot within ten seconds in the same possession.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Python</li><li>scikit-learn</li><li>StatsBomb</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
+              <a href="football.html" aria-label="Football pass danger case study">Case study</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Robotics">
+            <p class="project-topic">Robotics</p>
+            <div class="project-summary">
+              <h3>Furhat wellbeing check-ins</h3>
+              <p>Compared empathetic and neutral robot behaviour in a study with 23 participants. I contributed to study design and analysis and added a Gemini dialogue backend.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Furhat</li><li>Gemini</li><li>RoBERTa</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/HRI_Furhat" aria-label="Furhat wellbeing check-ins on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Statistics">
+            <p class="project-topic">Statistics</p>
+            <div class="project-summary">
+              <h3>Detecting antibiotic effects</h3>
+              <p>Benchmarked methods for detecting when treated and untreated bacterial growth curves begin to diverge in microfluidic time-lapse data.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Gaussian processes</li><li>Changepoints</li><li>Hidden Markov models</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/bacterial-growth-detection" aria-label="Detecting antibiotic effects on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Robotics">
+            <p class="project-topic">Robotics</p>
+            <div class="project-summary">
+              <h3>Aang on Furhat</h3>
+              <p>Built a Python app that coordinates a conversational robot’s dialogue, facial animation and voice effects through the Furhat Realtime API.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Python</li><li>Furhat Realtime API</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/aang-furhat" aria-label="Aang on Furhat on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Vision">
+            <p class="project-topic">Vision</p>
+            <div class="project-summary">
+              <h3>Classical image analysis</h3>
+              <p>Implemented thresholding, histogram equalisation, segmentation and registration on natural images and multispectral Landsat scenes.</p>
+              <ul class="project-stack" aria-label="Tools"><li>MATLAB</li><li>SIFT</li><li>Landsat</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/classical-image-analysis" aria-label="Classical image analysis on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="ML">
+            <p class="project-topic">ML</p>
+            <div class="project-summary">
+              <h3>Neural networks from scratch</h3>
+              <p>Implemented backpropagation in NumPy, then compared PyTorch models up to a residual CNN on MNIST.</p>
+              <ul class="project-stack" aria-label="Tools"><li>NumPy</li><li>PyTorch</li><li>MNIST</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet" aria-label="Neural networks from scratch on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="ML">
+            <p class="project-topic">ML</p>
+            <div class="project-summary">
+              <h3>LLM trustworthiness evaluation</h3>
+              <p>Evaluated Gemma 2B across fairness, stereotype and toxicity tasks with DecodingTrust and tested a prompt-based mitigation.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Gemma</li><li>DecodingTrust</li><li>Hugging Face</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/llm-trustworthiness-eval" aria-label="LLM trustworthiness evaluation on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Robotics">
+            <p class="project-topic">Robotics</p>
+            <div class="project-summary">
+              <h3>Content safety for a social robot</h3>
+              <p>Built and evaluated a layered content filter for a Furhat character and documented its architecture and results.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Furhat</li><li>Python</li><li>Flask</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/jules-furhat-redteam" aria-label="Content safety for a social robot on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Statistics">
+            <p class="project-topic">Statistics</p>
+            <div class="project-summary">
+              <h3>Markov process simulations</h3>
+              <p>Used simulation to study mixing times, random-walk recurrence and absorption probabilities.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Python</li><li>Monte Carlo</li><li>Markov chains</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/markov-processes-simulations" aria-label="Markov process simulations on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="ML">
+            <p class="project-topic">ML</p>
+            <div class="project-summary">
+              <h3>Greek mythology chatbot</h3>
+              <p>Fine-tuned Qwen3 with LoRA and built a Gradio interface to compare the base and adapted models.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Qwen3</li><li>LoRA</li><li>Gradio</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/greek-mythology-chatbot" aria-label="Greek mythology chatbot on GitHub">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Software">
+            <p class="project-topic">Software</p>
+            <div class="project-summary">
+              <h3>Multimodal mushroom chatbot</h3>
+              <p>Built a Gradio interface for mushroom photos and text, comparing Gemini with a Hugging Face caption-and-language pipeline.</p>
+              <ul class="project-stack" aria-label="Tools"><li>Python</li><li>Gradio</li><li>Gemini</li><li>Hugging Face</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/rafallex/mushroom-id-chatbot" aria-label="Multimodal mushroom chatbot on GitHub">GitHub</a>
+            </div>
+          </article>
+        </div>
         <p class="empty-projects" hidden>No projects match these filters.</p>
       </div>
     </section>
-    <section class="section research" id="research" aria-labelledby="research-title">
-      <div class="frame research-grid">
-        <div><h2 id="research-title">Research &amp; education</h2><p>I’m interested in how models learn from visual data and how their predictions fit into tools people can use.</p></div>
-        <div class="timeline">
-          <article><span>JAN–JUN 2027</span><div><h3>AI Sweden</h3><p>Master’s thesis on selecting useful frames for self-supervised learning from driving video.</p><a class="text-link" href="https://aidotse.github.io/cafl4ds/">Research project overview</a></div></article>
-          <article><span>JUN–DEC 2026</span><div><h3>Furhat Robotics</h3><p>Research internship in multimodal robot perception. Worked on attention and engagement estimation, from annotation tooling and tracking to model training.</p></div></article>
-          <article><span>EDUCATION</span><div><h3>Uppsala University</h3><p>M.Sc. in Image Analysis and Machine Learning. B.Sc. in Data Science from NOVA IMS, with an exchange semester at Lund University.</p></div></article>
-        </div>
+
+    <section class="section frame research" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research &amp; education</h2>
+      <div class="timeline">
+        <article>
+          <p class="timeline-meta">Jan–Jun 2027</p>
+          <div>
+            <h3>AI Sweden</h3>
+            <p>Planned master’s thesis on selecting useful frames for self-supervised learning from driving video.</p>
+            <a href="https://aidotse.github.io/cafl4ds/">Research project overview</a>
+          </div>
+        </article>
+        <article>
+          <p class="timeline-meta">Jun–Dec 2026</p>
+          <div>
+            <h3>Furhat Robotics</h3>
+            <p>Research internship on estimating attention and engagement from a robot’s multimodal recordings.</p>
+          </div>
+        </article>
+        <article>
+          <p class="timeline-meta">Education</p>
+          <div>
+            <h3>Uppsala University</h3>
+            <p>M.Sc. in Image Analysis and Machine Learning. B.Sc. in Data Science from NOVA IMS, with an exchange semester at Lund University.</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
+
   <footer class="contact" id="contact">
     <div class="frame contact-grid">
-      <div><h2>Contact</h2><p>Based in Stockholm, Sweden.</p></div>
-      <div class="contact-links"><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a><a href="https://github.com/rafallex">GitHub</a><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></div>
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
+        <a href="https://github.com/rafallex">GitHub</a>
+        <a href="https://orcid.org/0009-0003-7875-1736">ORCID</a>
+      </div>
     </div>
-    <div class="frame footer-end"><span>Rafael Proença</span><a href="#top">Back to top</a></div>
   </footer>
 </body>
 </html>

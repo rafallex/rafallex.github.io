@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A football analytics case study on predicting shots from StatsBomb pass events with gradient boosting.">
-  <meta name="theme-color" content="#10172b">
+  <meta name="theme-color" content="#fafbf9">
   <title>Football pass danger · Rafael Proença</title>
   <link rel="canonical" href="https://rafallex.github.io/football.html">
   <meta property="og:type" content="article">
@@ -24,22 +24,34 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="frame bar">
-      <a class="wordmark" href="index.html#top" aria-label="Rafael Proença, home"><span class="monogram" aria-hidden="true">RP</span> Rafael Proença</a>
-      <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#contact">Contact</a></nav>
-      <a class="quiet-link header-github" href="https://github.com/rafallex">GitHub</a>
+      <a class="wordmark" href="index.html#top">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#research">Background</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
     </div>
   </header>
   <main id="main">
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
         <a class="case-back" href="index.html#projects">All projects</a>
-        <p class="eyebrow">MACHINE LEARNING · SPORTS ANALYTICS</p>
         <h1 id="case-title">Football pass danger</h1>
-        <p class="case-deck">I built a model that scores completed passes by how likely the team is to take a shot in the next ten seconds.</p>
+        <p class="case-deck">I built a model that scores completed passes by how likely a shot is to follow within ten seconds in the same possession.</p>
         <dl class="case-facts">
-          <div><dt>ROC-AUC</dt><dd>0.872</dd></div>
-          <div><dt>Average precision</dt><dd>0.390</dd></div>
-          <div><dt>Test passes</dt><dd>1,758</dd></div>
+          <div>
+            <dt>ROC AUC</dt>
+            <dd>0.872</dd>
+          </div>
+          <div>
+            <dt>Average precision</dt>
+            <dd>0.390</dd>
+          </div>
+          <div>
+            <dt>Test passes</dt>
+            <dd>1,758</dd>
+          </div>
         </dl>
       </div>
     </section>
@@ -52,7 +64,14 @@
           <p>I trained a gradient-boosted classifier on a stratified 80/20 split of 8,787 passes. About 6.5% of the test passes had a positive label, so I reported average precision alongside ROC-AUC. The positive rate gives a reference point for interpreting precision across different thresholds.</p>
           <figure class="case-figure">
             <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the gradient-boosted model, with average precision of 0.390 and a dashed baseline at 0.065.">
-            <figcaption>Precision–recall on the held-out Premier League passes. <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png">Original figure</a><span class="data-attribution"><img src="assets/statsbomb-logo.png" width="5885" height="943" loading="lazy" decoding="async" alt="StatsBomb logo"><span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span></span></figcaption>
+            <figcaption>
+              Precision–recall on the held-out Premier League passes.
+              <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png">Original figure</a>
+              <span class="data-attribution">
+                <img src="assets/statsbomb-logo.png" width="5885" height="943" loading="lazy" decoding="async" alt="StatsBomb logo">
+                <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
+              </span>
+            </figcaption>
           </figure>
           <h2>Using the scores</h2>
           <p>I averaged predicted probabilities by player and team, and ranked players with at least 150 passes across five leagues. Those rankings show what the model scored highly. Evaluation on passes from entirely unseen matches or leagues would help establish how well the scores transfer. The target measures whether a shot follows the pass, so it captures the rest of the possession too.</p>
@@ -70,7 +89,10 @@
     </section>
   </main>
   <footer class="case-footer">
-    <div class="frame"><a href="index.html#projects">Project archive</a><a href="microscopy.html">Multimodal microscopy</a></div>
+    <div class="frame">
+      <a href="index.html#projects">Project archive</a>
+      <a href="microscopy.html">Multimodal microscopy</a>
+    </div>
   </footer>
 </body>
 </html>
