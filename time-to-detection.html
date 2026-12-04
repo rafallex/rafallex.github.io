@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rafael Proença compares five methods for detecting growth-rate differences in time-lapse data and explains how the choice of time origin affects the estimates.">
+  <meta name="theme-color" content="#fafbf9">
+  <title>Detecting antibiotic effects · Rafael Proença</title>
+  <link rel="canonical" href="https://rafallex.github.io/time-to-detection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rafallex.github.io/time-to-detection.html">
+  <meta property="og:title" content="Detecting antibiotic effects · Rafael Proença">
+  <meta property="og:description" content="A time-series analysis comparing five detection methods and interpreting their results against the experimental clock.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/ttd-growth-rates.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="436">
+  <meta property="og:image:height" content="339">
+  <meta property="og:image:alt" content="Growth-rate plot showing the treated population declining while the untreated reference stays comparatively stable.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html#top">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Selected work</a>
+        <a href="index.html#research">Background</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#projects">Back to project archive</a>
+        <p class="eyebrow">Uppsala University research methodology coursework</p>
+        <h1 id="case-title">Detecting antibiotic effects</h1>
+        <p class="case-deck">I compared five statistical methods for detecting when treated and untreated bacterial growth curves begin to diverge. The analysis shows how the time origin and search window shape the resulting estimates.</p>
+        <a class="primary-link" href="https://github.com/rafallex/bacterial-growth-detection/blob/a8f308cb5e54a1f42fe71ec4d5dda1643d345232/ttd_analysis.ipynb">Explore the analysis notebook</a>
+        <dl class="case-facts">
+          <div>
+            <dt>Approaches compared</dt>
+            <dd>5 detection methods</dd>
+          </div>
+          <div>
+            <dt>Time between frames</dt>
+            <dd>2 minutes</dd>
+          </div>
+          <div>
+            <dt>Analysis time origin</dt>
+            <dd>Treatment at 0 h</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Case study and materials">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>Putting the curves on the same clock</h2>
+          <p>I used existing segmentation masks to build growth time series for treated and untreated groups. Imaging started an hour before treatment. I shifted the time axis so treatment occurs at zero and the earlier frames provide a baseline.</p>
+          <figure class="case-figure case-figure-compact">
+            <img src="assets/ttd-growth-rates.png" width="436" height="339" decoding="async" alt="The dashed line marks treatment at zero hours. The untreated reference stays near 0.25 per hour while the treated curve declines and eventually turns negative.">
+            <figcaption>
+              Growth-rate trajectories on the treatment-relative time axis.
+              <span class="figure-links">
+                <a href="https://github.com/rafallex/bacterial-growth-detection/blob/a8f308cb5e54a1f42fe71ec4d5dda1643d345232/figures/growth_rate_comparison.png">Original figure</a>
+              </span>
+            </figcaption>
+          </figure>
+
+          <h2>Comparing five detectors</h2>
+          <p>I compared Gaussian process regression, PELT changepoint detection, bootstrap, a hidden Markov model, and a functional permutation test. They all use the same recordings, so comparing them shows how sensitive the estimates are to the choice of detector within this dataset.</p>
+
+          <h2>What a boundary estimate means</h2>
+          <p>The archived run requested a minimum search time of one hour on the treatment-relative clock. Several estimates land exactly at that cutoff. Those values show where the methods first reported within the chosen window. An estimate of the earliest onset would require evaluating a window that also includes the preceding hour.</p>
+        </article>
+        <aside class="case-aside" aria-label="Project resources">
+          <h2>Code and data</h2>
+          <p>The notebook and derived figures are public. To rerun the analysis, you need the segmentation masks distributed with the course.</p>
+          <ul>
+            <li><a href="https://github.com/rafallex/bacterial-growth-detection">Project repository</a></li>
+            <li><a href="https://github.com/rafallex/bacterial-growth-detection/tree/a8f308cb5e54a1f42fe71ec4d5dda1643d345232/figures">Saved figures</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer">
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-home" href="index.html#projects">Project archive</a>
+      <a class="case-navigation-next" href="secretary-problem.html">
+        <span class="case-navigation-direction">Related case study</span>
+        The Secretary Problem
+      </a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -7,6 +7,7 @@ if (projectTools) {
   const projects = [...document.querySelectorAll(".project-card")].map(card => ({
     card,
     category: card.dataset.category,
+    hasCaseStudy: card.querySelector("a[data-case-study]") !== null,
     text: clean([...card.querySelectorAll(".project-topic, .project-summary h3, .project-summary > p, .project-stack li")]
       .map(detail => detail.textContent.trim()).join(" "))
   }));
@@ -14,6 +15,7 @@ if (projectTools) {
 
   const search = projectTools.querySelector("#project-query");
   const topic = projectTools.querySelector("#project-topic");
+  const caseStudy = projectTools.querySelector("#case-study-only");
   const clear = projectTools.querySelector(".reset-filters");
   const status = projectTools.querySelector("#filter-status");
   const empty = document.querySelector(".empty-projects");
@@ -29,6 +31,7 @@ if (projectTools) {
 
     for (const project of projects) {
       const match = (!topic.value || project.category === topic.value) &&
+        (!caseStudy?.checked || project.hasCaseStudy) &&
         terms.every(term => project.text.includes(term));
       project.card.hidden = !match;
       if (match) count += 1;
@@ -37,7 +40,7 @@ if (projectTools) {
     const countText = `${count} of ${projects.length} projects`;
     if (status.textContent !== countText) status.textContent = countText;
     empty.hidden = count > 0;
-    clear.disabled = !topic.value && search.value === "";
+    clear.disabled = !topic.value && !caseStudy?.checked && search.value === "";
   }
 
   function restoreFilters() {
@@ -45,6 +48,7 @@ if (projectTools) {
     const category = params.get("topic");
     search.value = params.get("q") ?? "";
     topic.value = categories.has(category) ? category : "";
+    if (caseStudy) caseStudy.checked = params.get("case-study") === "1";
     updateProjects();
   }
 
@@ -54,7 +58,12 @@ if (projectTools) {
 
     const url = new URL(window.location.href);
     const query = search.value.trim();
-    for (const [name, value] of [["q", query], ["topic", topic.value]]) {
+    const filters = [
+      ["q", query],
+      ["topic", topic.value],
+      ["case-study", caseStudy?.checked ? "1" : ""]
+    ];
+    for (const [name, value] of filters) {
       if (value) {
         if (url.searchParams.get(name) !== value) url.searchParams.set(name, value);
       } else if (url.searchParams.has(name)) {
@@ -62,7 +71,7 @@ if (projectTools) {
       }
     }
 
-    if (query || topic.value) url.hash = "projects";
+    if (query || topic.value || caseStudy?.checked) url.hash = "projects";
 
     if (url.href !== window.location.href) {
       window.history.replaceState(window.history.state, "", url.href);
@@ -71,9 +80,11 @@ if (projectTools) {
 
   search.addEventListener("input", applyFilters);
   topic.addEventListener("change", applyFilters);
+  caseStudy?.addEventListener("change", applyFilters);
   clear.addEventListener("click", () => {
     search.value = "";
     topic.value = "";
+    if (caseStudy) caseStudy.checked = false;
     applyFilters();
     search.focus();
   });

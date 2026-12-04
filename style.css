@@ -375,14 +375,41 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: white;
 }
 
-.filter-status, .empty-projects {
-  margin-top: .55rem;
-  color: var(--muted);
+.project-filter-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .35rem;
+}
+
+.case-study-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .45rem;
+  min-height: 2.75rem;
+  font-size: .91rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.case-study-filter input {
+  flex: none;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .filter-status {
-  min-height: 1.45em;
+  color: var(--muted);
   font-size: .89rem;
+}
+
+.empty-projects {
+  margin-top: .55rem;
+  color: var(--muted);
 }
 
 .project-list {
@@ -603,6 +630,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .case-figure {
   margin: 1.25rem 0 1.5rem;
+}
+
+.case-figure-compact {
+  max-width: 32rem;
 }
 
 .case-figure > img, .case-figure > picture > img {

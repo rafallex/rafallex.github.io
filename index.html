@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -188,7 +188,13 @@
             </label>
             <button type="button" class="reset-filters">Clear filters</button>
           </div>
-          <p class="filter-status" id="filter-status" role="status"></p>
+          <div class="project-filter-summary">
+            <label class="case-study-filter">
+              <input id="case-study-only" type="checkbox">
+              <span>With a case study</span>
+            </label>
+            <p class="filter-status" id="filter-status" role="status"></p>
+          </div>
         </div>
         <div class="project-list">
           <article class="project-card" data-category="Vision">
@@ -200,7 +206,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy distillation on GitHub">GitHub</a>
-              <a href="microscopy.html" aria-label="Multimodal microscopy distillation case study">Case study</a>
+              <a href="microscopy.html" data-case-study aria-label="Multimodal microscopy distillation case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="Robotics">
@@ -212,7 +218,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Emotion-aware Furhat tutor on GitHub">GitHub</a>
-              <a href="furhat.html" aria-label="Emotion-aware Furhat tutor case study">Case study</a>
+              <a href="furhat.html" data-case-study aria-label="Emotion-aware Furhat tutor case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="ML">
@@ -224,7 +230,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
-              <a href="football.html" aria-label="Football pass danger case study">Case study</a>
+              <a href="football.html" data-case-study aria-label="Football pass danger case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="Robotics">
@@ -236,7 +242,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/HRI_Furhat" aria-label="Furhat wellbeing check-ins on GitHub">GitHub</a>
-              <a href="furhat-wellbeing.html" aria-label="Furhat wellbeing check-ins case study">Case study</a>
+              <a href="furhat-wellbeing.html" data-case-study aria-label="Furhat wellbeing check-ins case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="Statistics">
@@ -248,6 +254,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/bacterial-growth-detection" aria-label="Detecting antibiotic effects on GitHub">GitHub</a>
+              <a href="time-to-detection.html" data-case-study aria-label="Detecting antibiotic effects case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="Robotics">
@@ -281,7 +288,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet" aria-label="Neural networks from scratch on GitHub">GitHub</a>
-              <a href="mnist.html" aria-label="Neural networks from scratch case study">Case study</a>
+              <a href="mnist.html" data-case-study aria-label="Neural networks from scratch case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="ML">
@@ -315,7 +322,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/markov-processes-simulations" aria-label="Markov process simulations on GitHub">GitHub</a>
-              <a href="secretary-problem.html" aria-label="The Secretary Problem case study">Case study</a>
+              <a href="secretary-problem.html" data-case-study aria-label="The Secretary Problem case study">Case study</a>
             </div>
           </article>
           <article class="project-card" data-category="ML">
