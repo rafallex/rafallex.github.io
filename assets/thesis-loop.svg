@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d">
+  <title id="t">The learning loop studied in the thesis</title>
+  <desc id="d">A camera stream from BDD100K enters a filter that scores frames by coverage and novelty and keeps a share of them. Kept frames go to a fixed storage buffer, which trains a self-supervised model. The model also scores frames for the filter, which is the fast edge. A health monitor reads rank, drift and forgetting from the model without labels and passes them to a controller. The controller sets the filter's mixing weight and acceptance rate and can schedule replay or roll the model back. That slow edge, from the monitor back to the filter, is what the thesis closes.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5b54"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#185345"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1b2a25}
+    .h{font-family:Georgia,"Times New Roman",serif;font-size:20px}
+    .s{font-size:13.5px;fill:#4a5b54}
+    .tag{font-size:13px;font-weight:600;fill:#185345}
+    .note{font-size:13px;fill:#4a5b54;font-style:italic}
+    .box{fill:#f0f4f0;stroke:#c3d2ca;stroke-width:1.5}
+    .key{fill:#e3eee8;stroke:#185345;stroke-width:2}
+    .ln{stroke:#4a5b54;stroke-width:1.6;fill:none}
+    .fast{stroke:#4a5b54;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .slow{stroke:#185345;stroke-width:3;fill:none}
+  </style>
+
+  <!-- fast edge -->
+  <path class="fast" d="M687 76V40H297V70" marker-end="url(#a)"/>
+  <text class="s" x="492" y="32" text-anchor="middle">Fast edge: the current model helps score each frame</text>
+
+  <rect class="box" x="20" y="76" width="165" height="104" rx="8"/>
+  <text class="h" x="36" y="108">Camera stream</text>
+  <text class="s" x="36" y="134">BDD100K driving</text>
+  <text class="s" x="36" y="153">video, correlated</text>
+  <text class="s" x="36" y="172">or drifting</text>
+
+  <rect class="key" x="215" y="76" width="165" height="104" rx="8"/>
+  <text class="h" x="231" y="108">Filter</text>
+  <text class="s" x="231" y="134">Mixes coverage and</text>
+  <text class="s" x="231" y="153">novelty with weight α,</text>
+  <text class="s" x="231" y="172">keeps a share of frames</text>
+
+  <rect class="box" x="410" y="76" width="165" height="104" rx="8"/>
+  <text class="h" x="426" y="108">Stored frames</text>
+  <text class="s" x="426" y="134">One fixed storage</text>
+  <text class="s" x="426" y="153">budget for every</text>
+  <text class="s" x="426" y="172">method</text>
+
+  <rect class="box" x="605" y="76" width="175" height="104" rx="8"/>
+  <text class="h" x="621" y="108">Model</text>
+  <text class="s" x="621" y="134">SimSiam or MAE,</text>
+  <text class="s" x="621" y="153">small ViT trained</text>
+  <text class="s" x="621" y="172">from scratch</text>
+
+  <path class="ln" d="M185 128H209" marker-end="url(#a)"/>
+  <path class="ln" d="M380 128H404" marker-end="url(#a)"/>
+  <path class="ln" d="M575 128H599" marker-end="url(#a)"/>
+
+  <rect class="box" x="605" y="270" width="175" height="104" rx="8"/>
+  <text class="h" x="621" y="302">Health monitor</text>
+  <text class="s" x="621" y="328">Rank, drift and</text>
+  <text class="s" x="621" y="347">forgetting, read</text>
+  <text class="s" x="621" y="366">without labels</text>
+
+  <rect class="key" x="215" y="270" width="165" height="104" rx="8"/>
+  <text class="h" x="231" y="302">Controller</text>
+  <text class="s" x="231" y="328">Sets α and the</text>
+  <text class="s" x="231" y="347">acceptance rate; can</text>
+  <text class="s" x="231" y="366">replay or roll back</text>
+
+  <path class="ln" d="M692 180V264" marker-end="url(#a)"/>
+  <path class="slow" d="M605 322H388" marker-end="url(#g)"/>
+  <path class="slow" d="M297 270V188" marker-end="url(#g)"/>
+  <text class="tag" x="310" y="232">Slow edge: closed in this thesis</text>
+  <text class="note" x="215" y="400">The oracle version of the controller also reads</text>
+  <text class="note" x="215" y="419">probe accuracy on held-out labelled images.</text>
+</svg>

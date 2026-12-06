@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Master’s thesis at AI Sweden · Rafael Proença</title>
+  <meta name="description" content="Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.">
+  <link rel="canonical" href="https://rafallex.github.io/thesis.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
+  <meta property="og:url" content="https://rafallex.github.io/thesis.html">
+  <meta property="og:title" content="Master’s thesis at AI Sweden · Rafael Proença">
+  <meta property="og:description" content="Letting a self-supervised model’s own health signals decide which driving-video frames it keeps.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/thesis.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thesis page preview with a diagram of the learning loop: stream, filter, stored frames, model, health monitor and controller.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Master’s thesis at AI Sweden · Rafael Proença">
+  <meta name="twitter:description" content="Letting a self-supervised model’s own health signals decide which driving-video frames it keeps.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/thesis.png">
+  <meta name="twitter:image:alt" content="Thesis page preview with a diagram of the learning loop: stream, filter, stored frames, model, health monitor and controller.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video", "description": "Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.", "url": "https://rafallex.github.io/thesis.html", "image": "https://rafallex.github.io/assets/og/thesis.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "about": ["Self-supervised learning", "Data selection", "Continual learning", "Autonomous driving"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research" aria-current="page">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#research">Back to research</a>
+        <p class="eyebrow">Master’s thesis at AI Sweden, Uppsala University (1MD038, 30 credits)</p>
+        <h1 id="case-title">Closing the loop</h1>
+        <p class="case-deck">Health-driven frame selection for self-supervised driving video. A car can’t store every frame its cameras record, so a model that keeps learning on the road has to pick what to keep. I’m testing whether the model’s own health signals can make that choice better.</p>
+        <p class="case-status"><span class="case-status-dot" aria-hidden="true"></span>Starts 18 January 2027. This page describes the plan. I’ll add results as the work progresses.</p>
+        <div class="case-actions">
+          <a class="primary-link" href="https://aidotse.github.io/cafl4ds/">AI Sweden project overview</a>
+          <a href="#questions">Research questions</a>
+          <a href="#plan">Time plan</a>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Host</dt>
+            <dd>AI Sweden, Gothenburg</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>Jan–Jun 2027</dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>BDD100K driving video</dd>
+          </div>
+          <div>
+            <dt>Models</dt>
+            <dd>SimSiam and MAE</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Thesis plan">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>The problem</h2>
+          <p>Cars produce camera data faster than they can store it. If a model is going to keep improving from that data without anyone labelling it, something has to decide which frames are worth keeping. Keep the wrong ones, such as hours of the same empty motorway, and a self-supervised model can collapse, forget earlier conditions or overfit to whatever it sees most.</p>
+          <p>AI Sweden’s project <a href="https://aidotse.github.io/cafl4ds/">Continuous, Active Federated Learning for Data Streams</a> studies this with a learning loop. A filter picks frames, a self-supervised model trains on them, and a health monitor checks the model. In the project’s earlier phases the monitor only watches and logs. My thesis is Phase 3 of the project: let the monitor steer the filter, and see what happens.</p>
+
+          <figure class="case-figure">
+            <img src="assets/thesis-loop.svg" width="800" height="440" loading="lazy" decoding="async" alt="Diagram of the loop. A camera stream feeds a filter, which keeps a share of frames for a fixed storage budget that trains the model. The model helps score frames (the fast edge). A health monitor reads the model without labels and passes its readings to a controller, which changes how the filter selects frames (the slow edge, which this thesis closes).">
+            <figcaption>The loop. The dashed fast edge already exists in the project. The thesis adds the slow edge, from the health monitor through a controller back to the filter. Diagram drawn for this page.</figcaption>
+          </figure>
+
+          <h2 id="questions">Research questions</h2>
+          <ol class="thesis-questions">
+            <li><strong>Does feedback help at all?</strong> With a controller that is allowed to see labelled probe accuracy (an oracle), does the closed loop beat the same filter left at a fixed setting, on model health, downstream performance and forgetting?</li>
+            <li><strong>Are label-free signals enough?</strong> Do health signals that need no labels warn of trouble early enough to act on, and how close does a controller using only them get to the oracle?</li>
+            <li><strong>Does the loop stay stable?</strong> Or does the controller keep reversing its own decisions while the stream stays steady?</li>
+          </ol>
+          <p>The oracle is there to separate two questions that are easy to mix up. If even the oracle can’t beat a fixed filter, then steering the filter doesn’t help, and the quality of the health signals doesn’t matter. If the oracle wins but the label-free controller doesn’t, the problem is the signals.</p>
+
+          <h2>How I’ll test it</h2>
+          <h3>Two streams</h3>
+          <p>Both are built from BDD100K. One is temporally correlated, the way consecutive frames from a single car are. The other has drift and sensor corruption injected at known points, so I know exactly when something changed and can check whether the monitor noticed.</p>
+          <h3>The filter</h3>
+          <p>The starting point is the project’s simplest steerable filter. It scores each frame as</p>
+          <p class="thesis-formula"><span>score = α · coverage + (1 − α) · novelty</span></p>
+          <p>and keeps a set share of frames. Coverage favours frames that keep the stored set spread out over what the current model has seen. Novelty measures how far a frame is from a reference set of driving frames, using a frozen encoder. This version is a baseline. Part of the thesis is finding a better definition of novelty for the closed loop.</p>
+          <h3>The controller</h3>
+          <p>The controller reads the health signals together and decides whether to act. Each kind of trouble gets its own response:</p>
+          <div class="table-wrap">
+            <table class="comparison-table text-table">
+              <caption>Planned responses to each kind of degradation</caption>
+              <thead>
+                <tr><th scope="col">What the monitor sees</th><th scope="col">What the controller does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Collapse (falling rank)</th><td>Push the mix toward coverage</td></tr>
+                <tr><th scope="row">Forgetting</th><td>Keep or replay under-covered past conditions, including replay from a small latent codebook</td></tr>
+                <tr><th scope="row">Overspecialisation</th><td>Down-weight the kind of frame that is being over-selected</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Closed loops can oscillate. Before closing it, I’ll check in the open loop that moving α changes model health at all. If the closed loop does oscillate, I’ll try slowing the controller, adding hysteresis and limiting how far α can move per step.</p>
+          <h3>Models</h3>
+          <p>MAE, where the project expects forgetting to show up, and SimSiam, a minimal joint-embedding method where it expects collapse. Both use a small Vision Transformer trained from scratch, which makes the dynamics easier to see than a large pretrained model would.</p>
+
+          <h2>What gets measured</h2>
+          <ul>
+            <li><strong>Health:</strong> RankMe and per-dimension variance for collapse, CKA and cosine drift for representation drift, and a reconstruction retention gap for MAE.</li>
+            <li><strong>Downstream quality:</strong> nearest-neighbour and linear-probe accuracy on frozen features, plus a few-shot test where the whole encoder is fine-tuned. Every trained model is compared with the same network left at its random starting weights.</li>
+            <li><strong>Forgetting:</strong> backward transfer and the forgetting measure on earlier driving conditions.</li>
+            <li><strong>Early warning:</strong> in open-loop runs, how long before probe accuracy drops the label-free signals raise a flag, if they do.</li>
+            <li><strong>Stability:</strong> repeated reversals in α and acceptance rate while the stream condition is steady.</li>
+          </ul>
+          <p>Every configuration runs with several random seeds, and I report the spread, not just the mean. The labelled images the oracle reads are kept apart from the ones used for the final evaluation, so the controller is never tuned on the test set.</p>
+
+          <div class="case-callout">
+            <p>A negative result is still a result. If feedback doesn’t beat the fixed filter, the monitor stays a passive alarm, and that is worth knowing before anyone builds it into a car.</p>
+          </div>
+
+          <h2>Scope</h2>
+          <p>Federated training, comparing filters across storage budgets, the Zenseact Open Dataset confirmation and the project’s other sub-studies are out of scope. They belong to later phases or to the two parallel AI Sweden degree projects. Training is centralised on one server.</p>
+
+          <h2 id="plan">Time plan</h2>
+          <p>Twenty weeks, full time, 18 January to 6 June 2027.</p>
+          <ol class="thesis-plan">
+            <li><span class="thesis-plan-weeks">Weeks 1–4</span><span>Start-up, revised plan and literature review</span></li>
+            <li><span class="thesis-plan-weeks">Weeks 3–8</span><span>Build the streams, the steerable filter and the controller, with rollback and codebook replay</span></li>
+            <li><span class="thesis-plan-weeks">Weeks 7–11</span><span>Open-loop baselines, then analyse them before closing the loop</span></li>
+            <li><span class="thesis-plan-weeks">Weeks 11–17</span><span>Closed-loop runs, then the replay and rollback runs</span></li>
+            <li><span class="thesis-plan-weeks">Weeks 7–19</span><span>Writing, alongside the experiments</span></li>
+            <li><span class="thesis-plan-weeks">Week 20</span><span>Presentation and opposition, planned for the week of 31 May</span></li>
+          </ol>
+          <p>If the work falls behind, the comparison of the fixed filter with the two controllers stays, and codebook replay is dropped first.</p>
+        </article>
+        <aside class="case-aside" aria-label="Thesis links and reading">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://aidotse.github.io/cafl4ds/">Continuous, Active Federated Learning for Data Streams</a> (AI Sweden)</li>
+            <li><a href="https://aidotse.github.io/cafl4ds/project-plan/">The project’s plan and phases</a></li>
+          </ul>
+          <h3>Background reading</h3>
+          <ul>
+            <li><a href="https://arxiv.org/abs/1805.04687">BDD100K</a>, Yu et al., CVPR 2020</li>
+            <li><a href="https://arxiv.org/abs/2011.10566">SimSiam</a>, Chen and He, CVPR 2021</li>
+            <li><a href="https://arxiv.org/abs/2111.06377">Masked autoencoders</a>, He et al., CVPR 2022</li>
+            <li><a href="https://arxiv.org/abs/2210.02885">RankMe</a>, Garrido et al., ICML 2023</li>
+            <li><a href="https://arxiv.org/abs/2203.12710">The challenges of continuous self-supervised learning</a>, Purushwalkam et al., ECCV 2022</li>
+            <li><a href="https://arxiv.org/abs/2312.00598">Learning from one continuous video stream</a>, Carreira et al., CVPR 2024</li>
+          </ul>
+          <h3>Related work of mine</h3>
+          <ul>
+            <li><a href="microscopy.html">Multimodal microscopy</a>: learning from unlabelled images with soft targets</li>
+            <li><a href="time-to-detection.html">Detecting antibiotic effects</a>: deciding how early a change can be called</li>
+          </ul>
+          <p class="case-note">Last updated December 2026.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div class="case-footer">
+    <nav class="frame case-navigation" aria-label="Page navigation">
+      <a class="case-navigation-previous" href="index.html#research">
+        <span class="case-navigation-direction">Back to</span>
+        Research &amp; education
+      </a>
+      <a class="case-navigation-home" href="index.html#projects">All projects</a>
+      <a class="case-navigation-next" href="cv.html">
+        <span class="case-navigation-direction">Next</span>
+        CV
+      </a>
+    </nav>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

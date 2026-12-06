@@ -1112,6 +1112,361 @@ code {
   text-align: right;
 }
 
+.timeline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.2rem;
+  margin: 0 !important;
+}
+
+/* Thesis page */
+.case-status {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  max-width: 64ch;
+  margin-top: 1rem;
+  color: var(--ink);
+  font-size: var(--step--1);
+}
+
+.case-status-dot {
+  flex: none;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-.05rem);
+}
+
+.thesis-questions {
+  padding-left: 1.3rem;
+}
+
+.thesis-questions li {
+  padding-left: .25rem;
+}
+
+.thesis-questions li + li {
+  margin-top: .7rem;
+}
+
+.thesis-formula {
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink) !important;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.thesis-formula {
+  max-width: 69ch;
+}
+
+.text-table th[scope="col"] {
+  text-align: start !important;
+}
+
+.table-wrap {
+  max-width: 69ch;
+  overflow-x: auto;
+}
+
+.thesis-plan {
+  max-width: 69ch;
+  margin: .9rem 0 1.1rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.thesis-plan li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: .2rem 1rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.thesis-plan-weeks {
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.9;
+}
+
+/* CV page */
+.cv-head {
+  padding-block: clamp(2.1rem, 4.7vw, 3.5rem) 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-head h1 {
+  font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+}
+
+.cv-role {
+  margin-top: .6rem;
+  color: var(--accent);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.cv-contact a {
+  overflow-wrap: anywhere;
+}
+
+.cv-print-only {
+  display: none;
+}
+
+.cv-print {
+  min-height: 2.75rem;
+  padding: .45rem 1rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.cv-print:hover {
+  border-color: var(--accent);
+}
+
+.cv-sheet {
+  padding-block: 1rem clamp(3rem, 6vw, 4.25rem);
+}
+
+.cv-section {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+  gap: .6rem clamp(1.5rem, 5vw, 4rem);
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-section:last-child {
+  border-bottom: 0;
+}
+
+.cv-section h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+}
+
+.cv-body {
+  max-width: 50rem;
+}
+
+.cv-body > p {
+  color: var(--muted);
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 1.25rem;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .1rem 1.5rem;
+}
+
+.cv-entry h3 {
+  font-size: 1.05rem;
+}
+
+.cv-entry h3 a {
+  color: var(--ink);
+}
+
+.cv-entry h3 a:hover {
+  color: var(--accent);
+}
+
+.cv-org {
+  color: var(--accent);
+}
+
+.cv-when {
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cv-where {
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.cv-entry > p:not(.cv-where) {
+  max-width: 68ch;
+  margin-top: .3rem;
+  color: var(--muted);
+}
+
+.cv-courses {
+  font-size: var(--step--1);
+}
+
+.cv-more {
+  margin-top: 1.1rem;
+  font-size: var(--step--1);
+}
+
+.cv-skills {
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+}
+
+.cv-skills div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: .1rem 1rem;
+}
+
+.cv-skills dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cv-skills dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 51rem) {
+  .cv-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 36rem) {
+  .cv-skills div, .thesis-plan li {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-when {
+    white-space: normal;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
+
+  .cv-page .site-footer, .cv-actions, .cv-more {
+    display: none !important;
+  }
+
+  .cv-page {
+    --accent: #185345;
+    font-size: 9.3pt;
+    line-height: 1.34;
+  }
+
+  .cv-page h2, .cv-org {
+    color: #185345;
+  }
+
+  .cv-page .frame {
+    width: 100%;
+  }
+
+  .cv-head {
+    padding: 0 0 .5rem;
+  }
+
+  .cv-head h1 {
+    font-size: 24pt;
+  }
+
+  .cv-role {
+    margin-top: .2rem;
+    font-size: 11pt;
+  }
+
+  .cv-contact {
+    margin-top: .4rem;
+    gap: 0 1rem;
+    font-size: 8.8pt;
+  }
+
+  .cv-print-only {
+    display: list-item;
+  }
+
+  .cv-sheet {
+    padding: 0;
+  }
+
+  .cv-section {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0 1.1rem;
+    padding-block: .45rem;
+    break-inside: avoid;
+  }
+
+  .cv-section h2 {
+    font-size: 12pt;
+  }
+
+  .cv-body {
+    max-width: none;
+  }
+
+  .cv-entry + .cv-entry {
+    margin-top: .45rem;
+  }
+
+  .cv-entry h3 {
+    font-size: 10pt;
+  }
+
+  .cv-entry > p:not(.cv-where) {
+    max-width: none;
+    margin-top: .1rem;
+  }
+
+  .cv-when, .cv-where, .cv-courses {
+    font-size: 8.8pt;
+  }
+
+  .cv-skills {
+    gap: .2rem;
+  }
+
+  .cv-skills div {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+
+  .cv-entry a, .cv-contact a {
+    text-decoration: none;
+  }
+}
+
 /* 404 */
 
 .not-found {
