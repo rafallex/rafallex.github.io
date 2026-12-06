@@ -1,5 +1,16 @@
 "use strict";
 
+const heroVisual = document.querySelector(".hero-visual");
+
+if (heroVisual) {
+  const toggle = heroVisual.querySelector(".hero-visual-toggle");
+  toggle.addEventListener("click", () => {
+    const flipped = heroVisual.classList.toggle("is-flipped");
+    toggle.textContent = flipped ? "Show fluorescence" : "Show brightfield";
+  });
+  toggle.hidden = false;
+}
+
 const projectTools = document.querySelector(".project-tools");
 
 if (projectTools) {

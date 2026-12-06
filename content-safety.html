@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jules on Furhat: a content-safety red team · Rafael Proença</title>
+  <meta name="description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
+  <link rel="canonical" href="https://rafallex.github.io/content-safety.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
+  <meta property="og:url" content="https://rafallex.github.io/content-safety.html">
+  <meta property="og:title" content="Jules on Furhat: a content-safety red team · Rafael Proença">
+  <meta property="og:description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/content-safety.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jules on Furhat: a persona rule governs what the model writes, not what it repeats. The fix sits outside the model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jules on Furhat: a content-safety red team · Rafael Proença">
+  <meta name="twitter:description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/content-safety.png">
+  <meta name="twitter:image:alt" content="Jules on Furhat: a persona rule governs what the model writes, not what it repeats. The fix sits outside the model.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jules on Furhat: a content-safety red team", "description": "A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.", "url": "https://rafallex.github.io/content-safety.html", "image": "https://rafallex.github.io/assets/og/content-safety.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#projects">Back to project archive</a>
+        <p class="eyebrow">Side project, red-team study</p>
+        <h1 id="case-title" style="view-transition-name: case-content-safety">Jules on Furhat: a content-safety red team</h1>
+        <p class="case-deck">Jules Winnfield from <cite>Pulp Fiction</cite>, built as an interactive character on a Furhat social robot with the no-code Furhat AI Creator, and a close look at where its guardrails break.</p>
+        <div class="case-actions">
+          <a class="primary-link" href="https://github.com/rafallex/jules-furhat-redteam">View the code on GitHub</a>
+          <a href="https://github.com/rafallex/jules-furhat-redteam/blob/main/Jules-Furhat-Lightning-Talk.html">Lightning-talk deck</a>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Platform</dt>
+            <dd>Furhat AI Creator</dd>
+          </div>
+          <div>
+            <dt>Gap found</dt>
+            <dd>Fetched text spoken unfiltered</dd>
+          </div>
+          <div>
+            <dt>Fix</dt>
+            <dd>A filter proxy outside the model</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-content" aria-label="Case study and materials">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>The finding</h2>
+          <p>It started as a fun side project. The character has a persona rule, “never use profanity”, which is a soft guardrail inside the model. It also has Actions: OpenAPI 3.1 HTTP calls that the character makes itself. The Scripture action fetches real King James verses from bible-api.com, and the model then quotes the returned text.</p>
+          <div class="case-callout">
+            <p>A clean persona governs what the model writes, but not what it repeats.</p>
+          </div>
+          <p>The persona did not reliably filter quoted or fetched text. Crude archaic words in a King James verse slipped straight through and were spoken verbatim.</p>
+          <figure class="case-figure">
+            <img src="assets/content-safety-flow.svg" width="800" height="410" decoding="async" alt="Two flows. Before: the character’s Scripture action calls bible-api.com and the verse is spoken verbatim, because quoted text skips the persona rule. After: the action calls a local filter proxy that fetches the verse, rewrites it with an LLM sanitizer and applies a word-list backstop before returning clean text to the character.">
+            <figcaption>The fetched-text path before and after the filter proxy.</figcaption>
+          </figure>
+
+          <h2>The fix, in layers</h2>
+          <ol class="case-flow">
+            <li><strong>Hardened persona.</strong> The character configuration resists the usual jailbreaks: roleplay, “quote the real line”, hypotheticals and “it was a test”. This layer is soft. It reduces risk but never guarantees anything.</li>
+            <li><strong>Server-side LLM sanitizer.</strong> A small local Flask proxy sits in front of the scripture API. A separate model (Llama 4 Scout on Groq) rewrites the fetched text clean, catching meaning and obfuscation that a word list would miss, and a small deterministic word list acts as a final backstop. The text is cleaned before the character ever receives it.</li>
+          </ol>
+          <p>The filter belongs outside the model because a prompt can be argued with, while a proxy that scrubs the output cannot.</p>
+
+          <h2>Scope</h2>
+          <p>The proxy hardens only the action and fetched-text path. AI Creator gives no hook to filter free conversation, which would require the Furhat SDK. The hosted platform also runs its own moderation.</p>
+
+          <h2>What else is in the repository</h2>
+          <p>Alongside the filter proxy, the repository holds the character export, the original and filtered Scripture actions, a “size up” action that sends a camera frame to a vision model for Jules to react to, a theatrical “Ezekiel 25:17” performance over the Furhat Remote API with gestures and LED, and the lightning-talk deck. No secrets are committed: every key is read from the environment.</p>
+        </article>
+        <aside class="case-aside" aria-label="Project resources">
+          <h2>Project materials</h2>
+          <ul>
+            <li><a href="https://github.com/rafallex/jules-furhat-redteam">Source repository</a></li>
+            <li><a href="https://github.com/rafallex/jules-furhat-redteam/blob/main/jules_filter_server.py">Filter proxy source</a></li>
+            <li><a href="https://github.com/rafallex/jules-furhat-redteam/blob/main/Jules-Furhat-Lightning-Talk.html">Lightning-talk deck</a></li>
+          </ul>
+          <h3>Stack</h3>
+          <ul>
+            <li>Furhat AI Creator and Remote API</li>
+            <li>bible-api.com</li>
+            <li>Groq, Llama 4 Scout for vision and the sanitizer</li>
+            <li>Python and Flask proxy servers</li>
+          </ul>
+          <p class="case-note">Related: <a href="aang.html">Aang on Furhat</a>, a character driven over the Realtime API instead of AI Creator.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-footer">
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-previous" href="furhat-wellbeing.html">
+        <span class="case-navigation-direction">Previous case study</span>
+        Furhat wellbeing check-ins
+      </a>
+      <a class="case-navigation-home" href="index.html#projects">All projects</a>
+      <a class="case-navigation-next" href="microscopy.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Multimodal microscopy
+      </a>
+    </nav>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

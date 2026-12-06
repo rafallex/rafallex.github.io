@@ -3,33 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Uppsala University group study comparing empathetic and neutral robot behaviour during a Furhat wellbeing check-in.">
-  <meta name="theme-color" content="#fafbf9">
   <title>Furhat wellbeing check-ins · Rafael Proença</title>
+  <meta name="description" content="An Uppsala University group study comparing empathetic and neutral robot behaviour during a Furhat wellbeing check-in.">
   <link rel="canonical" href="https://rafallex.github.io/furhat-wellbeing.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/furhat-wellbeing.html">
   <meta property="og:title" content="Furhat wellbeing check-ins · Rafael Proença">
-  <meta property="og:description" content="A Uppsala University group study comparing empathetic and neutral robot behaviour during a Furhat wellbeing check-in.">
-  <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
+  <meta property="og:description" content="An Uppsala University group study comparing empathetic and neutral robot behaviour during a Furhat wellbeing check-in.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/furhat-wellbeing.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rafael Proença, computer vision and applied ML, beside a synthetic fluorescence microscopy field.">
+  <meta property="og:image:alt" content="Furhat wellbeing check-ins: a between-subjects study of empathetic and neutral robot behaviour with 23 students.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
+  <meta name="twitter:title" content="Furhat wellbeing check-ins · Rafael Proença">
+  <meta name="twitter:description" content="An Uppsala University group study comparing empathetic and neutral robot behaviour during a Furhat wellbeing check-in.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/furhat-wellbeing.png">
+  <meta name="twitter:image:alt" content="Furhat wellbeing check-ins: a between-subjects study of empathetic and neutral robot behaviour with 23 students.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Furhat wellbeing check-ins", "description": "An Uppsala University group study comparing empathetic and neutral robot behaviour during a Furhat wellbeing check-in.", "url": "https://rafallex.github.io/furhat-wellbeing.html", "image": "https://rafallex.github.io/assets/og/furhat-wellbeing.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
+  <header class="masthead" id="top">
     <div class="frame bar">
-      <a class="wordmark" href="index.html#top">Rafael Proença</a>
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Selected work</a>
-        <a href="index.html#research">Background</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -37,9 +47,13 @@
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
         <a class="case-back" href="index.html#projects">Back to project archive</a>
-        <p class="eyebrow">Uppsala University Group Project</p>
-        <h1 id="case-title">Furhat wellbeing check-ins</h1>
+        <p class="eyebrow">Uppsala University, group study (1MD043)</p>
+        <h1 id="case-title" style="view-transition-name: case-furhat-wellbeing">Furhat wellbeing check-ins</h1>
         <p class="case-deck">We compared how students rated two versions of the same robot-led check-in, one with empathetic expressions and one with a neutral delivery.</p>
+        <div class="case-actions">
+          <a class="primary-link" href="https://github.com/rafallex/HRI_Furhat">View the code on GitHub</a>
+          <a href="https://github.com/rafallex/HRI_Furhat#the-study-it-was-built-for">Public study summary</a>
+        </div>
         <dl class="case-facts">
           <div>
             <dt>Participants</dt>
@@ -47,7 +61,7 @@
           </div>
           <div>
             <dt>Study design</dt>
-            <dd>Random assignment</dd>
+            <dd>Between-subjects, random assignment</dd>
           </div>
           <div>
             <dt>My contribution</dt>
@@ -61,10 +75,10 @@
         <article class="case-article">
           <h2>How we compared the two styles</h2>
           <p>We used the same check-in questions in both versions. The empathetic version added supportive replies, expressive gestures, and a slower delivery. The neutral version used task-focused replies and kept the robot’s expressions steady.</p>
-          <p>We randomly assigned 12 students to the empathetic version and 11 to the neutral version. Participants then rated the robot on perceived empathy and Godspeed questionnaire measures, including likability.</p>
+          <p>We randomly assigned 12 students to the empathetic version and 11 to the neutral version. Participants then rated the robot on the Robotic Perceived Empathy (RoPE) scale and the Godspeed likability and intelligence subscales.</p>
 
           <h2>What the study found</h2>
-          <p>The study found no statistically significant difference in perceived empathy (p = .49) or likability (p = .34) using Mann–Whitney U tests. With 23 participants, the study leaves uncertainty about how much the two styles differ in a short check-in.</p>
+          <p>Mann–Whitney U tests found no statistically significant difference in perceived empathy (RoPE U = 70.0, p = .49) or likability (U = 69.5, p = .34). With 23 participants, the study leaves uncertainty about how much the two styles differ in a short check-in.</p>
 
           <h2>What I contributed</h2>
           <p>I helped design the study, structure the check-in, analyse the results, and write the report. I also added a Google Gemini backend so the system could use it for dialogue.</p>
@@ -81,14 +95,37 @@
       </div>
     </section>
   </main>
-  <footer class="case-footer">
+  <div class="case-footer">
     <nav class="frame case-navigation" aria-label="Case study navigation">
-      <a class="case-navigation-home" href="index.html#projects">Project archive</a>
-      <a class="case-navigation-next" href="furhat.html">
-        <span class="case-navigation-direction">Related case study</span>
-        Emotion-aware Furhat tutor
+      <a class="case-navigation-previous" href="mnist.html">
+        <span class="case-navigation-direction">Previous case study</span>
+        Neural networks from scratch
+      </a>
+      <a class="case-navigation-home" href="index.html#projects">All projects</a>
+      <a class="case-navigation-next" href="content-safety.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Jules on Furhat
       </a>
     </nav>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
 </body>
 </html>

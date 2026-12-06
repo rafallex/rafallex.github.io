@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="t d">
+  <title id="t">One conversational turn in Aang on Furhat</title>
+  <desc id="d">Open-mic speech recognition feeds a Groq LLM that replies in character and tags each turn CALM or AVATAR. A CALM tag keeps Aang's normal face and voice. An AVATAR tag triggers the Avatar State: a face swap, LED surge, head rise, wind and a deep pitched-down voice. Aang then speaks and listens again.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5b54"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1b2a25}
+    .h{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+    .s{font-size:14.5px;fill:#4a5b54}
+    .w{fill:#fafbf9}
+    .ws{font-size:14.5px;fill:#d9e8e1}
+    .tag{font-size:13px;font-weight:600;fill:#185345}
+    .box{fill:#f0f4f0;stroke:#c3d2ca;stroke-width:1.5}
+    .ln{stroke:#4a5b54;stroke-width:1.6;fill:none}
+  </style>
+  <rect class="box" x="20" y="30" width="220" height="120" rx="8"/>
+  <text class="h" x="40" y="66">Listen</text>
+  <text class="s" x="40" y="94">Open-mic speech</text>
+  <text class="s" x="40" y="114">recognition, with a</text>
+  <text class="s" x="40" y="134">self-echo filter</text>
+
+  <rect class="box" x="290" y="30" width="220" height="120" rx="8"/>
+  <text class="h" x="310" y="66">Think</text>
+  <text class="s" x="310" y="94">Groq LLM (Llama 3.3</text>
+  <text class="s" x="310" y="114">70B) answers in</text>
+  <text class="s" x="310" y="134">character</text>
+
+  <rect class="box" x="560" y="30" width="220" height="120" rx="8"/>
+  <text class="h" x="580" y="66">Judge the moment</text>
+  <text class="s" x="580" y="94">Each reply is tagged</text>
+  <text class="s" x="580" y="114">[CALM] or [AVATAR].</text>
+  <text class="s" x="580" y="134">No keyword, no button</text>
+
+  <path class="ln" d="M240 90H284" marker-end="url(#a)"/>
+  <path class="ln" d="M510 90H554" marker-end="url(#a)"/>
+  <path class="ln" d="M620 150V196H265V244" marker-end="url(#a)"/>
+  <path class="ln" d="M700 150V244" marker-end="url(#a)"/>
+  <text class="tag" x="275" y="226">[CALM]</text>
+  <text class="tag" x="710" y="226">[AVATAR]</text>
+
+  <rect class="box" x="150" y="250" width="230" height="130" rx="8"/>
+  <text class="h" x="170" y="286">Speak as Aang</text>
+  <text class="s" x="170" y="314">Custom face with the</text>
+  <text class="s" x="170" y="334">blue arrow, normal</text>
+  <text class="s" x="170" y="354">voice</text>
+
+  <rect x="430" y="250" width="350" height="130" rx="8" fill="#185345"/>
+  <text class="h w" x="450" y="286">Enter the Avatar State</text>
+  <text class="ws" x="450" y="314">Glowing face, white/cyan LED surge,</text>
+  <text class="ws" x="450" y="334">head rise, wind, and one deep voice</text>
+  <text class="ws" x="450" y="354">pitched down about 30 Hz</text>
+
+  <path class="ln" d="M150 315H96V156" marker-end="url(#a)"/>
+  <path class="ln" d="M605 380V440H130V156" marker-end="url(#a)"/>
+  <text class="s" x="400" y="466" text-anchor="middle">Then listen again. The Avatar State ends on a timeout or when the LLM judges it calm.</text>
+</svg>

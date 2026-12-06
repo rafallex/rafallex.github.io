@@ -1,6 +1,6 @@
 # Rafael Proença portfolio
 
-Open `index.html` to preview the site. Keep `style.css`, `app.js` and the `assets` directory alongside it. The site uses static files and has no server or build step.
+Open `index.html` to preview the site. Keep `style.css`, `app.js`, `secretary.js`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `404.html` and the `assets` directory alongside it. The site uses static files and has no server or build step. To preview the 404 page and the root-relative links it uses, serve the folder locally, for example with `python -m http.server`.
 
 ## Publish with GitHub Pages
 

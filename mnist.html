@@ -3,44 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.">
-  <meta name="theme-color" content="#fafbf9">
   <title>Neural networks from scratch · Rafael Proença</title>
+  <meta name="description" content="Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.">
   <link rel="canonical" href="https://rafallex.github.io/mnist.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/mnist.html">
   <meta property="og:title" content="Neural networks from scratch · Rafael Proença">
   <meta property="og:description" content="MNIST coursework comparing a NumPy classifier and PyTorch models with convolution, Adam, residual blocks and regularisation.">
-  <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/mnist.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rafael Proença, computer vision and applied ML, beside a synthetic fluorescence microscopy field.">
+  <meta property="og:image:alt" content="Neural networks from scratch: backpropagation in NumPy, then PyTorch models up to a residual CNN on MNIST.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
+  <meta name="twitter:title" content="Neural networks from scratch · Rafael Proença">
+  <meta name="twitter:description" content="MNIST coursework comparing a NumPy classifier and PyTorch models with convolution, Adam, residual blocks and regularisation.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/mnist.png">
+  <meta name="twitter:image:alt" content="Neural networks from scratch: backpropagation in NumPy, then PyTorch models up to a residual CNN on MNIST.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Neural networks from scratch", "description": "Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.", "url": "https://rafallex.github.io/mnist.html", "image": "https://rafallex.github.io/assets/og/mnist.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
+  <header class="masthead" id="top">
     <div class="frame bar">
-      <a class="wordmark" href="index.html#top">Rafael Proença</a>
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Selected work</a>
-        <a href="index.html#research">Background</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
-        <a class="case-back" href="index.html#projects">Back to the project archive</a>
-        <p class="eyebrow">Uppsala University deep learning coursework · 1RT720</p>
-        <h1 id="case-title">Neural networks from scratch</h1>
+        <a class="case-back" href="index.html#projects">Back to project archive</a>
+        <p class="eyebrow">Uppsala University, deep learning coursework (1RT720)</p>
+        <h1 id="case-title" style="view-transition-name: case-mnist">Neural networks from scratch</h1>
         <p class="case-deck">I implemented backpropagation in NumPy, then used PyTorch to compare convolutional models, optimisers and regularisation on MNIST.</p>
-        <div class="work-links case-actions">
+        <div class="case-actions">
           <a class="primary-link" href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha2-cnn-pytorch/HA2_Report.pdf">Read the CNN report (PDF)</a>
           <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet">Project repository</a>
         </div>
@@ -101,10 +111,37 @@
       </div>
     </section>
   </main>
-  <footer class="case-footer">
+  <div class="case-footer">
     <nav class="frame case-navigation" aria-label="Case study navigation">
-      <a class="case-navigation-home" href="index.html#projects">Project archive</a>
+      <a class="case-navigation-previous" href="time-to-detection.html">
+        <span class="case-navigation-direction">Previous case study</span>
+        Detecting antibiotic effects
+      </a>
+      <a class="case-navigation-home" href="index.html#projects">All projects</a>
+      <a class="case-navigation-next" href="furhat-wellbeing.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Furhat wellbeing check-ins
+      </a>
     </nav>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
 </body>
 </html>

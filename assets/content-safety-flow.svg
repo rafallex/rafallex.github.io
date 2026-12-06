@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" aria-labelledby="t d">
+  <title id="t">The fetched-text path before and after the filter proxy</title>
+  <desc id="d">Before: the character's Scripture action calls bible-api.com and the verse text reaches the model unfiltered, so it is spoken verbatim. After: the action calls a local filter proxy, which fetches the verse, rewrites it with an LLM sanitizer, applies a word-list backstop, and only then returns it to the character.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5b54"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1b2a25}
+    .h{font-family:Georgia,"Times New Roman",serif;font-size:20px}
+    .s{font-size:14px;fill:#4a5b54}
+    .lab{font-size:15px;font-weight:600;fill:#1b2a25}
+    .w{fill:#fafbf9}
+    .ws{font-size:14px;fill:#d9e8e1}
+    .box{fill:#f0f4f0;stroke:#c3d2ca;stroke-width:1.5}
+    .warn{fill:#fff;stroke:#9b4a3c;stroke-width:1.5;stroke-dasharray:5 4}
+    .ln{stroke:#4a5b54;stroke-width:1.6;fill:none}
+  </style>
+  <text class="lab" x="20" y="30">Before: the persona is the only guardrail</text>
+  <rect class="box" x="20" y="48" width="200" height="96" rx="8"/>
+  <text class="h" x="38" y="82">Character</text>
+  <text class="s" x="38" y="106">Persona says</text>
+  <text class="s" x="38" y="126">“never use profanity”</text>
+  <rect class="box" x="300" y="48" width="200" height="96" rx="8"/>
+  <text class="h" x="318" y="82">bible-api.com</text>
+  <text class="s" x="318" y="106">Real King James</text>
+  <text class="s" x="318" y="126">verses</text>
+  <rect class="warn" x="580" y="48" width="200" height="96" rx="8"/>
+  <text class="h" x="598" y="82">Spoken verbatim</text>
+  <text class="s" x="598" y="106">Quoted text skips</text>
+  <text class="s" x="598" y="126">the persona rule</text>
+  <path class="ln" d="M220 84H294" marker-end="url(#a)"/>
+  <text class="s" x="228" y="74">Action</text>
+  <path class="ln" d="M500 96H574" marker-end="url(#a)"/>
+  <text class="s" x="510" y="86">verse</text>
+
+  <line x1="20" y1="186" x2="780" y2="186" stroke="#d3ded7" stroke-width="1.5"/>
+
+  <text class="lab" x="20" y="226">After: a filter outside the model</text>
+  <rect class="box" x="20" y="244" width="170" height="96" rx="8"/>
+  <text class="h" x="38" y="278">Character</text>
+  <text class="s" x="38" y="302">Hardened persona</text>
+  <text class="s" x="38" y="322">(soft layer)</text>
+  <rect x="250" y="244" width="300" height="150" rx="8" fill="#185345"/>
+  <text class="h w" x="270" y="278">Local filter proxy</text>
+  <text class="ws" x="270" y="304">1. Fetch the verse</text>
+  <text class="ws" x="270" y="326">2. LLM sanitizer rewrites it clean</text>
+  <text class="ws" x="270" y="348">3. Word-list backstop</text>
+  <text class="ws" x="270" y="370">Runs before the character sees it</text>
+  <rect class="box" x="610" y="244" width="170" height="96" rx="8"/>
+  <text class="h" x="628" y="278">bible-api.com</text>
+  <text class="s" x="628" y="302">Same source,</text>
+  <text class="s" x="628" y="322">now behind the proxy</text>
+  <path class="ln" d="M190 276H244" marker-end="url(#a)"/>
+  <path class="ln" d="M550 276H604" marker-end="url(#a)"/>
+  <path class="ln" d="M604 316H556" marker-end="url(#a)"/>
+  <path class="ln" d="M250 316H196" marker-end="url(#a)"/>
+  <text class="s" x="196" y="336">clean</text>
+</svg>

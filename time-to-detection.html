@@ -3,33 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rafael Proença compares five methods for detecting growth-rate differences in time-lapse data and explains how the choice of time origin affects the estimates.">
-  <meta name="theme-color" content="#fafbf9">
   <title>Detecting antibiotic effects · Rafael Proença</title>
+  <meta name="description" content="Rafael Proença compares five methods for detecting growth-rate differences in time-lapse data and explains how the choice of time origin affects the estimates.">
   <link rel="canonical" href="https://rafallex.github.io/time-to-detection.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/time-to-detection.html">
   <meta property="og:title" content="Detecting antibiotic effects · Rafael Proença">
   <meta property="og:description" content="A time-series analysis comparing five detection methods and interpreting their results against the experimental clock.">
-  <meta property="og:image" content="https://rafallex.github.io/assets/ttd-growth-rates.png">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/time-to-detection.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="436">
-  <meta property="og:image:height" content="339">
-  <meta property="og:image:alt" content="Growth-rate plot showing the treated population declining while the untreated reference stays comparatively stable.">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Detecting antibiotic effects case study, with treated and untreated growth-rate curves on a treatment-relative time axis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Detecting antibiotic effects · Rafael Proença">
+  <meta name="twitter:description" content="A time-series analysis comparing five detection methods and interpreting their results against the experimental clock.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/time-to-detection.png">
+  <meta name="twitter:image:alt" content="Detecting antibiotic effects case study, with treated and untreated growth-rate curves on a treatment-relative time axis.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Detecting antibiotic effects", "description": "Rafael Proença compares five methods for detecting growth-rate differences in time-lapse data and explains how the choice of time origin affects the estimates.", "url": "https://rafallex.github.io/time-to-detection.html", "image": "https://rafallex.github.io/assets/og/time-to-detection.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
+  <header class="masthead" id="top">
     <div class="frame bar">
-      <a class="wordmark" href="index.html#top">Rafael Proença</a>
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Selected work</a>
-        <a href="index.html#research">Background</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -37,10 +47,13 @@
     <section class="case-hero" aria-labelledby="case-title">
       <div class="frame">
         <a class="case-back" href="index.html#projects">Back to project archive</a>
-        <p class="eyebrow">Uppsala University research methodology coursework</p>
-        <h1 id="case-title">Detecting antibiotic effects</h1>
+        <p class="eyebrow">Uppsala University, research methodology coursework (1MD048)</p>
+        <h1 id="case-title" style="view-transition-name: case-time-to-detection">Detecting antibiotic effects</h1>
         <p class="case-deck">I compared five statistical methods for detecting when treated and untreated bacterial growth curves begin to diverge. The analysis shows how the time origin and search window shape the resulting estimates.</p>
-        <a class="primary-link" href="https://github.com/rafallex/bacterial-growth-detection/blob/a8f308cb5e54a1f42fe71ec4d5dda1643d345232/ttd_analysis.ipynb">Explore the analysis notebook</a>
+        <div class="case-actions">
+          <a class="primary-link" href="https://github.com/rafallex/bacterial-growth-detection/blob/a8f308cb5e54a1f42fe71ec4d5dda1643d345232/ttd_analysis.ipynb">Explore the analysis notebook</a>
+          <a href="https://github.com/rafallex/bacterial-growth-detection">Project repository</a>
+        </div>
         <dl class="case-facts">
           <div>
             <dt>Approaches compared</dt>
@@ -89,14 +102,37 @@
       </div>
     </section>
   </main>
-  <footer class="case-footer">
+  <div class="case-footer">
     <nav class="frame case-navigation" aria-label="Case study navigation">
-      <a class="case-navigation-home" href="index.html#projects">Project archive</a>
-      <a class="case-navigation-next" href="secretary-problem.html">
-        <span class="case-navigation-direction">Related case study</span>
+      <a class="case-navigation-previous" href="secretary-problem.html">
+        <span class="case-navigation-direction">Previous case study</span>
         The Secretary Problem
       </a>
+      <a class="case-navigation-home" href="index.html#projects">All projects</a>
+      <a class="case-navigation-next" href="mnist.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Neural networks from scratch
+      </a>
     </nav>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
 </body>
 </html>
