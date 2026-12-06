@@ -1,0 +1,273 @@
+(() => {
+  const element = (id) => document.getElementById(`football-${id}`);
+  const dashboard = element('dashboard');
+  if (!dashboard || typeof footballRankings === 'undefined') return;
+
+  const number = new Intl.NumberFormat('en-GB');
+  const percent = new Intl.NumberFormat('en-GB', { style: 'percent', maximumFractionDigits: 2 });
+  const names = new Intl.Collator('en-GB', { sensitivity: 'base' });
+  const normalise = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const maxCompare = 3;
+  const pageSize = 12;
+  const sorters = {
+    score: (a, b) => b.score - a.score || b.passes - a.passes || names.compare(a.name, b.name),
+    passes: (a, b) => b.passes - a.passes || b.score - a.score || names.compare(a.name, b.name),
+    player: (a, b) => names.compare(a.name, b.name) || names.compare(a.club, b.club),
+  };
+  const leagues = footballRankings.map((league) => ({
+    ...league,
+    players: league.rows.map(([name, club, passes, score], index) => ({
+      id: `${league.id}-${index + 1}`,
+      competition: `${league.label} ${league.season}`,
+      name,
+      searchName: normalise(name),
+      club,
+      passes,
+      score,
+    })),
+  }));
+  const players = new Map(leagues.flatMap(({ players }) => players.map((player) => [player.id, player])));
+  const options = Object.fromEntries(['league', 'club', 'query', 'minimum', 'sort'].map((id) => [id, element(id)]));
+  const params = new URLSearchParams(location.search);
+  const selected = new Set([...new Set(params.getAll('player'))].filter((id) => players.has(id)).slice(0, maxCompare));
+  let matches = [];
+  let page = 0;
+
+  function setOption(select, value, fallback) {
+    select.value = Array.from(select.options).some((option) => option.value === value) ? value : fallback;
+  }
+
+  function currentLeague() {
+    return leagues.find((league) => league.id === options.league.value);
+  }
+
+  function updateClubs(value = '') {
+    const clubs = [...new Set(currentLeague().players.map((player) => player.club))].sort(names.compare);
+    options.club.replaceChildren(new Option('All clubs', ''), ...clubs.map((club) => new Option(club, club)));
+    setOption(options.club, value, '');
+  }
+
+  function tick(value) {
+    const label = document.createElement('span');
+    label.textContent = value;
+    return label;
+  }
+
+  function renderChart() {
+    const plot = element('plot');
+    element('chart').hidden = !matches.length;
+    element('plot-empty').hidden = Boolean(matches.length);
+    if (!matches.length) {
+      plot.replaceChildren();
+      return;
+    }
+
+    const maxPasses = Math.max(...matches.map((player) => player.passes));
+    const maxScore = Math.max(...matches.map((player) => player.score));
+    const passInterval = maxPasses > 200 ? 100 : 10;
+    const passAxisMax = Math.max(4 * passInterval, Math.ceil(maxPasses / (4 * passInterval)) * 4 * passInterval);
+    const scoreAxisMax = Math.max(0.04, Math.ceil(maxScore / 0.04) * 0.04);
+    element('y-ticks').replaceChildren(...Array.from({ length: 5 }, (_, i) => tick(percent.format(scoreAxisMax * (4 - i) / 4))));
+    element('x-ticks').replaceChildren(...Array.from({ length: 5 }, (_, i) => tick(number.format(passAxisMax * i / 4))));
+
+    const dots = matches.map((player) => {
+      const marker = document.createElement('span');
+      marker.className = 'football-marker';
+      marker.dataset.player = player.id;
+      marker.style.setProperty('--point-x', `${player.passes / passAxisMax * 100}%`);
+      marker.style.setProperty('--point-y', `${player.score / scoreAxisMax * 100}%`);
+      marker.title = `${player.name}, ${player.club} · ${number.format(player.passes)} passes · ${percent.format(player.score)}`;
+      return marker;
+    });
+    plot.replaceChildren(...dots);
+    updateMarkers();
+  }
+
+  function updateMarkers() {
+    for (const marker of element('plot').children) {
+      marker.classList.toggle('is-selected', selected.has(marker.dataset.player));
+    }
+  }
+
+  function updatePickButtons() {
+    for (const button of element('rows').querySelectorAll('button[data-player]')) {
+      const picked = selected.has(button.dataset.player);
+      button.setAttribute('aria-pressed', String(picked));
+      button.disabled = !picked && selected.size === maxCompare;
+    }
+  }
+
+  function renderTable() {
+    const first = page * pageSize;
+    const rows = matches.slice(first, first + pageSize).map((player) => {
+      const row = element('row-template').content.firstElementChild.cloneNode(true);
+      const [identity, passes, score, action] = row.cells;
+      identity.querySelector('.football-row-name').textContent = player.name;
+      identity.querySelector('.football-row-club').textContent = player.club;
+      passes.textContent = number.format(player.passes);
+      score.textContent = percent.format(player.score);
+      const button = action.querySelector('button');
+      button.dataset.player = player.id;
+      button.setAttribute('aria-label', `Compare ${player.name}, ${player.club}`);
+      return row;
+    });
+    element('rows').replaceChildren(...rows);
+    updatePickButtons();
+    element('table').hidden = !matches.length;
+    element('table-empty').hidden = Boolean(matches.length);
+
+    element('pagination').hidden = matches.length <= pageSize;
+    element('previous').disabled = page === 0;
+    element('next').disabled = first + pageSize >= matches.length;
+    element('page').textContent = `${number.format(first + 1)}–${number.format(first + rows.length)} of ${number.format(matches.length)}`;
+  }
+
+  function compareCard(player) {
+    const card = document.createElement('li');
+    card.className = 'football-comparison';
+    const head = document.createElement('div');
+    head.className = 'football-comparison-top';
+    const name = document.createElement('strong');
+    name.textContent = player.name;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'football-link-button';
+    remove.textContent = 'Remove';
+    remove.dataset.player = player.id;
+    remove.setAttribute('aria-label', `Remove ${player.name}, ${player.club} from comparison`);
+    head.append(name, remove);
+
+    const context = document.createElement('p');
+    context.textContent = `${player.club} · ${player.competition}`;
+    const score = document.createElement('p');
+    score.className = 'football-comparison-score';
+    const value = document.createElement('strong');
+    value.textContent = percent.format(player.score);
+    score.append(value, ` · ${number.format(player.passes)} passes`);
+    const meter = document.createElement('meter');
+    meter.max = 1;
+    meter.value = player.score;
+    meter.setAttribute('aria-hidden', 'true');
+    card.append(head, context, score, meter);
+    return card;
+  }
+
+  function renderComparison() {
+    element('comparisons').replaceChildren(...Array.from(selected, (id) => compareCard(players.get(id))));
+    element('compare-empty').hidden = Boolean(selected.size);
+    element('clear').hidden = !selected.size;
+    const count = selected.size ? `${selected.size} of ${maxCompare} selected.` : '';
+    const limit = selected.size === maxCompare ? ' Remove a player to add another.' : '';
+    element('compare-status').textContent = count + limit;
+    updatePickButtons();
+    updateMarkers();
+  }
+
+  function hideShareLink() {
+    element('share-fallback').hidden = true;
+    element('share-status').textContent = '';
+  }
+
+  function renderResults() {
+    const league = currentLeague();
+    const query = normalise(options.query.value);
+    const minimum = Number(options.minimum.value);
+    matches = league.players.filter((player) => (
+      player.passes >= minimum &&
+      (!options.club.value || player.club === options.club.value) &&
+      player.searchName.includes(query)
+    )).sort(sorters[options.sort.value]);
+
+    const passes = matches.reduce((total, player) => total + player.passes, 0);
+    const summedScores = matches.reduce((total, player) => total + player.passes * player.score, 0);
+    element('season').textContent = `${league.label} · ${league.season}`;
+    element('entry-status').textContent = `. ${number.format(matches.length)} matching entries.`;
+    element('entry-count').textContent = number.format(matches.length);
+    element('pass-count').textContent = number.format(passes);
+    element('weighted-score').textContent = passes ? percent.format(summedScores / passes) : '–';
+    element('source').href = league.source;
+    page = 0;
+    hideShareLink();
+    renderChart();
+    renderTable();
+  }
+
+  function turnPage(direction, button, otherButton) {
+    page += direction;
+    renderTable();
+    if (button.disabled) otherButton.focus();
+  }
+
+  element('previous').addEventListener('click', () => turnPage(-1, element('previous'), element('next')));
+  element('next').addEventListener('click', () => turnPage(1, element('next'), element('previous')));
+  options.league.addEventListener('change', () => {
+    updateClubs();
+    renderResults();
+  });
+  for (const id of ['club', 'minimum', 'sort']) options[id].addEventListener('change', renderResults);
+  options.query.addEventListener('input', renderResults);
+  element('reset').addEventListener('click', () => {
+    options.league.value = leagues[0].id;
+    options.query.value = '';
+    options.minimum.value = '150';
+    options.sort.value = 'score';
+    updateClubs();
+    renderResults();
+  });
+  element('rows').addEventListener('click', (event) => {
+    const id = event.target.closest('button[data-player]')?.dataset.player;
+    if (!id) return;
+    if (selected.has(id)) selected.delete(id);
+    else if (selected.size < maxCompare) selected.add(id);
+    hideShareLink();
+    renderComparison();
+  });
+  element('comparisons').addEventListener('click', (event) => {
+    const id = event.target.closest('button[data-player]')?.dataset.player;
+    if (!id) return;
+    selected.delete(id);
+    hideShareLink();
+    renderComparison();
+    const next = element('comparisons').querySelector('button') ||
+      element('rows').querySelector(`button[data-player="${id}"]`) || options.query;
+    next.focus();
+  });
+  element('clear').addEventListener('click', () => {
+    selected.clear();
+    hideShareLink();
+    renderComparison();
+    (element('rows').querySelector('button') || options.query).focus();
+  });
+  element('share').addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = 'pass-danger-explorer';
+    for (const [key, input] of Object.entries(options)) {
+      if (input.value) url.searchParams.set(key, input.value);
+    }
+    for (const id of selected) url.searchParams.append('player', id);
+
+    try {
+      await navigator.clipboard.writeText(url.href);
+      element('share-status').textContent = 'View link copied.';
+    } catch {
+      const field = element('share-url');
+      field.value = url.href;
+      element('share-fallback').hidden = false;
+      field.focus();
+      field.select();
+      element('share-status').textContent = 'Copy the selected link to share this view.';
+    }
+  });
+
+  options.league.replaceChildren(...leagues.map(({ id, label }) => new Option(label, id)));
+  setOption(options.league, params.get('league'), leagues[0].id);
+  updateClubs(params.get('club'));
+  options.query.value = params.get('query')?.slice(0, 80) || '';
+  setOption(options.minimum, params.get('minimum'), '150');
+  setOption(options.sort, params.get('sort'), 'score');
+  renderComparison();
+  renderResults();
+  element('fallback').hidden = true;
+  dashboard.hidden = false;
+})();

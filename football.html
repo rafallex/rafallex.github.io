@@ -28,6 +28,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="assets/football-explorer.css">
+  <script defer src="assets/football-rankings.js"></script>
+  <script defer src="assets/football-explorer.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Football pass danger", "description": "A football analytics case study on predicting shots from StatsBomb pass events with gradient boosting.", "url": "https://rafallex.github.io/football.html", "image": "https://rafallex.github.io/assets/og/football.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -52,7 +55,8 @@
         <h1 id="case-title" style="view-transition-name: case-football">Football pass danger</h1>
         <p class="case-deck">I built a model that scores completed passes by how likely a shot is to follow within ten seconds in the same possession.</p>
         <div class="case-actions">
-          <a class="primary-link" href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/xDA_P_model.ipynb">Open the model notebook</a>
+          <a class="primary-link" href="#pass-danger-explorer">Explore player rankings</a>
+          <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/xDA_P_model.ipynb">Open the model notebook</a>
           <a href="https://github.com/rafallex/football-pass-danger-model">Project repository</a>
         </div>
         <dl class="case-facts">
@@ -69,6 +73,129 @@
             <dd>1,758</dd>
           </div>
         </dl>
+      </div>
+    </section>
+    <section class="football-explorer" id="pass-danger-explorer" aria-labelledby="football-explorer-title">
+      <div class="frame">
+        <h2 id="football-explorer-title">Pass danger explorer</h2>
+        <p class="football-intro">Explore historical pass samples from three leagues. The score is the model’s average estimate that a shot follows a completed pass within ten seconds in the same possession.</p>
+        <p id="football-fallback">The interactive rankings need JavaScript. <a href="https://github.com/rafallex/football-pass-danger-model/tree/main/a2-xDA-pass-danger/outputs">Browse the original rankings</a>.</p>
+        <div class="football-dashboard" id="football-dashboard" hidden>
+          <div class="football-controls">
+            <label for="football-league">League
+              <select id="football-league"></select>
+            </label>
+            <label for="football-club">Club
+              <select id="football-club"></select>
+            </label>
+            <label for="football-query">Player
+              <input id="football-query" type="search" placeholder="Search by name" maxlength="80">
+            </label>
+            <label for="football-minimum">Minimum passes
+              <select id="football-minimum">
+                <option value="1">Any count</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="150" selected>150</option>
+                <option value="250">250</option>
+                <option value="500">500</option>
+              </select>
+            </label>
+          </div>
+          <div class="football-results-bar">
+            <p role="status" aria-atomic="true"><span id="football-season"></span><span class="football-screen-reader" id="football-entry-status"></span></p>
+            <button type="button" class="football-link-button" id="football-reset">Reset filters</button>
+          </div>
+          <dl class="football-summary">
+            <div>
+              <dt>Player–club entries</dt>
+              <dd id="football-entry-count">–</dd>
+            </div>
+            <div>
+              <dt>Recorded passes</dt>
+              <dd id="football-pass-count">–</dd>
+            </div>
+            <div>
+              <dt>Pass-weighted model score</dt>
+              <dd id="football-weighted-score">–</dd>
+            </div>
+          </dl>
+          <div class="football-analysis">
+            <section class="football-plot-panel" aria-labelledby="football-plot-title">
+              <h3 id="football-plot-title">Pass volume and model score</h3>
+              <div id="football-chart" aria-hidden="true">
+                <p class="football-y-caption">Mean model score</p>
+                <div class="football-chart-body">
+                  <div class="football-y-ticks" id="football-y-ticks"></div>
+                  <div class="football-plot" id="football-plot"></div>
+                </div>
+                <div class="football-x-ticks" id="football-x-ticks"></div>
+                <p class="football-x-caption">Recorded passes</p>
+              </div>
+              <p class="football-empty" id="football-plot-empty" hidden>No matching entries to plot.</p>
+            </section>
+            <section class="football-compare-panel" aria-labelledby="football-compare-title">
+              <div class="football-panel-head">
+                <h3 id="football-compare-title">Compare players</h3>
+                <button type="button" class="football-link-button" id="football-clear" hidden>Clear</button>
+              </div>
+              <p class="football-empty" id="football-compare-empty">Select up to three player–club entries from the rankings. You can compare across leagues.</p>
+              <ol class="football-comparisons" id="football-comparisons" role="list"></ol>
+              <p class="football-compare-status" id="football-compare-status" role="status"></p>
+            </section>
+          </div>
+          <div class="football-ranking-head">
+            <h3 id="football-ranking-title">Player rankings</h3>
+            <label for="football-sort">Sort by
+              <select id="football-sort">
+                <option value="score">Highest model score</option>
+                <option value="passes">Most recorded passes</option>
+                <option value="player">Player name</option>
+              </select>
+            </label>
+          </div>
+          <div class="football-table-wrap" id="football-table" role="region" aria-labelledby="football-ranking-title" tabindex="0">
+            <table aria-labelledby="football-ranking-title">
+              <thead>
+                <tr>
+                  <th scope="col">Player and club</th>
+                  <th scope="col" class="football-number">Passes</th>
+                  <th scope="col" class="football-number">Mean score</th>
+                  <th scope="col">Compare</th>
+                </tr>
+              </thead>
+              <tbody id="football-rows"></tbody>
+            </table>
+          </div>
+          <template id="football-row-template">
+            <tr>
+              <th scope="row"><span class="football-row-name"></span><span class="football-row-club"></span></th>
+              <td class="football-number"></td>
+              <td class="football-number"></td>
+              <td><button type="button" class="football-pick" aria-pressed="false">Compare</button></td>
+            </tr>
+          </template>
+          <p class="football-empty football-table-empty" id="football-table-empty" hidden>No entries match these filters. Try another club or lower the pass minimum.</p>
+          <div class="football-table-footer">
+            <div class="football-pagination" id="football-pagination">
+              <button type="button" id="football-previous">Previous</button>
+              <span id="football-page"></span>
+              <button type="button" id="football-next">Next</button>
+            </div>
+            <button type="button" id="football-share">Copy view link</button>
+          </div>
+          <div class="football-share-link" id="football-share-fallback" hidden>
+            <label for="football-share-url">View link
+              <input type="text" id="football-share-url" readonly>
+            </label>
+          </div>
+          <p id="football-share-status" class="football-share-status" role="status"></p>
+          <div class="football-data-note" id="football-data-note">
+            <p>These are historical samples from three classifier exports. Scores are model estimates, and the Premier League ranking includes passes used in training. Each player’s score describes their recorded passes for that club.</p>
+            <a id="football-source" href="https://github.com/rafallex/football-pass-danger-model/tree/main/a2-xDA-pass-danger/outputs">Open the league CSV</a>
+          </div>
+        </div>
       </div>
     </section>
     <section class="case-content" aria-label="Project details">
@@ -96,7 +223,7 @@
             </figcaption>
           </figure>
           <h2>Using the scores</h2>
-          <p>I averaged predicted probabilities by player and team, and ranked players with at least 150 passes across five leagues. Those rankings show what the model scored highly. Evaluation on passes from entirely unseen matches or leagues would help establish how well the scores transfer. The target measures whether a shot follows the pass, so it captures the rest of the possession too.</p>
+          <p>I averaged predicted probabilities by player and team. The explorer uses the three exports labelled GBoost in the project repository and starts at a minimum of 150 passes per player–club entry. The target captures the rest of the possession too. Evaluation on passes from entirely unseen matches or leagues would help establish how well the scores transfer.</p>
         </article>
         <aside class="case-aside" aria-label="Code and data">
           <h2>Code and data</h2>
