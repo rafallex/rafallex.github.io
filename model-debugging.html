@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Debugging Challenge · Rafael Proença</title>
+  <meta name="description" content="Diagnose three surprising machine-learning results from Rafael Proença’s projects, then compare your answers with the experiment records.">
+  <link rel="canonical" href="https://rafallex.github.io/model-debugging.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rafael Proença">
+  <meta property="og:url" content="https://rafallex.github.io/model-debugging.html">
+  <meta property="og:title" content="Model Debugging Challenge · Rafael Proença">
+  <meta property="og:description" content="Diagnose three surprising machine-learning results and check your answers against the experiment records.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/social-preview.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="assets/model-debugging.css">
+  <script defer src="assets/debugging-cases.js"></script>
+  <script defer src="assets/model-debugging.js"></script>
+</head>
+<body class="case-page debug-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="frame debug-intro">
+      <a class="case-back" href="index.html#work">Back to selected work</a>
+      <h1>Model Debugging Challenge</h1>
+      <p>Three surprising results from my projects. Make a diagnosis, then check it against the experiment records.</p>
+    </div>
+    <div class="frame debug-app" id="debug-app" hidden>
+      <div class="debug-workspace" id="debug-workspace">
+        <nav class="debug-step-nav" aria-label="Challenges">
+          <ol id="debug-steps"></ol>
+        </nav>
+        <p id="debug-progress" class="debug-progress" role="status"></p>
+        <article class="debug-card" aria-labelledby="debug-question">
+          <h2 id="debug-question" tabindex="-1"></h2>
+          <p id="debug-context" class="debug-context"></p>
+          <dl id="debug-signals" class="debug-signals"></dl>
+          <form id="debug-form">
+            <fieldset id="debug-fieldset">
+              <legend>Your diagnosis</legend>
+              <div id="debug-choices" class="debug-choices"></div>
+            </fieldset>
+            <button type="submit" class="primary-link debug-button" id="debug-submit" disabled>Check diagnosis</button>
+          </form>
+
+          <section class="debug-feedback" id="debug-feedback" aria-labelledby="debug-feedback-title" hidden>
+            <h3 id="debug-feedback-title" tabindex="-1"></h3>
+            <p id="debug-explanation"></p>
+            <div class="debug-evidence-wrap">
+              <table class="debug-evidence">
+                <caption id="debug-evidence-title"></caption>
+                <thead><tr id="debug-evidence-head"></tr></thead>
+                <tbody id="debug-evidence-body"></tbody>
+              </table>
+            </div>
+            <div class="debug-follow-up">
+              <h4>What to check next</h4>
+              <p id="debug-next-check"></p>
+            </div>
+            <div class="debug-evidence-links">
+              <a id="debug-source"></a>
+              <a id="debug-project"></a>
+            </div>
+            <button type="button" class="primary-link debug-button" id="debug-next">Next challenge</button>
+          </section>
+        </article>
+      </div>
+
+      <section class="debug-results debug-card" id="debug-results" aria-labelledby="debug-results-title" hidden>
+        <h2 id="debug-results-title" tabindex="-1">Challenge complete</h2>
+        <p id="debug-score" class="debug-score"></p>
+        <ol id="debug-review" class="debug-review"></ol>
+        <button type="button" class="primary-link debug-button" id="debug-reset">Start over</button>
+      </section>
+    </div>
+    <section class="frame debug-fallback" id="debug-fallback" aria-labelledby="debug-fallback-title">
+      <h2 id="debug-fallback-title">Experiment records</h2>
+      <p>Enable JavaScript to try the challenges, or read the original project write-ups.</p>
+      <ul>
+        <li><a href="https://github.com/rafallex/llm-trustworthiness-eval">LLM trustworthiness evaluation</a></li>
+        <li><a href="microscopy.html">Multimodal microscopy</a></li>
+        <li><a href="furhat.html">Furhat tutor</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
