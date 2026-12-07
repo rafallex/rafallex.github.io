@@ -28,6 +28,10 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="assets/frame-simulator.css">
+  <script defer src="assets/frame-simulator-model.js"></script>
+  <script defer src="assets/frame-simulator-scene.js"></script>
+  <script defer src="assets/frame-simulator.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video", "description": "Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.", "url": "https://rafallex.github.io/thesis.html", "image": "https://rafallex.github.io/assets/og/thesis.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "about": ["Self-supervised learning", "Data selection", "Continual learning", "Autonomous driving"]}</script>
 </head>
 <body class="case-page">
@@ -53,7 +57,8 @@
         <p class="case-deck">Health-driven frame selection for self-supervised driving video. A car can’t store every frame its cameras record, so a model that keeps learning on the road has to pick what to keep. I’m testing whether the model’s own health signals can make that choice better.</p>
         <p class="case-status"><span class="case-status-dot" aria-hidden="true"></span>Starts 18 January 2027. This page describes the plan. I’ll add results as the work progresses.</p>
         <div class="case-actions">
-          <a class="primary-link" href="https://aidotse.github.io/cafl4ds/">AI Sweden project overview</a>
+          <a class="primary-link" href="#frame-simulator">Try the frame simulator</a>
+          <a href="https://aidotse.github.io/cafl4ds/">AI Sweden project overview</a>
           <a href="#questions">Research questions</a>
           <a href="#plan">Time plan</a>
         </div>
@@ -75,6 +80,114 @@
             <dd>SimSiam and MAE</dd>
           </div>
         </dl>
+      </div>
+    </section>
+    <section class="frame-lab" id="frame-simulator" aria-labelledby="frame-lab-title">
+      <div class="frame">
+        <h2 id="frame-lab-title">Driving-video frame simulator</h2>
+        <p class="frame-lab-intro">Start with 24 synthetic driving frames and a fixed storage budget. Compare a filter that holds its settings steady with one that favours novelty after the road conditions change.</p>
+        <p id="frame-lab-fallback">Enable JavaScript to run the simulator, or <a href="#thesis-filter">read how the thesis filter scores frames</a>.</p>
+        <div id="frame-lab-app" hidden>
+          <div class="frame-lab-controls">
+            <label for="frame-lab-route">Driving sequence
+              <select id="frame-lab-route"></select>
+            </label>
+            <div class="frame-lab-control">
+              <label for="frame-lab-budget">Storage budget <output id="frame-lab-budget-value" for="frame-lab-budget">8 / 24</output></label>
+              <input id="frame-lab-budget" type="range" min="4" max="24" step="4" value="8">
+            </div>
+            <div class="frame-lab-control">
+              <label for="frame-lab-weight">Coverage weight <output id="frame-lab-weight-value" for="frame-lab-weight">70%</output></label>
+              <input id="frame-lab-weight" type="range" min="0" max="100" step="5" value="70">
+              <p class="frame-lab-novelty" id="frame-lab-novelty-value">30% novelty</p>
+            </div>
+            <button type="button" id="frame-lab-reset">Reset</button>
+          </div>
+          <p class="frame-lab-route-description" id="frame-lab-route-description"></p>
+
+          <div class="frame-lab-stage">
+            <div class="frame-lab-player">
+              <figure>
+                <div class="frame-lab-picture">
+                  <canvas width="640" height="352" id="frame-lab-camera" aria-hidden="true"></canvas>
+                  <span id="frame-lab-phase" class="frame-lab-phase"></span>
+                </div>
+                <figcaption class="frame-lab-camera-caption">
+                  <strong id="frame-lab-condition"></strong>
+                  <span id="frame-lab-position"></span>
+                </figcaption>
+              </figure>
+              <div class="frame-lab-playback">
+                <div class="frame-lab-transport">
+                  <button type="button" id="frame-lab-prev" aria-label="Previous frame">Prev</button>
+                  <button type="button" id="frame-lab-play">Play</button>
+                  <button type="button" id="frame-lab-next" aria-label="Next frame">Next</button>
+                </div>
+                <label for="frame-lab-scrub">Frame position
+                  <input id="frame-lab-scrub" type="range" min="1" max="24" value="13">
+                </label>
+              </div>
+              <p class="frame-lab-announcement" id="frame-lab-announcement" role="status" aria-atomic="true"></p>
+            </div>
+
+            <section class="frame-lab-inspector" aria-labelledby="frame-lab-inspector-title">
+              <h3 id="frame-lab-inspector-title">This frame</h3>
+              <dl class="frame-lab-scores">
+                <div><dt>Coverage</dt><dd id="frame-lab-coverage-score"></dd></div>
+                <div><dt>Novelty</dt><dd id="frame-lab-novelty-score"></dd></div>
+              </dl>
+              <div class="frame-lab-decision frame-lab-fixed">
+                <h4>Fixed filter <span id="frame-lab-fixed-decision"></span></h4>
+                <p id="frame-lab-fixed-score"></p>
+              </div>
+              <div class="frame-lab-decision frame-lab-adaptive">
+                <h4>Adaptive filter <span id="frame-lab-adaptive-decision"></span></h4>
+                <p id="frame-lab-adaptive-score"></p>
+              </div>
+            </section>
+          </div>
+
+          <section class="frame-lab-timeline" aria-labelledby="frame-lab-timeline-title">
+            <div class="frame-lab-timeline-head">
+              <h3 id="frame-lab-timeline-title">Frame timeline</h3>
+              <ul class="frame-lab-legend" aria-label="Timeline legend">
+                <li><span class="frame-lab-mark frame-lab-mark-fixed is-kept" aria-hidden="true"></span> Fixed kept</li>
+                <li><span class="frame-lab-mark frame-lab-mark-adaptive is-kept" aria-hidden="true"></span> Adaptive kept</li>
+              </ul>
+            </div>
+            <div class="frame-lab-windows" id="frame-lab-windows"></div>
+          </section>
+
+          <section class="frame-lab-comparison" aria-labelledby="frame-lab-comparison-title">
+            <h3 id="frame-lab-comparison-title">What each filter kept</h3>
+            <p class="frame-lab-comparison-status" id="frame-lab-comparison-status" role="status" aria-atomic="true"></p>
+            <div class="frame-lab-totals">
+              <div class="frame-lab-total frame-lab-fixed">
+                <h4>Fixed filter</h4>
+                <dl>
+                  <div><dt>Frames kept</dt><dd id="frame-lab-fixed-total"></dd></div>
+                  <div><dt>Scene types kept</dt><dd id="frame-lab-fixed-types"></dd></div>
+                  <div><dt>Mean novelty</dt><dd id="frame-lab-fixed-novelty"></dd></div>
+                </dl>
+              </div>
+              <div class="frame-lab-total frame-lab-adaptive">
+                <h4>Adaptive filter</h4>
+                <dl>
+                  <div><dt>Frames kept</dt><dd id="frame-lab-adaptive-total"></dd></div>
+                  <div><dt>Scene types kept</dt><dd id="frame-lab-adaptive-types"></dd></div>
+                  <div><dt>Mean novelty</dt><dd id="frame-lab-adaptive-novelty"></dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <details class="frame-lab-method">
+            <summary>How the simulator selects frames</summary>
+            <p>Each frame has hand-authored coverage and novelty scores between 0 and 1. Coverage rewards scenes that help represent the route. Novelty rewards scenes that differ from familiar footage.</p>
+            <p>Each filter ranks frames by the weighted sum of those two scores and keeps the same number from each six-frame window. The fixed filter uses your setting throughout. At the known change point, the adaptive filter shifts up to 35 percentage points from coverage to novelty.</p>
+            <p>The thesis will test whether a learning model’s own health signals can guide that decision. <a href="#thesis-filter">Read the thesis method</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
     <section class="case-content" aria-label="Thesis plan">
@@ -100,7 +213,7 @@
           <h2>How I’ll test it</h2>
           <h3>Two streams</h3>
           <p>Both are built from BDD100K. One is temporally correlated, the way consecutive frames from a single car are. The other has drift and sensor corruption injected at known points, so I know exactly when something changed and can check whether the monitor noticed.</p>
-          <h3>The filter</h3>
+          <h3 id="thesis-filter">The filter</h3>
           <p>The starting point is the project’s simplest steerable filter. It scores each frame as</p>
           <p class="thesis-formula"><span>score = α · coverage + (1 − α) · novelty</span></p>
           <p>and keeps a set share of frames. Coverage favours frames that keep the stored set spread out over what the current model has seen. Novelty measures how far a frame is from a reference set of driving frames, using a frozen encoder. This version is a baseline. Part of the thesis is finding a better definition of novelty for the closed loop.</p>
