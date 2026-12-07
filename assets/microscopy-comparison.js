@@ -1,0 +1,76 @@
+(() => {
+  const element = (id) => document.getElementById(`micro-${id}`);
+  const app = element('runs-app');
+  if (!app || typeof microscopyRuns === 'undefined') return;
+
+  const runs = new Map(microscopyRuns.map((run) => [run.id, run]));
+  const first = element('first-run');
+  const second = element('second-run');
+  const params = new URLSearchParams(location.search);
+  const choices = () => microscopyRuns.map(({ id, label }) => new Option(`${id} · ${label}`, id));
+  first.replaceChildren(...choices());
+  second.replaceChildren(...choices());
+  first.value = runs.has(params.get('first')) ? params.get('first') : 'v19';
+  second.value = runs.has(params.get('second')) ? params.get('second') : 'v46';
+
+  function makeCard(run) {
+    const card = element('run-template').content.firstElementChild.cloneNode(true);
+    for (const field of ['label', 'trainingData', 'targets', 'change', 'note']) {
+      card.querySelector(`[data-run="${field}"]`).textContent = run[field];
+    }
+    card.querySelector('[data-run="version"]').textContent = run.id;
+    card.querySelector('[data-run="auc"]').textContent = run.auc.toFixed(4);
+    const notebook = card.querySelector('[data-run="notebook"]');
+    notebook.href = run.notebook;
+    notebook.textContent = `Open ${run.id} notebook`;
+    return card;
+  }
+
+  function renderComparison() {
+    const left = runs.get(first.value);
+    const right = runs.get(second.value);
+    const delta = Number((right.auc - left.auc).toFixed(4));
+    const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
+    const value = element('delta-value');
+    value.textContent = `${sign}${Math.abs(delta).toFixed(4)}`;
+    value.parentElement.dataset.direction = delta < 0 ? 'negative' : delta > 0 ? 'positive' : 'same';
+    element('delta-label').textContent = `Public ROC AUC difference, ${right.id} minus ${left.id}`;
+    element('run-cards').replaceChildren(makeCard(left), makeCard(right));
+    element('share-field').hidden = true;
+    element('share-status').textContent = '';
+  }
+
+  first.addEventListener('change', renderComparison);
+  second.addEventListener('change', renderComparison);
+  element('swap').addEventListener('click', () => {
+    const previousFirst = first.value;
+    first.value = second.value;
+    second.value = previousFirst;
+    renderComparison();
+  });
+  element('share').addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.searchParams.set('first', first.value);
+    url.searchParams.set('second', second.value);
+    url.hash = 'microscopy-runs';
+
+    const shareField = element('share-field');
+    const field = element('share-url');
+    field.value = url.href;
+    shareField.hidden = false;
+    const isCurrentLink = () => !shareField.hidden && field.value === url.href;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (isCurrentLink()) element('share-status').textContent = 'Comparison link copied.';
+    } catch {
+      if (!isCurrentLink()) return;
+      field.focus();
+      field.select();
+      element('share-status').textContent = 'Copy the selected link to share this comparison.';
+    }
+  });
+
+  renderComparison();
+  element('runs-fallback').hidden = true;
+  app.hidden = false;
+})();

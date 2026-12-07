@@ -28,6 +28,10 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="assets/microscopy-lab.css">
+  <script defer src="assets/microscopy-viewer.js"></script>
+  <script defer src="assets/microscopy-runs.js"></script>
+  <script defer src="assets/microscopy-comparison.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Multimodal microscopy", "description": "How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.", "url": "https://rafallex.github.io/microscopy.html", "image": "https://rafallex.github.io/assets/og/microscopy.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -52,7 +56,8 @@
         <h1 id="case-title" style="view-transition-name: case-microscopy">Multimodal microscopy</h1>
         <p class="case-deck">I used paired brightfield and fluorescence images to classify individual oral cells and measured how adding soft labels changed performance on a Kaggle benchmark.</p>
         <div class="case-actions">
-          <a class="primary-link" href="https://github.com/rafallex/multimodal-microscopy-distillation">View the code on GitHub</a>
+          <a class="primary-link" href="#microscopy-lab">Explore the microscopy lab</a>
+          <a href="https://github.com/rafallex/multimodal-microscopy-distillation">View the code on GitHub</a>
           <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/LB_HISTORY.md">Experiment log</a>
           <a href="model-debugging.html#microscopy">Debug the contrastive run</a>
         </div>
@@ -72,16 +77,108 @@
         </dl>
       </div>
     </section>
+    <section class="microscopy-lab" id="microscopy-lab" aria-labelledby="micro-lab-title">
+      <div class="frame">
+        <h2 id="micro-lab-title">Microscopy lab</h2>
+        <p class="micro-lab-intro">Look at the same field of cells in both image channels, then compare how different training recipes scored on Kaggle.</p>
+
+        <section class="micro-panel" id="microscopy-viewer" aria-labelledby="micro-viewer-title">
+          <div class="micro-panel-head">
+            <div>
+              <h3 id="micro-viewer-title">Paired image viewer</h3>
+              <p>Synthetic brightfield and fluorescence images of the same field.</p>
+            </div>
+            <fieldset class="micro-view-controls" id="micro-view-controls" hidden>
+              <legend>View mode</legend>
+              <label><input type="radio" name="micro-view-mode" value="wipe" checked> Wipe</label>
+              <label><input type="radio" name="micro-view-mode" value="pair"> Side by side</label>
+            </fieldset>
+          </div>
+          <div class="micro-image-body">
+            <div class="micro-image-stage" id="micro-image-stage" data-mode="pair">
+              <figure class="micro-channel micro-brightfield">
+                <img src="assets/brightfield.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic brightfield field of pale cells on a light background.">
+                <figcaption>Brightfield</figcaption>
+              </figure>
+              <figure class="micro-channel micro-fluorescence">
+                <img src="assets/fluorescence.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic fluorescence view of the same field, with cells glowing blue and violet.">
+                <figcaption>Fluorescence</figcaption>
+              </figure>
+              <div class="micro-wipe-divider" aria-hidden="true"></div>
+            </div>
+            <div class="micro-image-notes">
+              <div class="micro-wipe-controls" id="micro-wipe-controls" hidden>
+                <label for="micro-reveal">Fluorescence revealed <output id="micro-reveal-value" for="micro-reveal">50%</output></label>
+                <input id="micro-reveal" type="range" min="0" max="100" value="50">
+                <p id="micro-view-caption">Fluorescence on the left, brightfield on the right.</p>
+              </div>
+              <dl class="micro-modality-notes">
+                <div><dt>Brightfield</dt><dd>Transmitted light shows cell outlines and texture.</dd></div>
+                <div><dt>Fluorescence</dt><dd>Emitted light highlights structures tagged by fluorescent markers.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="micro-panel micro-runs" id="microscopy-runs" aria-labelledby="micro-runs-title">
+          <h3 id="micro-runs-title">Compare experiment runs</h3>
+          <p>These are public Kaggle ROC AUC scores. Each run uses a full training recipe, and the recipes differ in several settings.</p>
+          <p id="micro-runs-fallback">Enable JavaScript to compare runs, or <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/LB_HISTORY.md">read the experiment log</a>.</p>
+          <div id="micro-runs-app" hidden>
+            <div class="micro-run-controls">
+              <label for="micro-first-run">First run
+                <select id="micro-first-run"></select>
+              </label>
+              <label for="micro-second-run">Second run
+                <select id="micro-second-run"></select>
+              </label>
+              <button type="button" id="micro-swap">Swap runs</button>
+            </div>
+            <div class="micro-delta" role="status" aria-atomic="true">
+              <strong id="micro-delta-value"></strong>
+              <span id="micro-delta-label"></span>
+            </div>
+            <div class="micro-run-cards" id="micro-run-cards"></div>
+            <template id="micro-run-template">
+              <article class="micro-run-card">
+                <header class="micro-run-card-head">
+                  <div>
+                    <p class="micro-run-version" data-run="version"></p>
+                    <h4 data-run="label"></h4>
+                  </div>
+                  <div class="micro-run-score">
+                    <span>ROC AUC</span>
+                    <strong data-run="auc"></strong>
+                  </div>
+                </header>
+                <dl>
+                  <div><dt>Training data</dt><dd data-run="trainingData"></dd></div>
+                  <div><dt>Targets</dt><dd data-run="targets"></dd></div>
+                  <div><dt>Recipe changes</dt><dd data-run="change"></dd></div>
+                </dl>
+                <p class="micro-run-note" data-run="note"></p>
+                <a data-run="notebook">Open notebook</a>
+              </article>
+            </template>
+            <div class="micro-run-actions">
+              <button type="button" id="micro-share">Copy comparison link</button>
+              <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/LB_HISTORY.md">See the full experiment log</a>
+            </div>
+            <div class="micro-share-field" id="micro-share-field" hidden>
+              <label for="micro-share-url">Comparison link
+                <input type="text" id="micro-share-url" readonly>
+              </label>
+            </div>
+            <p class="micro-share-status" id="micro-share-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </section>
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
           <h2>Training with two views</h2>
           <p>Each cell had paired 128 × 128 grayscale images. I encoded brightfield and fluorescence in separate EfficientNet-B0 branches, then joined their features for classification. The supervised recipe used a patient-level auxiliary loss and adapted batch-normalization statistics to account for differences across patients.</p>
-          <figure class="case-figure case-pair">
-            <img src="assets/brightfield.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic brightfield field of pale cells on a light background.">
-            <img src="assets/fluorescence.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic fluorescence view of the same field, with cells glowing blue and violet on a dark background.">
-            <figcaption>Synthetic illustration of the two input modalities, brightfield and fluorescence. These are not competition images.</figcaption>
-          </figure>
 
           <h2>What changed the score</h2>
           <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
