@@ -67,7 +67,7 @@ const debuggingCases = [
       label: 'Read the experiment log',
       url: 'https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/LB_HISTORY.md#m3-patient-identity-was-the-main-shortcut-the-model-wanted-to-learn',
     },
-    project: { label: 'View the microscopy case study', url: 'microscopy.html' },
+    project: { label: 'Compare the two runs in the microscopy lab', url: 'microscopy.html?first=v19&second=v42#microscopy-runs' },
   },
   {
     id: 'furhat',

@@ -6,8 +6,8 @@
   <title>Aang on Furhat · Rafael Proença</title>
   <meta name="description" content="How Rafael Proença built a talking Aang character on a Furhat robot that decides on its own, each turn, when to enter the Avatar State.">
   <link rel="canonical" href="https://rafallex.github.io/aang.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/aang.html">
@@ -27,7 +27,82 @@
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=10">
+  <style>
+    .face-pack {
+      max-width: 44rem;
+      padding: clamp(.65rem, 2vw, 1rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .face-pack figcaption {
+      margin: 0 0 .65rem;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .face-pack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .55rem;
+    }
+
+    .face-variant {
+      padding: clamp(.5rem, 1.65vw, .95rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .face-variant h3 {
+      margin: 0;
+      font-size: clamp(.95rem, 2.4vw, 1.25rem);
+    }
+
+    .face-variant code {
+      color: var(--muted);
+      font-size: var(--step--1);
+    }
+
+    .face-variant-palette {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(.6rem, 2.4vw, 1.15rem);
+      min-height: clamp(2.5rem, 7vw, 4.25rem);
+      margin: .65rem 0;
+      border-radius: var(--radius);
+      background: #593f30;
+    }
+
+    .face-variant-palette span {
+      width: clamp(.85rem, 3.5vw, 1.55rem);
+      aspect-ratio: 1;
+      border: 1px solid rgb(255 255 255 / .42);
+      border-radius: 2px;
+      background: #183e80;
+    }
+
+    .face-variant-palette span + span {
+      border-radius: 50%;
+      background: #919fb9;
+    }
+
+    .face-variant-avatar .face-variant-palette span {
+      background: #fff;
+    }
+
+    .face-variant-avatar .face-variant-palette span:first-child {
+      box-shadow: 0 0 .55rem .1rem #c4deff;
+    }
+
+    .face-variant dl { margin: 0; }
+    .face-variant dl > div + div { margin-top: .5rem; }
+    .face-variant dt { font-size: var(--step--1); font-weight: 650; }
+    .face-variant dd { margin: 0; font-size: var(--step--1); line-height: 1.35; }
+  </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Aang on Furhat", "description": "How Rafael Proença built a talking Aang character on a Furhat robot that decides on its own, each turn, when to enter the Avatar State.", "url": "https://rafallex.github.io/aang.html", "image": "https://rafallex.github.io/assets/og/aang.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -37,6 +112,7 @@
       <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
         <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
         <a href="cv.html">CV</a>
@@ -87,20 +163,32 @@
           <h2>A face the API cannot paint</h2>
           <p>The Furhat projects a texture onto a physical mask, and the Realtime API can only select a face that is already installed. Furhat’s character import only recombines existing library textures, so it cannot add a new marking either. The blue arrow tattoo is therefore baked into a custom FaceCore skin texture and installed as an asset pack.</p>
           <p>Each asset-pack deploy replaces the previous one, so a build script bundles both characters into one pack. They share the same skin, which keeps the arrow in exactly the same spot, and the app swaps faces when the Avatar State begins and ends.</p>
-          <table class="comparison-table text-table">
-            <caption>The two faces in the asset pack</caption>
-            <thead>
-              <tr>
-                <th scope="col">Face</th>
-                <th scope="col">Arrow</th>
-                <th scope="col">Eyes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Aang4</th><td>Deep blue</td><td>Blue-grey</td></tr>
-              <tr><th scope="row">Aang4Avatar</th><td>Glowing white, with a bloom halo</td><td>Solid-white “ghost” eyes</td></tr>
-            </tbody>
-          </table>
+          <figure class="case-figure face-pack" aria-labelledby="face-pack-caption">
+            <figcaption id="face-pack-caption">The two faces in the asset pack</figcaption>
+            <div class="face-pack-grid">
+              <div class="face-variant">
+                <h3>Calm</h3>
+                <code>Aang4</code>
+                <div class="face-variant-palette" aria-hidden="true"><span></span><span></span></div>
+                <dl>
+                  <div><dt>Arrow</dt><dd>Deep blue</dd></div>
+                  <div><dt>Eyes</dt><dd>Blue-grey</dd></div>
+                </dl>
+              </div>
+              <div class="face-variant face-variant-avatar">
+                <h3>Avatar State</h3>
+                <code>Aang4Avatar</code>
+                <div class="face-variant-palette" aria-hidden="true"><span></span><span></span></div>
+                <dl>
+                  <div><dt>Arrow</dt><dd>Glowing white, with a bloom halo</dd></div>
+                  <div><dt>Eyes</dt><dd>Solid-white “ghost” eyes</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="figure-links">
+              <a href="https://github.com/rafallex/aang-furhat/blob/e313dd59619fc9a754b8085cee7664c41b6888f1/face/aang_face_preview.png">Skin texture preview on GitHub</a>
+            </div>
+          </figure>
           <p>The skin is deliberately dark and warm, because the projector over-brightens and over-warms colours, so the white arrow and eyes stand out against it. A per-turn self-heal re-asserts the face so the robot never reverts to a stock one.</p>
 
           <h2>The Avatar State</h2>

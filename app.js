@@ -11,22 +11,74 @@ if (heroVisual) {
   toggle.hidden = false;
 }
 
+const sectionNav = document.querySelector("[data-section-nav]");
+
+if (sectionNav) {
+  const masthead = sectionNav.closest(".masthead");
+  const sections = [...sectionNav.querySelectorAll('a[href^="#"]')].map(link => ({
+    link,
+    target: document.getElementById(link.hash.slice(1))
+  })).filter(({ target }) => target);
+  let currentLink = null;
+  let updatePending = false;
+
+  function updateSection() {
+    updatePending = false;
+    const readingLine = masthead.getBoundingClientRect().bottom + 28;
+    const atBottom = window.scrollY > 0 &&
+      Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    let current = sections.findLast(({ target }) => target.getBoundingClientRect().top <= readingLine);
+    if (atBottom) {
+      // Short sections can be visible at the bottom without reaching the reading line.
+      const requested = sections.find(({ link, target }) =>
+        link.hash === window.location.hash && target.getBoundingClientRect().top >= 0
+      );
+      current = requested ?? sections.at(-1);
+    }
+    const nextLink = current?.link ?? null;
+
+    if (nextLink === currentLink) return;
+    currentLink?.removeAttribute("aria-current");
+    nextLink?.setAttribute("aria-current", "location");
+    currentLink = nextLink;
+  }
+
+  function scheduleSectionUpdate() {
+    if (updatePending) return;
+    updatePending = true;
+    window.requestAnimationFrame(updateSection);
+  }
+
+  window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
+  window.addEventListener("resize", scheduleSectionUpdate);
+  window.addEventListener("hashchange", scheduleSectionUpdate);
+  window.addEventListener("pageshow", scheduleSectionUpdate);
+  scheduleSectionUpdate();
+}
+
 const projectTools = document.querySelector(".project-tools");
 
 if (projectTools) {
   const clean = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-  const projects = [...document.querySelectorAll(".project-card")].map(card => ({
-    card,
-    category: card.dataset.category,
-    hasCaseStudy: card.querySelector("a[data-case-study]") !== null,
-    text: clean([...card.querySelectorAll(".project-topic, .project-summary h3, .project-summary > p, .project-stack li")]
-      .map(detail => detail.textContent.trim()).join(" "))
-  }));
+  const projects = [...document.querySelectorAll(".project-card")].map(card => {
+    const demo = card.querySelector("a[data-demo]");
+    const details = [...card.querySelectorAll(".project-topic, .project-summary h3, .project-summary > p, .project-stack li")]
+      .map(detail => detail.textContent.trim());
+    if (demo) details.push("interactive demo", demo.textContent.trim());
+    return {
+      card,
+      category: card.dataset.category,
+      hasCaseStudy: card.querySelector("a[data-case-study]") !== null,
+      hasDemo: demo !== null,
+      text: clean(details.join(" "))
+    };
+  });
   const categories = new Set(projects.map(project => project.category));
 
   const search = projectTools.querySelector("#project-query");
   const topic = projectTools.querySelector("#project-topic");
   const caseStudy = projectTools.querySelector("#case-study-only");
+  const demo = projectTools.querySelector("#demo-only");
   const clear = projectTools.querySelector(".reset-filters");
   const status = projectTools.querySelector("#filter-status");
   const empty = document.querySelector(".empty-projects");
@@ -42,7 +94,8 @@ if (projectTools) {
 
     for (const project of projects) {
       const match = (!topic.value || project.category === topic.value) &&
-        (!caseStudy?.checked || project.hasCaseStudy) &&
+        (!caseStudy.checked || project.hasCaseStudy) &&
+        (!demo.checked || project.hasDemo) &&
         terms.every(term => project.text.includes(term));
       project.card.hidden = !match;
       if (match) count += 1;
@@ -51,7 +104,7 @@ if (projectTools) {
     const countText = `${count} of ${projects.length} projects`;
     if (status.textContent !== countText) status.textContent = countText;
     empty.hidden = count > 0;
-    clear.disabled = !topic.value && !caseStudy?.checked && search.value === "";
+    clear.disabled = !topic.value && !caseStudy.checked && !demo.checked && search.value === "";
   }
 
   function restoreFilters() {
@@ -59,7 +112,8 @@ if (projectTools) {
     const category = params.get("topic");
     search.value = params.get("q") ?? "";
     topic.value = categories.has(category) ? category : "";
-    if (caseStudy) caseStudy.checked = params.get("case-study") === "1";
+    caseStudy.checked = params.get("case-study") === "1";
+    demo.checked = params.get("demo") === "1";
     updateProjects();
   }
 
@@ -72,7 +126,8 @@ if (projectTools) {
     const filters = [
       ["q", query],
       ["topic", topic.value],
-      ["case-study", caseStudy?.checked ? "1" : ""]
+      ["case-study", caseStudy.checked ? "1" : ""],
+      ["demo", demo.checked ? "1" : ""]
     ];
     for (const [name, value] of filters) {
       if (value) {
@@ -82,7 +137,7 @@ if (projectTools) {
       }
     }
 
-    if (query || topic.value || caseStudy?.checked) url.hash = "projects";
+    if (filters.some(([, value]) => value)) url.hash = "projects";
 
     if (url.href !== window.location.href) {
       window.history.replaceState(window.history.state, "", url.href);
@@ -91,11 +146,13 @@ if (projectTools) {
 
   search.addEventListener("input", applyFilters);
   topic.addEventListener("change", applyFilters);
-  caseStudy?.addEventListener("change", applyFilters);
+  caseStudy.addEventListener("change", applyFilters);
+  demo.addEventListener("change", applyFilters);
   clear.addEventListener("click", () => {
     search.value = "";
     topic.value = "";
-    if (caseStudy) caseStudy.checked = false;
+    caseStudy.checked = false;
+    demo.checked = false;
     applyFilters();
     search.focus();
   });

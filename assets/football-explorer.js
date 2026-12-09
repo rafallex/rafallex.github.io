@@ -30,6 +30,7 @@
   const options = Object.fromEntries(['league', 'club', 'query', 'minimum', 'sort'].map((id) => [id, element(id)]));
   const params = new URLSearchParams(location.search);
   const selected = new Set([...new Set(params.getAll('player'))].filter((id) => players.has(id)).slice(0, maxCompare));
+  const viewComparison = element('view-comparison');
   let matches = [];
   let page = 0;
 
@@ -156,6 +157,8 @@
     element('comparisons').replaceChildren(...Array.from(selected, (id) => compareCard(players.get(id))));
     element('compare-empty').hidden = Boolean(selected.size);
     element('clear').hidden = !selected.size;
+    viewComparison.hidden = !selected.size;
+    viewComparison.textContent = `View comparison (${selected.size})`;
     const count = selected.size ? `${selected.size} of ${maxCompare} selected.` : '';
     const limit = selected.size === maxCompare ? ' Remove a player to add another.' : '';
     element('compare-status').textContent = count + limit;

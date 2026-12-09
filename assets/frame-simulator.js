@@ -12,6 +12,7 @@
   let results;
   let tiles = [];
   let playback = null;
+  let shareRequest = 0;
 
   function makeTile(frame) {
     const button = document.createElement('button');
@@ -151,6 +152,7 @@
 
   function chooseFrame(id) {
     stopPlayback();
+    clearShareFeedback();
     selectFrame(id);
   }
 
@@ -165,26 +167,91 @@
       `Frame ${activeFrame + 1} of ${scenario.frames.length}, ${current.condition}. Fixed ${fixed}, adaptive ${adaptive}.`;
   }
 
-  function openRoute() {
-    stopPlayback();
-    scenario = scenarios.find(({ id }) => id === controls.route.value);
-    element('route-description').textContent = scenario.description;
-    drawTimeline();
-    scoreRoute(true);
+  function rangeParam(raw, input) {
+    if (!/^\d+$/.test(raw ?? '')) return undefined;
+    const value = Number(raw);
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const step = Number(input.step || 1);
+    if (value >= min && value <= max && (value - min) % step === 0) return value;
   }
 
+  function openRoute(sharedFrame) {
+    stopPlayback();
+    clearShareFeedback();
+    scenario = scenarios.find(({ id }) => id === controls.route.value);
+    controls.scrub.max = scenario.frames.length;
+    const frame = rangeParam(sharedFrame, controls.scrub);
+    if (frame !== undefined) activeFrame = frame - 1;
+    element('route-description').textContent = scenario.description;
+    drawTimeline();
+    scoreRoute(frame === undefined);
+  }
+
+  function clearShareFeedback() {
+    shareRequest += 1;
+    element('share-fallback').hidden = true;
+    element('share-status').textContent = '';
+  }
+
+  async function copySetupLink() {
+    clearShareFeedback();
+    const request = shareRequest;
+    const frame = activeFrame + 1;
+    const url = new URL(location.protocol === 'file:'
+      ? document.querySelector('link[rel="canonical"]').href
+      : location.href);
+    url.search = new URLSearchParams({
+      route: scenario.id,
+      budget: controls.budget.value,
+      coverage: controls.weight.value,
+      frame: String(frame),
+    }).toString();
+    url.hash = 'frame-simulator';
+
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(url.href);
+    } catch {
+      copied = false;
+    }
+
+    if (request !== shareRequest) return;
+    if (copied) {
+      element('share-status').textContent = `Setup link for frame ${frame} copied.`;
+      return;
+    }
+
+    const field = element('share-url');
+    field.value = url.href;
+    element('share-fallback').hidden = false;
+    field.focus();
+    field.select();
+    element('share-status').textContent = `Copy the selected link to share frame ${frame} and its settings.`;
+  }
+
+  const params = new URLSearchParams(location.search);
   controls.route.replaceChildren(...scenarios.map(({ id, label }) => new Option(label, id)));
-  controls.route.addEventListener('change', openRoute);
-  controls.budget.addEventListener('input', () => scoreRoute());
-  controls.weight.addEventListener('input', () => scoreRoute());
+  controls.route.value = scenarios.find(({ id }) => id === params.get('route'))?.id ?? scenarios[0].id;
+  controls.budget.value = rangeParam(params.get('budget'), controls.budget) ?? controls.budget.defaultValue;
+  controls.weight.value = rangeParam(params.get('coverage'), controls.weight) ?? controls.weight.defaultValue;
+  controls.route.addEventListener('change', () => openRoute());
+  for (const control of [controls.budget, controls.weight]) {
+    control.addEventListener('input', () => {
+      clearShareFeedback();
+      scoreRoute();
+    });
+  }
   controls.scrub.addEventListener('input', () => chooseFrame(Number(controls.scrub.value) - 1));
   element('prev').addEventListener('click', () => stepFrame(-1));
   element('next').addEventListener('click', () => stepFrame(1));
+  element('share').addEventListener('click', copySetupLink);
   element('play').addEventListener('click', () => {
     if (playback !== null) {
       stopPlayback();
       return;
     }
+    clearShareFeedback();
     if (activeFrame === scenario.frames.length - 1) selectFrame(0);
     element('play').textContent = 'Pause';
     playback = window.setInterval(() => {
@@ -219,7 +286,7 @@
     openRoute();
   });
 
-  openRoute();
+  openRoute(params.get('frame'));
   element('fallback').hidden = true;
   app.hidden = false;
 })();

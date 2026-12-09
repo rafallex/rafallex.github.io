@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research internship at Furhat Robotics · Rafael Proença</title>
+  <meta name="description" content="Rafael Proença’s research internship at Furhat Robotics, June to December 2026: attention and engagement estimation from the robot’s own multimodal recordings.">
+  <link rel="canonical" href="https://rafallex.github.io/furhat-internship.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
+  <meta property="og:url" content="https://rafallex.github.io/furhat-internship.html">
+  <meta property="og:title" content="Research internship at Furhat Robotics · Rafael Proença">
+  <meta property="og:description" content="Rafael Proença’s research internship at Furhat Robotics, June to December 2026: attention and engagement estimation from the robot’s own multimodal recordings.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/furhat-internship.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research internship at Furhat Robotics on attention and engagement estimation, June to December 2026.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research internship at Furhat Robotics · Rafael Proença">
+  <meta name="twitter:description" content="Rafael Proença’s research internship at Furhat Robotics, June to December 2026: attention and engagement estimation from the robot’s own multimodal recordings.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/furhat-internship.png">
+  <meta name="twitter:image:alt" content="Research internship at Furhat Robotics on attention and engagement estimation, June to December 2026.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=10">
+  <style>
+    .track-example {
+      padding: clamp(.65rem, 2.4vw, 1.25rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .track-example .track-frames,
+    .track-annotation {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.35rem, 1.6vw, .85rem);
+    }
+
+    .track-example .track-frames {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .track-frames li {
+      --track-position: 24%;
+      min-width: 0;
+      color: var(--muted);
+      font-size: var(--step--1);
+      line-height: 1.3;
+    }
+
+    .track-frames li:nth-child(2) {
+      --track-position: 50%;
+    }
+
+    .track-frames li:nth-child(3) {
+      --track-position: 76%;
+    }
+
+    .track-frame-view {
+      position: relative;
+      height: clamp(4.5rem, 11vw, 8rem);
+      margin-block: .35rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .track-frame-view::before {
+      position: absolute;
+      inset: auto 0 16%;
+      border-top: 1px solid var(--line);
+      content: "";
+    }
+
+    .track-detection {
+      position: absolute;
+      bottom: 17%;
+      left: var(--track-position);
+      width: clamp(1.9rem, 35%, 3.95rem);
+      height: 66%;
+      transform: translateX(-50%);
+      border: 1px solid var(--accent);
+    }
+
+    .track-detection::before,
+    .track-detection::after {
+      position: absolute;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      content: "";
+    }
+
+    .track-detection::before {
+      top: 16%;
+      left: 34%;
+      width: 32%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    .track-detection::after {
+      bottom: 12%;
+      left: 16%;
+      width: 68%;
+      height: 40%;
+      border-radius: 80% 80% 2px 2px;
+    }
+
+    .track-example .track-id {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-annotation {
+      margin-block: .6rem .8rem;
+    }
+
+    .track-annotation > div {
+      grid-column: 2 / -1;
+      padding-block-start: .45rem;
+      border-top: 1px solid var(--accent);
+      color: var(--muted);
+      font-size: var(--step--1);
+      line-height: 1.4;
+    }
+
+    .track-annotation strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .internship-workflow {
+      container-type: inline-size;
+    }
+
+    .internship-workflow figcaption {
+      margin-bottom: .55rem;
+    }
+
+    .internship-workflow .internship-steps {
+      display: grid;
+      gap: 1rem;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .internship-steps li {
+      position: relative;
+      padding: .8rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      font-size: var(--step--1);
+      line-height: 1.45;
+    }
+
+    .internship-steps strong {
+      display: block;
+      margin-bottom: .15rem;
+      font-size: var(--step-0);
+    }
+
+    .internship-steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: calc(50% - .225rem);
+      inset-block-end: -.69rem;
+      width: .45rem;
+      height: .45rem;
+      border: solid var(--accent);
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+
+    @container (min-width: 37rem) {
+      .internship-workflow .internship-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .internship-steps li:not(:last-child)::after {
+        inset: calc(50% - .225rem) -.76rem auto auto;
+        transform: rotate(-45deg);
+      }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attention and engagement for a social robot", "description": "Rafael Proença’s research internship at Furhat Robotics, June to December 2026: attention and engagement estimation from the robot’s own multimodal recordings.", "url": "https://rafallex.github.io/furhat-internship.html", "image": "https://rafallex.github.io/assets/og/furhat-internship.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#research">Back to research</a>
+        <p class="eyebrow">Research internship, Furhat Robotics, Stockholm</p>
+        <h1 id="case-title">Attention and engagement for a social robot</h1>
+        <p class="case-deck">I worked on estimating attention and engagement from the recordings a social robot captures during interactions. I built annotation tooling so each label could be tied to the same person across frames.</p>
+        <p class="case-status"><span class="case-status-dot" aria-hidden="true"></span>The internship’s recordings and results are private.</p>
+        <div class="case-actions">
+          <a class="primary-link" href="https://www.furhatrobotics.com/">Furhat Robotics</a>
+          <a href="#related">My Furhat projects</a>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Host</dt>
+            <dd>Furhat Robotics, Stockholm</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>Jun–Dec 2026</dd>
+          </div>
+          <div>
+            <dt>Area</dt>
+            <dd>Multimodal perception in HRI</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Case study and materials">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>The problem</h2>
+          <p>A robot in a conversation needs to know who is listening. Whether a person is looking at it, turning away, or waiting to speak changes what it should do next. My project focused on estimating attention and engagement from egocentric multimodal recordings captured by the robot’s own sensors.</p>
+
+          <h2>What I worked on</h2>
+          <p>I worked on collection, annotation and model training. I built the annotation tooling around a multi-object tracking pipeline, using BoT-SORT-ReID to link YOLOX detections across frames. The resulting tracks help annotators follow the same person across a recording and review labels in context.</p>
+
+          <figure class="case-figure track-example">
+            <ol class="track-frames" aria-label="Three illustrative frames" role="list">
+              <li>
+                <span>Frame 1</span>
+                <div class="track-frame-view" aria-hidden="true"><span class="track-detection"></span></div>
+                <strong class="track-id">Track 07</strong>
+              </li>
+              <li>
+                <span>Frame 2</span>
+                <div class="track-frame-view" aria-hidden="true"><span class="track-detection"></span></div>
+                <strong class="track-id">Track 07</strong>
+              </li>
+              <li>
+                <span>Frame 3</span>
+                <div class="track-frame-view" aria-hidden="true"><span class="track-detection"></span></div>
+                <strong class="track-id">Track 07</strong>
+              </li>
+            </ol>
+            <div class="track-annotation">
+              <div>
+                <span>Example annotation</span>
+                <strong>Looking toward the robot</strong>
+                <span>Track 07 · Frames 2–3</span>
+              </div>
+            </div>
+            <figcaption>Illustrative example. The person moves from left to right and keeps the same track ID.</figcaption>
+          </figure>
+
+          <figure class="case-figure internship-workflow" aria-labelledby="internship-workflow-title">
+            <figcaption id="internship-workflow-title">Internship workflow</figcaption>
+            <ol class="internship-steps" role="list">
+              <li><strong>Record</strong> Capture interactions from the robot’s point of view.</li>
+              <li><strong>Track people</strong> Link detections of each person across frames.</li>
+              <li><strong>Annotate and review</strong> Add and check labels for each tracked person.</li>
+              <li><strong>Train models</strong> Use the labeled data to train attention and engagement models.</li>
+            </ol>
+          </figure>
+
+          <h2 id="related">Related projects</h2>
+          <p>I also worked with Furhat robots in course projects and on my own.</p>
+          <ul>
+            <li><a href="furhat.html">Emotion-aware Furhat tutor</a> uses a ViT facial-expression classifier to adapt a study dialogue.</li>
+            <li><a href="aang.html">Aang on Furhat</a> is a character that decides when to enter the Avatar State.</li>
+            <li>The <a href="furhat-wellbeing.html">Furhat wellbeing check-ins study</a> compared empathetic and neutral delivery.</li>
+            <li><a href="content-safety.html">Jules on Furhat</a> examines a character’s content safeguards in Furhat AI Creator.</li>
+          </ul>
+        </article>
+        <aside class="case-aside" aria-label="Attention and engagement for a social robot materials">
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="thesis.html">Master’s thesis at AI Sweden</a></li>
+            <li><a href="https://www.furhatrobotics.com/">Furhat Robotics</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

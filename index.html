@@ -6,8 +6,8 @@
   <title>Rafael Proença · Computer vision &amp; applied ML</title>
   <meta name="description" content="Rafael Proença works on computer vision, multimodal machine learning, and robotics. Explore selected research and public projects.">
   <link rel="canonical" href="https://rafallex.github.io/">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/">
@@ -27,8 +27,8 @@
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="app.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script defer src="app.js?v=5"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Uppsala University"}, {"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Knowledge distillation", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"]}</script>
 </head>
 <body>
@@ -36,8 +36,9 @@
   <header class="masthead" id="top">
     <div class="frame bar">
       <a class="wordmark" href="#top" aria-label="Rafael Proença, home">Rafael Proença</a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Main navigation" data-section-nav>
         <a href="#work">Work</a>
+        <a href="#demos">Demos</a>
         <a href="#research">Research</a>
         <a href="#projects">Projects</a>
         <a href="cv.html">CV</a>
@@ -52,16 +53,20 @@
         <div class="hero-copy">
           <h1 id="hero-title">Rafael Proença</h1>
           <p class="lede">Computer vision &amp; applied machine learning</p>
-          <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how their predictions can be used in systems such as social robots.</p>
+          <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how social robots use those predictions to respond to people.</p>
           <div class="hero-actions">
-            <a class="primary-link" href="#work">Explore selected work</a>
-            <div class="hero-links">
-              <a href="https://github.com/rafallex">GitHub</a>
-              <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
-              <a href="cv.html">CV</a>
-            </div>
+            <a class="primary-link" href="#work">Selected work</a>
+            <a class="secondary-link" href="cv.html">View CV</a>
           </div>
-          <p class="hero-now"><strong>Research:</strong> <a href="thesis.html">master’s thesis at AI Sweden</a> (Jan–Jun 2027), after a research internship at Furhat Robotics on multimodal perception for human–robot interaction (Jun–Dec 2026).</p>
+          <div class="hero-links">
+            <a href="#demos">Try the demos</a>
+            <a href="https://github.com/rafallex">GitHub</a>
+            <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
+          </div>
+          <ul class="hero-research" aria-label="Research appointments" role="list">
+            <li><a href="thesis.html">Master’s thesis at AI Sweden</a> <span>Jan–Jun 2027</span></li>
+            <li><a href="furhat-internship.html">Furhat Robotics internship</a> <span>Jun–Dec 2026</span></li>
+          </ul>
         </div>
         <figure class="hero-visual">
           <div class="hero-visual-frame">
@@ -69,7 +74,10 @@
             <img class="hero-visual-top" src="assets/fluorescence.jpg" width="820" height="680" alt="" decoding="async">
           </div>
           <figcaption>
-            <span>Synthetic fluorescence and brightfield views of the same field of cells.</span>
+            <div>
+              <a href="microscopy.html">Multimodal microscopy</a>
+              <p>Paired synthetic images of the same field of cells.</p>
+            </div>
             <button type="button" class="hero-visual-toggle" hidden>Show brightfield</button>
           </figcaption>
         </figure>
@@ -78,14 +86,7 @@
 
     <section class="section frame selected-work" id="work" aria-labelledby="feature-title">
       <h2 id="feature-title">Selected work</h2>
-      <nav class="work-links" aria-label="Interactive demos">
-        <a href="microscopy.html#microscopy-lab">Microscopy lab</a>
-        <a href="football.html#pass-danger-explorer">Football pass explorer</a>
-        <a href="thesis.html#frame-simulator">Driving-video simulator</a>
-        <a href="model-debugging.html">Model debugging challenge</a>
-      </nav>
-
-      <article class="work-row">
+      <article class="work-row featured-work">
         <div class="work-copy">
           <h3><a href="microscopy.html" style="view-transition-name: case-microscopy">Multimodal microscopy</a></h3>
           <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me make use of unlabelled competition images.</p>
@@ -96,97 +97,164 @@
           </div>
         </div>
         <figure class="work-figure">
-          <div class="work-image">
+          <div class="work-image chart-image">
             <picture>
-              <source type="image/webp" srcset="assets/microscopy-leaderboard-640.webp 640w, assets/microscopy-leaderboard-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) 34rem, (max-width: 90rem) 40rem, 44rem">
-              <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" decoding="async" alt="Public leaderboard ROC AUC for four submissions; the final model scored 0.8236.">
+              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/microscopy-leaderboard-dark.webp">
+              <img src="assets/project-figures/microscopy-leaderboard.webp" width="960" height="576" loading="lazy" decoding="async" alt="Public leaderboard ROC AUC for four submissions; the final model scored 0.8236.">
             </picture>
           </div>
-          <figcaption>Public leaderboard scores across four submissions.</figcaption>
+          <figcaption>Public leaderboard scores for four selected versions.</figcaption>
         </figure>
       </article>
 
-      <article class="work-row">
-        <div class="work-copy">
-          <h3><a href="furhat.html" style="view-transition-name: case-furhat">Emotion-aware Furhat tutor</a></h3>
-          <p>I fine-tuned a Vision Transformer and built the vision service for a group-built tutor. The robot used the classifier’s output to adapt its dialogue and gestures.</p>
-          <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 images from the RAF-DB test set</p>
-          <div class="work-links">
-            <a href="furhat.html" aria-label="Emotion-aware Furhat tutor case study">Case study</a>
-            <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Emotion-aware Furhat tutor on GitHub">GitHub</a>
+      <div class="work-grid">
+        <article class="work-row">
+          <div class="work-copy">
+            <h3><a href="furhat.html" style="view-transition-name: case-furhat">Emotion-aware Furhat tutor</a></h3>
+            <p>I fine-tuned a Vision Transformer and built the vision service for a group-built tutor. The robot used the classifier’s output to adapt its dialogue and gestures.</p>
+            <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 images from the RAF-DB test set</p>
+            <div class="work-links">
+              <a href="furhat.html" aria-label="Emotion-aware Furhat tutor case study">Case study</a>
+              <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Emotion-aware Furhat tutor on GitHub">GitHub</a>
+            </div>
           </div>
-        </div>
-        <figure class="work-figure">
-          <div class="work-image">
-            <img src="assets/furhat-confusion.png" width="800" height="600" loading="lazy" decoding="async" alt="Confusion matrix for four facial-expression classes. Sad had the lowest recall at 0.83.">
-          </div>
-          <figcaption>Confusion matrix for the four expression classes.</figcaption>
-        </figure>
-      </article>
+          <figure class="work-figure">
+            <div class="work-image chart-image">
+              <picture>
+                <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/furhat-confusion-dark.webp">
+                <img src="assets/project-figures/furhat-confusion.webp" width="960" height="576" loading="lazy" decoding="async" alt="Confusion matrix for four facial-expression classes. Sad had the lowest recall at 0.83.">
+              </picture>
+            </div>
+            <figcaption>Confusion matrix for the four expression classes.</figcaption>
+          </figure>
+        </article>
 
-      <article class="work-row">
-        <div class="work-copy">
-          <h3><a href="aang.html" style="view-transition-name: case-aang">Aang on Furhat</a></h3>
-          <p>I built a talking Aang character on a Furhat robot. A Python app drives the robot remotely, and a custom asset pack provides the two faces. Each turn, the language model decides on its own whether the moment calls for the Avatar State.</p>
-          <p class="work-result"><strong>No keyword, no button:</strong> each reply is tagged [CALM] or [AVATAR]</p>
-          <div class="work-links">
-            <a href="aang.html" aria-label="Aang on Furhat case study">Case study</a>
-            <a href="https://github.com/rafallex/aang-furhat" aria-label="Aang on Furhat on GitHub">GitHub</a>
+        <article class="work-row">
+          <div class="work-copy">
+            <h3><a href="aang.html" style="view-transition-name: case-aang">Aang on Furhat</a></h3>
+            <p>I built a talking Aang character on a Furhat robot. A Python app drives the robot remotely, and a custom asset pack provides the two faces. Each turn, the language model decides on its own whether the moment calls for the Avatar State.</p>
+            <p class="work-result"><strong>No keyword, no button:</strong> each reply is tagged [CALM] or [AVATAR]</p>
+            <div class="work-links">
+              <a href="aang.html" aria-label="Aang on Furhat case study">Case study</a>
+              <a href="https://github.com/rafallex/aang-furhat" aria-label="Aang on Furhat on GitHub">GitHub</a>
+            </div>
           </div>
-        </div>
-        <figure class="work-figure">
-          <div class="work-image">
-            <img src="assets/aang-turn-loop.svg" width="800" height="480" loading="lazy" decoding="async" alt="Diagram of one turn: open-mic listening, a Groq LLM reply tagged CALM or AVATAR, then either Aang’s normal face and voice or the Avatar State with a face swap, LED surge, head rise, wind and a deep voice.">
-          </div>
-          <figcaption>One conversational turn, from open mic to the Avatar State.</figcaption>
-        </figure>
-      </article>
+          <figure class="work-figure">
+            <div class="work-image">
+              <img src="assets/aang-turn-loop.svg" width="800" height="480" loading="lazy" decoding="async" alt="Diagram of one turn: open-mic listening, a Groq LLM reply tagged CALM or AVATAR, then either Aang’s normal face and voice or the Avatar State with a face swap, LED surge, head rise, wind and a deep voice.">
+            </div>
+            <figcaption>One conversational turn, from open mic to the Avatar State.</figcaption>
+          </figure>
+        </article>
 
-      <article class="work-row">
-        <div class="work-copy">
-          <h3><a href="football.html" style="view-transition-name: case-football">Football pass danger</a></h3>
-          <p>I trained a gradient-boosted model on StatsBomb events to predict whether a completed pass leads to a shot within ten seconds in the same possession.</p>
-          <p class="work-result"><strong>0.390 average precision</strong> vs. a 0.065 baseline on held-out Premier League passes</p>
-          <div class="work-links">
-            <a href="football.html#pass-danger-explorer">Explore player rankings</a>
-            <a href="football.html" aria-label="Football pass danger case study">Case study</a>
-            <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
+        <article class="work-row">
+          <div class="work-copy">
+            <h3><a href="football.html" style="view-transition-name: case-football">Football pass danger</a></h3>
+            <p>I trained a gradient-boosted model on StatsBomb events to predict whether a completed pass leads to a shot within ten seconds in the same possession.</p>
+            <p class="work-result"><strong>0.390 average precision</strong> vs. a 0.065 baseline on held-out Premier League passes</p>
+            <div class="work-links">
+              <a href="football.html#pass-danger-explorer">Explore player rankings</a>
+              <a href="football.html" aria-label="Football pass danger case study">Case study</a>
+              <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
+            </div>
           </div>
-        </div>
-        <figure class="work-figure">
-          <div class="work-image">
-            <picture>
-              <source type="image/webp" srcset="assets/football-precision-recall-640.webp 640w, assets/football-precision-recall-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) 34rem, (max-width: 90rem) 40rem, 44rem">
-              <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the pass-danger model, with average precision of 0.390 and a baseline of 0.065.">
-            </picture>
-          </div>
-          <figcaption>
-            Precision–recall on held-out passes.
-            <span class="data-attribution">
-              <img src="assets/statsbomb-logo-320.png" width="320" height="51" loading="lazy" decoding="async" alt="">
-              <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
-            </span>
-          </figcaption>
-        </figure>
-      </article>
+          <figure class="work-figure">
+            <div class="work-image chart-image">
+              <picture>
+                <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/football-precision-recall-dark.webp">
+                <img src="assets/project-figures/football-precision-recall.webp" width="960" height="576" loading="lazy" decoding="async" alt="Approximate precision–recall curve traced from the published plot. Reported average precision is 0.390 and the baseline is 0.065.">
+              </picture>
+            </div>
+            <figcaption>
+              Precision–recall on held-out passes, traced from the published plot.
+              <span class="data-attribution">
+                <img src="assets/statsbomb-logo-320.png" width="320" height="51" loading="lazy" decoding="async" alt="">
+                <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
+              </span>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="work-row">
-        <div class="work-copy">
-          <h3><a href="secretary-problem.html" style="view-transition-name: case-secretary-problem">The Secretary Problem</a></h3>
-          <p>My group modelled a classic stopping problem as a Markov chain. We calculated the probability of choosing the best candidate and checked it with two different simulations.</p>
-          <p class="work-result"><strong>Skip 37 of 100</strong> for a 37.1% chance of choosing the best candidate under the model</p>
-          <div class="work-links">
-            <a href="secretary-problem.html" aria-label="The Secretary Problem case study">Case study</a>
-            <a href="https://github.com/rafallex/markov-processes-simulations/blob/main/project/Secretary_Problem_Report.pdf">Read the report (PDF)</a>
+        <article class="work-row">
+          <div class="work-copy">
+            <h3><a href="secretary-problem.html" style="view-transition-name: case-secretary-problem">The Secretary Problem</a></h3>
+            <p>My group modelled a classic stopping problem as a Markov chain. We calculated the probability of choosing the best candidate and checked it with two different simulations.</p>
+            <p class="work-result"><strong>Skip 37 of 100</strong> for a 37.1% chance of choosing the best candidate under the model</p>
+            <div class="work-links">
+              <a href="secretary-problem.html" aria-label="The Secretary Problem case study">Case study</a>
+              <a href="https://github.com/rafallex/markov-processes-simulations/blob/main/project/Secretary_Problem_Report.pdf">Read the report (PDF)</a>
+            </div>
           </div>
-        </div>
-        <figure class="work-figure">
-          <div class="work-image">
-            <img src="assets/secretary-problem-threshold.webp" width="1000" height="570" loading="lazy" decoding="async" alt="The probability of choosing the best of 100 candidates peaks at 37.1% when the first 37 are skipped.">
-          </div>
-          <figcaption>Exact success probability by number of candidates skipped.</figcaption>
-        </figure>
-      </article>
+          <figure class="work-figure">
+            <div class="work-image chart-image">
+              <picture>
+                <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/stopping-threshold-dark.webp">
+                <img src="assets/project-figures/stopping-threshold.webp" width="960" height="576" loading="lazy" decoding="async" alt="The probability of choosing the best of 100 candidates peaks at 37.1% when the first 37 are skipped.">
+              </picture>
+            </div>
+            <figcaption>Exact success probability by number of candidates skipped.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <a class="work-all" href="#projects">Browse the project archive</a>
+    </section>
+
+    <section class="section demos" id="demos" aria-labelledby="demos-title">
+      <div class="frame">
+        <h2 id="demos-title">Interactive demos</h2>
+        <ul class="demo-list" role="list">
+          <li>
+            <a class="demo-card" href="microscopy.html#microscopy-lab" aria-labelledby="demo-microscopy-title" aria-describedby="demo-microscopy-description">
+              <img src="assets/demo-previews/microscopy.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-microscopy-title">Microscopy lab</h3>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+                <p id="demo-microscopy-description">Reveal the same field of cells in brightfield and fluorescence, then compare model training runs.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="demo-card" href="thesis.html#frame-simulator" aria-labelledby="demo-driving-title" aria-describedby="demo-driving-description">
+              <img src="assets/demo-previews/driving.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-driving-title">Driving-video frame simulator</h3>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+                <p id="demo-driving-description">Set a storage budget and compare which frames two filters keep as road conditions change.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="demo-card" href="football.html#pass-danger-explorer" aria-labelledby="demo-football-title" aria-describedby="demo-football-description">
+              <img src="assets/demo-previews/football.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-football-title">Football pass danger explorer</h3>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+                <p id="demo-football-description">Filter historical StatsBomb samples and compare players by how often their passes are predicted to lead to a shot.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="demo-card" href="model-debugging.html" aria-labelledby="demo-debugging-title" aria-describedby="demo-debugging-description">
+              <img src="assets/demo-previews/debugging.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-debugging-title">Model debugging challenge</h3>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+                <p id="demo-debugging-description">Diagnose three surprising model results, then check your answers against the experiment records.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="demo-card" href="secretary-problem.html#stopping-explorer" aria-labelledby="demo-stopping-title" aria-describedby="demo-stopping-description">
+              <img src="assets/demo-previews/stopping.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-stopping-title">Secretary problem calculator</h3>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+                <p id="demo-stopping-description">Choose how many candidates to skip and see how your odds of picking the best compare with the optimum.</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="section frame research" id="research" aria-labelledby="research-title">
@@ -206,6 +274,7 @@
             <div>
               <h3>Furhat Robotics</h3>
               <p>Research internship on estimating attention and engagement from a robot’s egocentric multimodal recordings, from data collection and annotation to model training. I built annotation tooling around a BoT-SORT-ReID / YOLOX tracking pipeline.</p>
+              <p class="timeline-links"><a href="furhat-internship.html">Internship case study</a></p>
             </div>
           </article>
           <article>
@@ -231,6 +300,13 @@
           </div>
         </dl>
       </div>
+      <figure class="research-preview">
+        <a href="thesis.html?route=weather-shift&amp;budget=8&amp;coverage=70&amp;frame=13#frame-simulator" aria-labelledby="research-preview-link">
+          <img src="assets/demo-previews/frame-selection.webp" width="720" height="360" loading="lazy" decoding="async" alt="Simulator timeline for frames 7 to 18. Both filters keep frames 8 and 9 before the rain. After the change, the fixed filter keeps 13 and 14 while the adaptive filter keeps 15 and 17.">
+          <span id="research-preview-link">Try the frame simulator</span>
+        </a>
+        <figcaption>The two filters keep different frames when rain starts in this synthetic sequence.</figcaption>
+      </figure>
     </section>
 
     <section class="section archive" id="projects" aria-labelledby="projects-title">
@@ -250,10 +326,16 @@
             <button type="button" class="reset-filters">Clear filters</button>
           </div>
           <div class="project-filter-summary">
-            <label class="case-study-filter">
-              <input id="case-study-only" type="checkbox">
-              <span>With a case study</span>
-            </label>
+            <div class="project-filter-options">
+              <label>
+                <input id="case-study-only" type="checkbox">
+                <span>With a write-up</span>
+              </label>
+              <label>
+                <input id="demo-only" type="checkbox">
+                <span>With a demo</span>
+              </label>
+            </div>
             <p class="filter-status" id="filter-status" role="status"></p>
           </div>
         </div>
@@ -268,16 +350,30 @@
             <div class="project-links">
               <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy distillation on GitHub">GitHub</a>
               <a href="microscopy.html" data-case-study aria-label="Multimodal microscopy distillation case study">Case study</a>
+              <a href="microscopy.html#microscopy-lab" data-demo>Microscopy lab</a>
             </div>
           </article>
           <article class="project-card" data-category="Vision">
             <p class="project-topic">Vision</p>
             <div class="project-summary">
-              <h3>Radiology reference-segmentation tool</h3>
+              <h3><a href="thesis.html">AI Sweden master’s thesis</a></h3>
+              <p>Research plan for comparing fixed and adaptive frame selection in self-supervised learning from driving video. The simulator shows which frames each filter keeps on a synthetic drive.</p>
+              <ul class="project-stack" aria-label="Topics"><li>BDD100K</li><li>Self-supervised learning</li><li>Frame selection</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="thesis.html" data-case-study>Thesis plan</a>
+              <a href="thesis.html#frame-simulator" data-demo>Frame simulator</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="Vision">
+            <p class="project-topic">Vision</p>
+            <div class="project-summary">
+              <h3><a href="radiology.html">Radiology reference-segmentation tool</a></h3>
               <p>Ongoing team project (1MD036) for the Radiological Image Analysis group at Uppsala University. I’m building the front end, a 3D Slicer module where users load images, run the project’s segmentation models and correct the proposals, connected to the team’s FastAPI backend.</p>
               <ul class="project-stack" aria-label="Tools"><li>3D Slicer</li><li>Python</li><li>FastAPI</li></ul>
             </div>
             <div class="project-links">
+              <a href="radiology.html" data-case-study aria-label="Radiology reference-segmentation case study">Case study</a>
               <span class="project-private">Private team repository</span>
             </div>
           </article>
@@ -339,6 +435,7 @@
             <div class="project-links">
               <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
               <a href="football.html" data-case-study aria-label="Football pass danger case study">Case study</a>
+              <a href="football.html#pass-danger-explorer" data-demo>Player explorer</a>
             </div>
           </article>
           <article class="project-card" data-category="Statistics">
@@ -385,7 +482,7 @@
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/llm-trustworthiness-eval" aria-label="LLM trustworthiness evaluation on GitHub">GitHub</a>
-              <a href="model-debugging.html#fairness">Debug this result</a>
+              <a href="model-debugging.html#fairness" data-demo>Debug this result</a>
             </div>
           </article>
           <article class="project-card" data-category="Statistics">
@@ -398,6 +495,7 @@
             <div class="project-links">
               <a href="https://github.com/rafallex/markov-processes-simulations" aria-label="Markov process simulations on GitHub">GitHub</a>
               <a href="secretary-problem.html" data-case-study aria-label="The Secretary Problem case study">Case study</a>
+              <a href="secretary-problem.html#stopping-explorer" data-demo>Stopping calculator</a>
             </div>
           </article>
           <article class="project-card" data-category="ML">
@@ -428,14 +526,14 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer home-contact" id="contact">
     <div class="frame footer-main">
       <div>
         <h2>Contact</h2>
+        <a class="footer-email" href="mailto:rafaeltproenca@gmail.com">rafaeltproenca@gmail.com</a>
         <p>Stockholm, Sweden</p>
       </div>
       <ul class="contact-links">
-        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
         <li><a href="https://github.com/rafallex">GitHub</a></li>
         <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>

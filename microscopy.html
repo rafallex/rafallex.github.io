@@ -6,8 +6,8 @@
   <title>Multimodal microscopy · Rafael Proença</title>
   <meta name="description" content="How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.">
   <link rel="canonical" href="https://rafallex.github.io/microscopy.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/microscopy.html">
@@ -27,11 +27,11 @@
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="assets/microscopy-lab.css">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="assets/microscopy-lab.css?v=2">
   <script defer src="assets/microscopy-viewer.js"></script>
   <script defer src="assets/microscopy-runs.js"></script>
-  <script defer src="assets/microscopy-comparison.js"></script>
+  <script defer src="assets/microscopy-comparison.js?v=2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Multimodal microscopy", "description": "How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.", "url": "https://rafallex.github.io/microscopy.html", "image": "https://rafallex.github.io/assets/og/microscopy.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -41,6 +41,7 @@
       <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
         <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
         <a href="cv.html">CV</a>
@@ -125,6 +126,20 @@
           <p>These are public Kaggle ROC AUC scores. Each run uses a full training recipe, and the recipes differ in several settings.</p>
           <p id="micro-runs-fallback">Enable JavaScript to compare runs, or <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/LB_HISTORY.md">read the experiment log</a>.</p>
           <div id="micro-runs-app" hidden>
+            <fieldset class="micro-run-presets">
+              <legend>Suggested pairs</legend>
+              <div class="micro-preset-list">
+                <button type="button" class="micro-preset" data-run-first="v19" data-run-second="v46">
+                  Baseline to final run <span>v19 and v46</span>
+                </button>
+                <button type="button" class="micro-preset" data-run-first="v19" data-run-second="v42">
+                  Contrastive pretraining <span>v19 and v42</span>
+                </button>
+                <button type="button" class="micro-preset" data-run-first="v44" data-run-second="v46">
+                  Hard labels and soft targets <span>v44 and v46</span>
+                </button>
+              </div>
+            </fieldset>
             <div class="micro-run-controls">
               <label for="micro-first-run">First run
                 <select id="micro-first-run"></select>
@@ -182,16 +197,17 @@
 
           <h2>What changed the score</h2>
           <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission, which scored 0.8202 on the private leaderboard. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
-          <figure class="case-figure">
+          <figure class="case-figure chart-figure">
             <picture>
-              <source type="image/webp" srcset="assets/microscopy-leaderboard-640.webp 640w, assets/microscopy-leaderboard-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) calc(100vw - 5rem), (max-width: 74rem) calc(94vw - 20.5rem), 48rem">
-              <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
+              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/microscopy-leaderboard-dark.webp">
+              <img src="assets/project-figures/microscopy-leaderboard.webp" width="960" height="576" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
             </picture>
             <figcaption>
-              Public leaderboard ROC AUC across four model versions.
+              Public leaderboard ROC AUC for four selected model versions.
               <span class="figure-links">
-                <a href="assets/microscopy-leaderboard.png" aria-label="View full-size figure for the microscopy leaderboard">View full-size figure</a>
-                <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/a411867d3e1d1e0b89673eae4d944fe19589f831/presentation/figures/lb_progression.png">Source figure</a>
+                <a href="assets/project-figures/microscopy-leaderboard.webp">View full-size chart</a>
+                <a href="assets/microscopy-leaderboard.png">Original figure</a>
+                <a href="?first=v44&amp;second=v46#microscopy-runs">Compare the hard- and soft-target runs</a>
               </span>
             </figcaption>
           </figure>

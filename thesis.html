@@ -6,8 +6,8 @@
   <title>Master’s thesis at AI Sweden · Rafael Proença</title>
   <meta name="description" content="Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.">
   <link rel="canonical" href="https://rafallex.github.io/thesis.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/thesis.html">
@@ -27,11 +27,11 @@
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="assets/frame-simulator.css">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="assets/frame-simulator.css?v=2">
   <script defer src="assets/frame-simulator-model.js"></script>
   <script defer src="assets/frame-simulator-scene.js"></script>
-  <script defer src="assets/frame-simulator.js"></script>
+  <script defer src="assets/frame-simulator.js?v=2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video", "description": "Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.", "url": "https://rafallex.github.io/thesis.html", "image": "https://rafallex.github.io/assets/og/thesis.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "about": ["Self-supervised learning", "Data selection", "Continual learning", "Autonomous driving"]}</script>
 </head>
 <body class="case-page">
@@ -41,6 +41,7 @@
       <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
         <a href="index.html#research" aria-current="page">Research</a>
         <a href="index.html#projects">Projects</a>
         <a href="cv.html">CV</a>
@@ -101,7 +102,16 @@
               <input id="frame-lab-weight" type="range" min="0" max="100" step="5" value="70">
               <p class="frame-lab-novelty" id="frame-lab-novelty-value">30% novelty</p>
             </div>
-            <button type="button" id="frame-lab-reset">Reset</button>
+            <div class="frame-lab-actions">
+              <button type="button" id="frame-lab-reset">Reset</button>
+              <button type="button" id="frame-lab-share">Copy setup link</button>
+            </div>
+            <div class="frame-lab-share-link" id="frame-lab-share-fallback" hidden>
+              <label for="frame-lab-share-url">Setup link
+                <input type="text" id="frame-lab-share-url" readonly>
+              </label>
+            </div>
+            <p class="frame-lab-share-status" id="frame-lab-share-status" role="status"></p>
           </div>
           <p class="frame-lab-route-description" id="frame-lab-route-description"></p>
 

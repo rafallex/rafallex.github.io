@@ -87,6 +87,7 @@
 .football-results-bar,
 .football-panel-head,
 .football-ranking-head,
+.football-ranking-controls,
 .football-table-footer,
 .football-pagination,
 .football-comparison-top {
@@ -330,6 +331,25 @@
 .football-ranking-head {
   align-items: end;
   margin-bottom: .6rem;
+}
+
+.football-ranking-controls {
+  justify-content: start;
+  align-items: end;
+}
+
+.football-ranking-controls .primary-link {
+  margin-top: 0;
+  font-size: var(--step--1);
+}
+
+#football-compare-title {
+  scroll-margin-block-start: .5rem;
+}
+
+#football-compare-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .football-table-wrap {

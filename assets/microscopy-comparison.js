@@ -6,6 +6,7 @@
   const runs = new Map(microscopyRuns.map((run) => [run.id, run]));
   const first = element('first-run');
   const second = element('second-run');
+  const presets = app.querySelectorAll('.micro-preset');
   const params = new URLSearchParams(location.search);
   const choices = () => microscopyRuns.map(({ id, label }) => new Option(`${id} · ${label}`, id));
   first.replaceChildren(...choices());
@@ -36,12 +37,23 @@
     value.parentElement.dataset.direction = delta < 0 ? 'negative' : delta > 0 ? 'positive' : 'same';
     element('delta-label').textContent = `Public ROC AUC difference, ${right.id} minus ${left.id}`;
     element('run-cards').replaceChildren(makeCard(left), makeCard(right));
+    for (const preset of presets) {
+      const current = preset.dataset.runFirst === left.id && preset.dataset.runSecond === right.id;
+      preset.setAttribute('aria-pressed', String(current));
+    }
     element('share-field').hidden = true;
     element('share-status').textContent = '';
   }
 
   first.addEventListener('change', renderComparison);
   second.addEventListener('change', renderComparison);
+  for (const preset of presets) {
+    preset.addEventListener('click', () => {
+      first.value = preset.dataset.runFirst;
+      second.value = preset.dataset.runSecond;
+      renderComparison();
+    });
+  }
   element('swap').addEventListener('click', () => {
     const previousFirst = first.value;
     first.value = second.value;
@@ -49,7 +61,9 @@
     renderComparison();
   });
   element('share').addEventListener('click', async () => {
-    const url = new URL(location.href);
+    const url = new URL(location.protocol === 'file:'
+      ? document.querySelector('link[rel="canonical"]').href
+      : location.href);
     url.searchParams.set('first', first.value);
     url.searchParams.set('second', second.value);
     url.hash = 'microscopy-runs';

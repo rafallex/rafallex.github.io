@@ -6,8 +6,8 @@
   <title>Emotion-aware Furhat tutor · Rafael Proença</title>
   <meta name="description" content="How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.">
   <link rel="canonical" href="https://rafallex.github.io/furhat.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/furhat.html">
@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=10">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Emotion-aware Furhat tutor", "description": "How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.", "url": "https://rafallex.github.io/furhat.html", "image": "https://rafallex.github.io/assets/og/furhat.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -37,6 +37,7 @@
       <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
         <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
         <a href="cv.html">CV</a>
@@ -84,12 +85,16 @@
           </ol>
           <h2>What the evaluation showed</h2>
           <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Training the head first and then the full network worked much better than fine-tuning everything from the start.</p>
-          <figure class="case-figure">
-            <img src="assets/furhat-confusion.png" width="800" height="600" alt="Confusion matrix for angry, happy, neutral, and sad on the 2,154-image test subset. Sad had the lowest recall at 0.83." decoding="async">
+          <figure class="case-figure chart-figure">
+            <picture>
+              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/furhat-confusion-dark.webp">
+              <img src="assets/project-figures/furhat-confusion.webp" width="960" height="576" loading="lazy" decoding="async" alt="Confusion matrix for angry, happy, neutral, and sad on the 2,154-image test subset. Sad had the lowest recall at 0.83.">
+            </picture>
             <figcaption>
-              The happy class accounts for 1,185 of 2,154 test images. Sad had the lowest recall at 0.83.
+              Values are image counts. Shading shows the share within each actual class. Sad had the lowest recall at 0.83.
               <span class="figure-links">
-                <a href="assets/furhat-confusion.png" aria-label="View full-size figure for the Furhat confusion matrix">View full-size figure</a>
+                <a href="assets/project-figures/furhat-confusion.webp">View full-size chart</a>
+                <a href="assets/furhat-confusion.png">Original figure</a>
                 <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/classification_report.txt">Classification report</a>
               </span>
             </figcaption>

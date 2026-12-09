@@ -6,8 +6,8 @@
   <title>Football pass danger · Rafael Proença</title>
   <meta name="description" content="A football analytics case study on predicting shots from StatsBomb pass events with gradient boosting.">
   <link rel="canonical" href="https://rafallex.github.io/football.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbf9">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/football.html">
@@ -27,10 +27,10 @@
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="assets/football-explorer.css">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="assets/football-explorer.css?v=2">
   <script defer src="assets/football-rankings.js"></script>
-  <script defer src="assets/football-explorer.js"></script>
+  <script defer src="assets/football-explorer.js?v=2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Football pass danger", "description": "A football analytics case study on predicting shots from StatsBomb pass events with gradient boosting.", "url": "https://rafallex.github.io/football.html", "image": "https://rafallex.github.io/assets/og/football.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -40,6 +40,7 @@
       <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
         <a href="index.html#research">Research</a>
         <a href="index.html#projects">Projects</a>
         <a href="cv.html">CV</a>
@@ -137,7 +138,7 @@
             </section>
             <section class="football-compare-panel" aria-labelledby="football-compare-title">
               <div class="football-panel-head">
-                <h3 id="football-compare-title">Compare players</h3>
+                <h3 id="football-compare-title" tabindex="-1">Compare players</h3>
                 <button type="button" class="football-link-button" id="football-clear" hidden>Clear</button>
               </div>
               <p class="football-empty" id="football-compare-empty">Select up to three player–club entries from the rankings. You can compare across leagues.</p>
@@ -147,13 +148,16 @@
           </div>
           <div class="football-ranking-head">
             <h3 id="football-ranking-title">Player rankings</h3>
-            <label for="football-sort">Sort by
-              <select id="football-sort">
-                <option value="score">Highest model score</option>
-                <option value="passes">Most recorded passes</option>
-                <option value="player">Player name</option>
-              </select>
-            </label>
+            <div class="football-ranking-controls">
+              <a class="primary-link" id="football-view-comparison" href="#football-compare-title" hidden>View comparison</a>
+              <label for="football-sort">Sort by
+                <select id="football-sort">
+                  <option value="score">Highest model score</option>
+                  <option value="passes">Most recorded passes</option>
+                  <option value="player">Player name</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div class="football-table-wrap" id="football-table" role="region" aria-labelledby="football-ranking-title" tabindex="0">
             <table aria-labelledby="football-ranking-title">
@@ -205,15 +209,15 @@
           <p>I used StatsBomb event data from the 2015–16 Premier League. A completed pass counted as positive if the same team took a shot within ten seconds in the same possession. The model uses the pass’s start and end coordinates, distance, angle, direction, height, and body part.</p>
           <h2>Evaluating a rare outcome</h2>
           <p>I trained a gradient-boosted classifier on a stratified 80/20 split of 8,787 passes. About 6.5% of the test passes had a positive label, so I reported average precision alongside ROC-AUC. The positive rate gives a reference point for interpreting precision across different thresholds.</p>
-          <figure class="case-figure">
+          <figure class="case-figure chart-figure">
             <picture>
-              <source type="image/webp" srcset="assets/football-precision-recall-640.webp 640w, assets/football-precision-recall-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) calc(100vw - 5rem), (max-width: 74rem) calc(94vw - 20.5rem), 48rem">
-              <img src="assets/football-precision-recall.png" width="2067" height="1468" loading="lazy" decoding="async" alt="Precision–recall curve for the gradient-boosted model, with average precision of 0.390 and a dashed baseline at 0.065.">
+              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/football-precision-recall-dark.webp">
+              <img src="assets/project-figures/football-precision-recall.webp" width="960" height="576" loading="lazy" decoding="async" alt="Approximate precision–recall curve traced from the original gradient-boosted model figure. Reported average precision is 0.390 and the baseline is 0.065.">
             </picture>
             <figcaption>
-              Precision–recall on the held-out Premier League passes.
+              Precision–recall on held-out Premier League passes. The line was traced from the published plot. The AP and baseline values come from the original evaluation.
               <span class="figure-links">
-                <a href="assets/football-precision-recall.png" aria-label="View full-size figure for the football precision–recall curve">View full-size figure</a>
+                <a href="assets/project-figures/football-precision-recall.webp">View full-size chart</a>
                 <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/outputs/pl_pr_curve_GBoost.png">Original figure</a>
               </span>
               <span class="data-attribution">
