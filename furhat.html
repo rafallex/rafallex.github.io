@@ -83,7 +83,7 @@
             <li><strong>Respond.</strong> The dialogue controller reads the prediction each turn and asks Gemini for a reply and a gesture. A missing face or a failed API call triggers the neutral response style.</li>
           </ol>
           <h2>What the evaluation showed</h2>
-          <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Test accuracy rose from 0.76 in the earlier run to 0.96 in the two-stage run, which also used a longer schedule.</p>
+          <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Training the head first and then the full network worked much better than fine-tuning everything from the start.</p>
           <figure class="case-figure">
             <img src="assets/furhat-confusion.png" width="800" height="600" alt="Confusion matrix for angry, happy, neutral, and sad on the 2,154-image test subset. Sad had the lowest recall at 0.83." decoding="async">
             <figcaption>
