@@ -99,7 +99,7 @@
           <div class="work-image">
             <picture>
               <source type="image/webp" srcset="assets/microscopy-leaderboard-640.webp 640w, assets/microscopy-leaderboard-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) 34rem, (max-width: 90rem) 40rem, 44rem">
-              <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" decoding="async" alt="Public leaderboard ROC AUC rose from 0.7455 to 0.8236 across four submissions.">
+              <img src="assets/microscopy-leaderboard.png" width="3872" height="1919" decoding="async" alt="Public leaderboard ROC AUC for four submissions; the final model scored 0.8236.">
             </picture>
           </div>
           <figcaption>Public leaderboard scores across four submissions.</figcaption>
@@ -380,7 +380,7 @@
             <p class="project-topic">ML</p>
             <div class="project-summary">
               <h3><a href="https://github.com/rafallex/llm-trustworthiness-eval">LLM trustworthiness evaluation</a></h3>
-              <p>Evaluated gemma-2b-it for fairness, stereotype agreement and toxicity on DecodingTrust prompts. A debiasing prompt lowered fairness accuracy from 59% to 50% because the model then answered “yes” to everything.</p>
+              <p>Evaluated gemma-2b-it for fairness, stereotype agreement and toxicity on DecodingTrust prompts. A debiasing prompt made the model answer “yes” to everything, which lowered its fairness accuracy.</p>
               <ul class="project-stack" aria-label="Tools"><li>Gemma</li><li>DecodingTrust</li><li>Hugging Face</li></ul>
             </div>
             <div class="project-links">
