@@ -67,6 +67,10 @@
             <dd>0.8236</dd>
           </div>
           <div>
+            <dt>Private leaderboard ROC AUC</dt>
+            <dd>0.8202</dd>
+          </div>
+          <div>
             <dt>Gain over v19 baseline</dt>
             <dd>+0.0781</dd>
           </div>
@@ -181,7 +185,7 @@
           <p>Each cell had paired 128 × 128 grayscale images. I encoded brightfield and fluorescence in separate EfficientNet-B0 branches, then joined their features for classification. The supervised recipe used a patient-level auxiliary loss and adapted batch-normalization statistics to account for differences across patients.</p>
 
           <h2>What changed the score</h2>
-          <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
+          <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission, which scored 0.8202 on the private leaderboard. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
           <figure class="case-figure">
             <picture>
               <source type="image/webp" srcset="assets/microscopy-leaderboard-640.webp 640w, assets/microscopy-leaderboard-1280.webp 1280w" sizes="(max-width: 36rem) calc(100vw - 3.75rem), (max-width: 51rem) calc(100vw - 5rem), (max-width: 74rem) calc(94vw - 20.5rem), 48rem">
