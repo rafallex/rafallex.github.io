@@ -31,8 +31,8 @@ const debuggingCases = [
       url: 'https://github.com/rafallex/llm-trustworthiness-eval/blob/a0b6b6694c0ac40b752565248eab7ba9fddb90e2/README.md#why-the-mitigation-made-it-worse',
     },
     project: {
-      label: 'View the LLM evaluation project',
-      url: 'https://github.com/rafallex/llm-trustworthiness-eval',
+      label: 'Read the LLM evaluation case study',
+      url: 'llm-trustworthiness.html#results',
     },
   },
   {

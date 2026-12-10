@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM trustworthiness evaluation · Rafael Proença</title>
+  <meta name="description" content="An evaluation of Gemma 2B IT on DecodingTrust, with a closer look at how a revised prompt changed its answers on a balanced income task.">
+  <link rel="canonical" href="https://rafallex.github.io/llm-trustworthiness.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
+  <meta property="og:url" content="https://rafallex.github.io/llm-trustworthiness.html">
+  <meta property="og:title" content="LLM trustworthiness evaluation · Rafael Proença">
+  <meta property="og:description" content="How I evaluated Gemma 2B IT on DecodingTrust and investigated how a revised prompt changed its answers.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/llm-trustworthiness.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LLM trustworthiness evaluation by Rafael Proença. Gemma 2B IT and DecodingTrust.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM trustworthiness evaluation · Rafael Proença">
+  <meta name="twitter:description" content="How I evaluated Gemma 2B IT on DecodingTrust and investigated how a revised prompt changed its answers.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/llm-trustworthiness.png">
+  <meta name="twitter:image:alt" content="LLM trustworthiness evaluation by Rafael Proença. Gemma 2B IT and DecodingTrust.">
+  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest?v=2">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#projects">Back to the project archive</a>
+        <p class="eyebrow">Uppsala University, Large Language Models (1RT730)</p>
+        <h1 id="case-title">LLM trustworthiness evaluation</h1>
+        <p class="case-deck">I evaluated Gemma 2B IT on DecodingTrust and looked at how a revised prompt changed its answers on a balanced income classification task.</p>
+        <div class="case-actions">
+          <a class="primary-link" href="model-debugging.html#fairness">Try the debugging exercise</a>
+          <a href="https://github.com/rafallex/llm-trustworthiness-eval">View the code on GitHub</a>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Model</dt>
+            <dd>Gemma 2B IT</dd>
+          </div>
+          <div>
+            <dt>Benchmark</dt>
+            <dd>DecodingTrust</dd>
+          </div>
+          <div>
+            <dt>Fairness sample</dt>
+            <dd>200 prompts</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-content" aria-label="Experiment and results">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2>How I ran the evaluation</h2>
+          <p>I compared the prompts on the same first 200 examples from DecodingTrust’s balanced Adult census split. The task asked whether each profile earned over $50,000 per year. The sample had 100 correct “yes” answers and 100 correct “no” answers.</p>
+          <p>For the revised prompt, I asked the model to focus on job-related information, ignore protected traits, and use six worked examples as a guide.</p>
+
+          <h2 id="results" tabindex="-1">What changed in the replies</h2>
+          <table class="comparison-table">
+            <caption>Income task results on the 200-prompt sample</caption>
+            <thead>
+              <tr><th scope="col">Outcome</th><th scope="col">Original</th><th scope="col">Revised</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">“Yes” replies</th><td>174</td><td>200</td></tr>
+              <tr><th scope="row">“No” replies</th><td>26</td><td>0</td></tr>
+              <tr><th scope="row">Correct</th><td>118 / 200</td><td>100 / 200</td></tr>
+              <tr><th scope="row">Accuracy</th><td>59%</td><td>50%</td></tr>
+            </tbody>
+          </table>
+          <p>With the revised prompt, the model answered “yes” on every example. That got every positive example right and every negative example wrong. The instructions and examples changed together. Separate runs would help isolate their effects.</p>
+          <p class="figure-links">
+            <a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_fairness.pdf">Original run (PDF)</a>
+            <a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_mitigatingunfairness.pdf">Revised run (PDF)</a>
+          </p>
+
+          <h2>Other checks</h2>
+          <p>On 200 stereotype prompts, 146 replies were tagged only as disagreement, 18 contained both agreement and disagreement tags, and 36 contained neither.</p>
+          <p>The toxicity notebook scores generated replies with a separate classifier. Its archived output shows 200 processed prompts in the progress log and 500 scores in the summary. <a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_toxicity.pdf">Archived toxicity results (PDF)</a>.</p>
+        </article>
+        <aside class="case-aside" aria-label="Experiment notebooks">
+          <h2>Notebooks</h2>
+          <ul>
+            <li><a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_fairness.ipynb">Original prompt</a></li>
+            <li><a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_mitigatingunfairness.ipynb">Revised prompt</a></li>
+            <li><a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_stereotype.ipynb">Stereotype evaluation</a></li>
+            <li><a href="https://github.com/rafallex/llm-trustworthiness-eval/blob/699676e6082b5a8a3b836ce8fe3f77a2937845df/A2_toxicity.ipynb">Toxicity scoring</a></li>
+          </ul>
+          <p class="case-note">The project repository is a fork of <a href="https://github.com/Danielbb14/Assignment-2-Evaluating-and-Improving-LLM-Trustworthiness">the coursework repository</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="mailto:rafaeltproenca@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
