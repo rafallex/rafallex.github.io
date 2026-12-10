@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="stylesheet" href="assets/football-explorer.css?v=2">
   <script defer src="assets/football-rankings.js"></script>
   <script defer src="assets/football-explorer.js?v=2"></script>
@@ -57,6 +57,7 @@
         <p class="case-deck">I built a model that scores completed passes by how likely a shot is to follow within ten seconds in the same possession.</p>
         <div class="case-actions">
           <a class="primary-link" href="#pass-danger-explorer">Explore player rankings</a>
+          <a href="#case-study">Read the case study</a>
           <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/xDA_P_model.ipynb">Open the model notebook</a>
           <a href="https://github.com/rafallex/football-pass-danger-model">Project repository</a>
         </div>
@@ -205,7 +206,7 @@
     <section class="case-content" aria-label="Project details">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>From pass to outcome</h2>
+          <h2 id="case-study" tabindex="-1">From pass to outcome</h2>
           <p>I used StatsBomb event data from the 2015–16 Premier League. A completed pass counted as positive if the same team took a shot within ten seconds in the same possession. The model uses the pass’s start and end coordinates, distance, angle, direction, height, and body part.</p>
           <h2>Evaluating a rare outcome</h2>
           <p>I trained a gradient-boosted classifier on a stratified 80/20 split of 8,787 passes. About 6.5% of the test passes had a positive label, so I reported average precision alongside ROC-AUC. The positive rate gives a reference point for interpreting precision across different thresholds.</p>

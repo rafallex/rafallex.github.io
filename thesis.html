@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="stylesheet" href="assets/frame-simulator.css?v=3">
   <script defer src="assets/frame-simulator-model.js"></script>
   <script defer src="assets/frame-simulator-scene.js"></script>
@@ -59,6 +59,7 @@
         <p class="case-status"><span class="case-status-dot" aria-hidden="true"></span>Starts 18 January 2027. This page describes the plan. I’ll add results as the work progresses.</p>
         <div class="case-actions">
           <a class="primary-link" href="#frame-simulator">Try the frame simulator</a>
+          <a href="#thesis-problem">Read the thesis plan</a>
           <a href="https://aidotse.github.io/cafl4ds/">AI Sweden project overview</a>
           <a href="#questions">Research questions</a>
           <a href="#plan">Time plan</a>
@@ -203,7 +204,7 @@
     <section class="case-content" aria-label="Thesis plan">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>The problem</h2>
+          <h2 id="thesis-problem" tabindex="-1">The problem</h2>
           <p>Cars produce camera data faster than they can store it. If a model is going to keep improving from that data without anyone labelling it, something has to decide which frames are worth keeping. Keep the wrong ones, such as hours of the same empty motorway, and a self-supervised model can collapse, forget earlier conditions or overfit to whatever it sees most.</p>
           <p>AI Sweden’s project <a href="https://aidotse.github.io/cafl4ds/">Continuous, Active Federated Learning for Data Streams</a> studies this with a learning loop. A filter picks frames, a self-supervised model trains on them, and a health monitor checks the model. In the project’s earlier phases the monitor only watches and logs. My thesis is Phase 3 of the project: let the monitor steer the filter, and see what happens.</p>
 

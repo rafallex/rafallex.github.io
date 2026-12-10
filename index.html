@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script defer src="app.js?v=6"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Uppsala University"}, {"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Knowledge distillation", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"]}</script>
 </head>
@@ -76,118 +76,71 @@
     </section>
 
     <section class="section frame selected-work" id="work" aria-labelledby="feature-title">
-      <h2 id="feature-title">Selected work</h2>
-      <article class="work-row featured-work">
-        <div class="work-copy">
-          <h3><a href="microscopy.html" style="view-transition-name: case-microscopy">Multimodal microscopy</a></h3>
-          <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me make use of unlabelled competition images.</p>
-          <p class="work-result"><strong>0.8236 ROC AUC</strong> on the public Kaggle leaderboard (0.8202 private)</p>
-          <div class="work-links">
-            <a href="microscopy.html" aria-label="Multimodal microscopy case study">Case study</a>
-            <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy on GitHub">GitHub</a>
-          </div>
-        </div>
-        <figure class="work-figure">
-          <div class="work-image chart-image">
-            <picture>
-              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/microscopy-leaderboard-dark.webp?v=2">
-              <img src="assets/project-figures/microscopy-leaderboard.webp?v=2" width="960" height="576" loading="lazy" decoding="async" alt="Public leaderboard ROC AUC for four submissions; the final model scored 0.8236.">
-            </picture>
-          </div>
-          <figcaption>Public leaderboard scores for four selected versions.</figcaption>
-        </figure>
-      </article>
-
-      <div class="work-grid">
+      <div class="section-head work-head">
+        <h2 id="feature-title">Selected work</h2>
+        <a class="work-all" href="#projects">Browse the project archive</a>
+      </div>
+      <div class="work-list">
         <article class="work-row">
+          <h3><a href="microscopy.html" style="view-transition-name: case-microscopy">Multimodal microscopy</a></h3>
           <div class="work-copy">
-            <h3><a href="furhat.html" style="view-transition-name: case-furhat">Emotion-aware Furhat tutor</a></h3>
+            <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me make use of unlabelled competition images.</p>
+            <p class="work-result"><strong>0.8236 ROC AUC</strong> on the public Kaggle leaderboard (0.8202 private)</p>
+            <div class="work-links">
+              <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy on GitHub">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-row">
+          <h3><a href="furhat.html" style="view-transition-name: case-furhat">Emotion-aware Furhat tutor</a></h3>
+          <div class="work-copy">
             <p>I fine-tuned a Vision Transformer and built the vision service for a group-built tutor. The robot used the classifier’s output to adapt its dialogue and gestures.</p>
             <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 images from the RAF-DB test set</p>
             <div class="work-links">
-              <a href="furhat.html" aria-label="Emotion-aware Furhat tutor case study">Case study</a>
               <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Emotion-aware Furhat tutor on GitHub">GitHub</a>
             </div>
           </div>
-          <figure class="work-figure">
-            <div class="work-image chart-image">
-              <picture>
-                <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/furhat-confusion-dark.webp?v=2">
-                <img src="assets/project-figures/furhat-confusion.webp?v=2" width="960" height="576" loading="lazy" decoding="async" alt="Confusion matrix for four facial-expression classes. Sad had the lowest recall at 0.83.">
-              </picture>
-            </div>
-            <figcaption>Confusion matrix for the four expression classes.</figcaption>
-          </figure>
         </article>
 
         <article class="work-row">
+          <h3><a href="aang.html" style="view-transition-name: case-aang">Aang on Furhat</a></h3>
           <div class="work-copy">
-            <h3><a href="aang.html" style="view-transition-name: case-aang">Aang on Furhat</a></h3>
             <p>I built a talking Aang character on a Furhat robot. A Python app drives the robot remotely, and a custom asset pack provides the two faces. Each turn, the language model decides on its own whether the moment calls for the Avatar State.</p>
-            <p class="work-result"><strong>No keyword, no button:</strong> each reply is tagged [CALM] or [AVATAR]</p>
+            <p class="work-result">The model tags each reply <code>[CALM]</code> or <code>[AVATAR]</code>.</p>
             <div class="work-links">
-              <a href="aang.html" aria-label="Aang on Furhat case study">Case study</a>
               <a href="https://github.com/rafallex/aang-furhat" aria-label="Aang on Furhat on GitHub">GitHub</a>
             </div>
           </div>
-          <figure class="work-figure">
-            <div class="work-image">
-              <img src="assets/aang-turn-loop.svg?v=2" width="800" height="480" loading="lazy" decoding="async" alt="Diagram of one turn: open-mic listening, a Groq LLM reply tagged CALM or AVATAR, then either Aang’s normal face and voice or the Avatar State with a face swap, LED surge, head rise, wind and a deep voice.">
-            </div>
-            <figcaption>One conversational turn, from open mic to the Avatar State.</figcaption>
-          </figure>
         </article>
 
         <article class="work-row">
+          <h3><a href="football.html" style="view-transition-name: case-football">Football pass danger</a></h3>
           <div class="work-copy">
-            <h3><a href="football.html" style="view-transition-name: case-football">Football pass danger</a></h3>
             <p>I trained a gradient-boosted model on StatsBomb events to predict whether a completed pass leads to a shot within ten seconds in the same possession.</p>
             <p class="work-result"><strong>0.390 average precision</strong> vs. a 0.065 baseline on held-out Premier League passes</p>
             <div class="work-links">
               <a href="football.html#pass-danger-explorer">Explore player rankings</a>
-              <a href="football.html" aria-label="Football pass danger case study">Case study</a>
               <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
             </div>
+            <p class="data-attribution work-credit">
+              <img src="assets/statsbomb-logo-320.png" width="320" height="51" loading="lazy" decoding="async" alt="">
+              <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
+            </p>
           </div>
-          <figure class="work-figure">
-            <div class="work-image chart-image">
-              <picture>
-                <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/football-precision-recall-dark.webp?v=2">
-                <img src="assets/project-figures/football-precision-recall.webp?v=2" width="960" height="576" loading="lazy" decoding="async" alt="Approximate precision–recall curve traced from the published plot. Reported average precision is 0.390 and the baseline is 0.065.">
-              </picture>
-            </div>
-            <figcaption>
-              Precision–recall on held-out passes, traced from the published plot.
-              <span class="data-attribution">
-                <img src="assets/statsbomb-logo-320.png" width="320" height="51" loading="lazy" decoding="async" alt="">
-                <span>Data from <a href="https://github.com/hudl/open-data">StatsBomb Open Data</a></span>
-              </span>
-            </figcaption>
-          </figure>
         </article>
 
         <article class="work-row">
+          <h3><a href="secretary-problem.html" style="view-transition-name: case-secretary-problem">The Secretary Problem</a></h3>
           <div class="work-copy">
-            <h3><a href="secretary-problem.html" style="view-transition-name: case-secretary-problem">The Secretary Problem</a></h3>
             <p>My group modelled a classic stopping problem as a Markov chain. We calculated the probability of choosing the best candidate and checked it with two different simulations.</p>
             <p class="work-result"><strong>Skip 37 of 100</strong> for a 37.1% chance of choosing the best candidate under the model</p>
             <div class="work-links">
-              <a href="secretary-problem.html" aria-label="The Secretary Problem case study">Case study</a>
               <a href="https://github.com/rafallex/markov-processes-simulations/blob/main/project/Secretary_Problem_Report.pdf">Read the report (PDF)</a>
             </div>
           </div>
-          <figure class="work-figure">
-            <div class="work-image chart-image">
-              <picture>
-                <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/stopping-threshold-dark.webp?v=2">
-                <img src="assets/project-figures/stopping-threshold.webp?v=2" width="960" height="576" loading="lazy" decoding="async" alt="The probability of choosing the best of 100 candidates peaks at 37.1% when the first 37 are skipped.">
-              </picture>
-            </div>
-            <figcaption>Exact success probability by number of candidates skipped.</figcaption>
-          </figure>
         </article>
       </div>
-      <a class="work-all" href="#projects">Browse the project archive</a>
     </section>
 
     <section class="section demos" id="demos" aria-labelledby="demos-title">
