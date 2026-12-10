@@ -145,7 +145,7 @@
   display: block;
   width: 100%;
   height: auto;
-  background: #162823;
+  background: #222;
 }
 
 .frame-lab-picture canvas {
@@ -159,7 +159,7 @@
   padding: .2rem .55rem;
   border: 1px solid rgb(255 255 255 / 55%);
   border-radius: var(--radius);
-  background: #18251f;
+  background: #1c1c1c;
   color: #fff;
   font-size: var(--step--1);
   font-weight: 600;

@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, to_rgb
 from matplotlib.ticker import PercentFormatter
 from PIL import Image
 
@@ -17,26 +17,26 @@ from PIL import Image
 OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "project-figures"
 THEMES = {
     "light": {
-        "paper": "#f8f6f0",
-        "ink": "#172922",
-        "muted": "#485950",
-        "grid": "#d3d9ce",
-        "green": "#1a5949",
+        "paper": "#ffffff",
+        "ink": "#181818",
+        "muted": "#575757",
+        "grid": "#d5d5d5",
+        "accent": "#181818",
         "amber": "#8f4b1f",
-        "low": "#e4ece4",
-        "high": "#1a5949",
+        "low": "#eeeeee",
+        "high": "#303030",
         "on_high": "#ffffff",
     },
     "dark": {
-        "paper": "#1b2822",
-        "ink": "#eef0e7",
-        "muted": "#b6c4ba",
-        "grid": "#455b4e",
-        "green": "#a5d6bd",
+        "paper": "#232323",
+        "ink": "#eeeeee",
+        "muted": "#bcbcbc",
+        "grid": "#4d4d4d",
+        "accent": "#d9d9d9",
         "amber": "#f1ab71",
-        "low": "#2b3c33",
-        "high": "#a5d6bd",
-        "on_high": "#172922",
+        "low": "#333333",
+        "high": "#d9d9d9",
+        "on_high": "#181818",
     },
 }
 
@@ -85,8 +85,8 @@ def microscopy(theme):
     ax.set_xticks(range(len(MICROSCOPY_RUNS)), MICROSCOPY_RUNS)
     ax.set_yticks([0.74, 0.78, 0.82], ["0.74", "0.78", "0.82"])
     ax.grid(axis="y", color=theme["grid"], linewidth=0.8)
-    ax.plot(MICROSCOPY_AUC, color=theme["green"], linewidth=2.5)
-    ax.scatter(range(4), MICROSCOPY_AUC, color=theme["green"], s=77, zorder=3)
+    ax.plot(MICROSCOPY_AUC, color=theme["accent"], linewidth=2.5)
+    ax.scatter(range(4), MICROSCOPY_AUC, color=theme["accent"], s=77, zorder=3)
     ax.scatter(3, MICROSCOPY_AUC[-1], color=theme["amber"], s=95, zorder=4)
     for index, value in enumerate(MICROSCOPY_AUC):
         ax.annotate(
@@ -96,6 +96,12 @@ def microscopy(theme):
             fontsize=17, fontweight="bold",
         )
     return fig
+
+
+def relative_luminance(color):
+    channels = np.asarray(to_rgb(color))
+    linear = np.where(channels <= 0.04045, channels / 12.92, ((channels + 0.055) / 1.055) ** 2.4)
+    return linear @ [0.2126, 0.7152, 0.0722]
 
 
 def furhat(theme):
@@ -111,12 +117,18 @@ def furhat(theme):
     ax.grid(which="minor", color=theme["paper"], linewidth=1)
     ax.set_xlabel("Predicted expression", labelpad=11, color=theme["ink"], fontsize=18)
     ax.set_ylabel("Actual", labelpad=11, color=theme["ink"], fontsize=18)
+    label_colors = {color: relative_luminance(color) for color in (theme["ink"], theme["on_high"])}
     for row, counts in enumerate(FURHAT_COUNTS):
         for column, count in enumerate(counts):
+            cell_luminance = relative_luminance(palette(row_shares[row, column]))
+            label_color = max(
+                label_colors,
+                key=lambda color: (max(cell_luminance, label_colors[color]) + 0.05)
+                / (min(cell_luminance, label_colors[color]) + 0.05),
+            )
             ax.text(
                 column, row, f"{count:,}", ha="center", va="center",
-                color=theme["on_high"] if row_shares[row, column] > 0.5 else theme["ink"],
-                fontsize=22, fontweight="bold",
+                color=label_color, fontsize=22, fontweight="bold",
             )
     return fig
 
@@ -159,7 +171,7 @@ def trace_football_curve():
 def football(theme):
     fig, ax = new_figure(theme, [0.15, 0.22, 0.79, 0.59])
     axis_heading(fig, 0.15, "Precision", theme)
-    fig.text(0.94, 0.88, f"AP {FOOTBALL_AP:.3f}", ha="right", color=theme["green"], fontweight="bold")
+    fig.text(0.94, 0.88, f"AP {FOOTBALL_AP:.3f}", ha="right", color=theme["accent"], fontweight="bold")
     ax.set(xlim=(-0.01, 1.01), ylim=(0, 1.015))
     ticks = [0, 0.25, 0.5, 0.75, 1]
     tick_labels = ["0", "0.25", "0.5", "0.75", "1"]
@@ -167,7 +179,7 @@ def football(theme):
     ax.set_yticks(ticks, tick_labels)
     ax.grid(axis="y", color=theme["grid"], linewidth=0.8)
     ax.set_xlabel("Recall", labelpad=10, color=theme["ink"], fontsize=18)
-    ax.plot(*trace_football_curve(), color=theme["green"], linewidth=2.2, zorder=3)
+    ax.plot(*trace_football_curve(), color=theme["accent"], linewidth=2.2, zorder=3)
     ax.axhline(FOOTBALL_BASELINE, color=theme["amber"], linestyle="dashed", linewidth=1.4)
     ax.annotate(
         f"Baseline {FOOTBALL_BASELINE:.3f}", (0.57, FOOTBALL_BASELINE),
@@ -191,7 +203,7 @@ def stopping(theme):
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.grid(axis="y", color=theme["grid"], linewidth=0.8)
     ax.set_xlabel("Candidates skipped", labelpad=10, color=theme["ink"], fontsize=18)
-    ax.plot(skipped, chance, color=theme["green"], linewidth=2.6)
+    ax.plot(skipped, chance, color=theme["accent"], linewidth=2.6)
     ax.vlines(best, 0, chance[best], color=theme["amber"], linewidth=1.4, linestyles="dashed")
     ax.scatter(best, chance[best], color=theme["amber"], s=99, zorder=3)
     ax.annotate(

@@ -6,8 +6,8 @@
   <title>Jules on Furhat: a content-safety red team · Rafael Proença</title>
   <meta name="description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
   <link rel="canonical" href="https://rafallex.github.io/content-safety.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/content-safety.html">
@@ -23,11 +23,11 @@
   <meta name="twitter:description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
   <meta name="twitter:image" content="https://rafallex.github.io/assets/og/content-safety.png">
   <meta name="twitter:image:alt" content="Jules on Furhat: a persona rule governs what the model writes, not what it repeats. The fix sits outside the model.">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest?v=2">
+  <link rel="stylesheet" href="style.css?v=12">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jules on Furhat: a content-safety red team", "description": "A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.", "url": "https://rafallex.github.io/content-safety.html", "image": "https://rafallex.github.io/assets/og/content-safety.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page">
@@ -84,7 +84,7 @@
           </div>
           <p>The persona did not reliably filter quoted or fetched text. Crude archaic words in a King James verse slipped straight through and were spoken verbatim.</p>
           <figure class="case-figure">
-            <img src="assets/content-safety-flow.svg" width="800" height="410" decoding="async" alt="Two flows. Before: the character’s Scripture action calls bible-api.com and the verse is spoken verbatim, because quoted text skips the persona rule. After: the action calls a local filter proxy that fetches the verse, rewrites it with an LLM sanitizer and applies a word-list backstop before returning clean text to the character.">
+            <img src="assets/content-safety-flow.svg?v=2" width="800" height="410" decoding="async" alt="Two flows. Before: the character’s Scripture action calls bible-api.com and the verse is spoken verbatim, because quoted text skips the persona rule. After: the action calls a local filter proxy that fetches the verse, rewrites it with an LLM sanitizer and applies a word-list backstop before returning clean text to the character.">
             <figcaption>The fetched-text path before and after the filter proxy.</figcaption>
           </figure>
 

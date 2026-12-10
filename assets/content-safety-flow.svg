@@ -2,18 +2,18 @@
   <title id="t">The fetched-text path before and after the filter proxy</title>
   <desc id="d">Before: the character's Scripture action calls bible-api.com and the verse text reaches the model unfiltered, so it is spoken verbatim. After: the action calls a local filter proxy, which fetches the verse, rewrites it with an LLM sanitizer, applies a word-list backstop, and only then returns it to the character.</desc>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5b54"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#575757"/></marker>
   </defs>
   <style>
-    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1b2a25}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}
     .h{font-family:Georgia,"Times New Roman",serif;font-size:20px}
-    .s{font-size:14px;fill:#4a5b54}
-    .lab{font-size:15px;font-weight:600;fill:#1b2a25}
-    .w{fill:#fafbf9}
-    .ws{font-size:14px;fill:#d9e8e1}
-    .box{fill:#f0f4f0;stroke:#c3d2ca;stroke-width:1.5}
+    .s{font-size:14px;fill:#575757}
+    .lab{font-size:15px;font-weight:600;fill:#181818}
+    .w{fill:#fff}
+    .ws{font-size:14px;fill:#e6e6e6}
+    .box{fill:#f4f4f4;stroke:#d5d5d5;stroke-width:1.5}
     .warn{fill:#fff;stroke:#9b4a3c;stroke-width:1.5;stroke-dasharray:5 4}
-    .ln{stroke:#4a5b54;stroke-width:1.6;fill:none}
+    .ln{stroke:#575757;stroke-width:1.6;fill:none}
   </style>
   <text class="lab" x="20" y="30">Before: the persona is the only guardrail</text>
   <rect class="box" x="20" y="48" width="200" height="96" rx="8"/>
@@ -33,14 +33,14 @@
   <path class="ln" d="M500 96H574" marker-end="url(#a)"/>
   <text class="s" x="510" y="86">verse</text>
 
-  <line x1="20" y1="186" x2="780" y2="186" stroke="#d3ded7" stroke-width="1.5"/>
+  <line x1="20" y1="186" x2="780" y2="186" stroke="#d5d5d5" stroke-width="1.5"/>
 
   <text class="lab" x="20" y="226">After: a filter outside the model</text>
   <rect class="box" x="20" y="244" width="170" height="96" rx="8"/>
   <text class="h" x="38" y="278">Character</text>
   <text class="s" x="38" y="302">Hardened persona</text>
   <text class="s" x="38" y="322">(soft layer)</text>
-  <rect x="250" y="244" width="300" height="150" rx="8" fill="#185345"/>
+  <rect x="250" y="244" width="300" height="150" rx="8" fill="#363636"/>
   <text class="h w" x="270" y="278">Local filter proxy</text>
   <text class="ws" x="270" y="304">1. Fetch the verse</text>
   <text class="ws" x="270" y="326">2. LLM sanitizer rewrites it clean</text>

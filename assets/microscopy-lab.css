@@ -176,7 +176,7 @@
 .micro-wipe-divider::after {
   position: absolute;
   color: #fff;
-  background: #19362f;
+  background: #222;
   transform: translateX(-50%);
 }
 
@@ -184,7 +184,7 @@
   inset: 0 auto 0 var(--micro-split);
   width: 2px;
   background: #fff;
-  box-shadow: 0 0 0 1px #19362f;
+  box-shadow: 0 0 0 1px #222;
   content: "";
 }
 

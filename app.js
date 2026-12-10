@@ -1,16 +1,5 @@
 "use strict";
 
-const heroVisual = document.querySelector(".hero-visual");
-
-if (heroVisual) {
-  const toggle = heroVisual.querySelector(".hero-visual-toggle");
-  toggle.addEventListener("click", () => {
-    const flipped = heroVisual.classList.toggle("is-flipped");
-    toggle.textContent = flipped ? "Show fluorescence" : "Show brightfield";
-  });
-  toggle.hidden = false;
-}
-
 const sectionNav = document.querySelector("[data-section-nav]");
 
 if (sectionNav) {

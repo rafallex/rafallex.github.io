@@ -2,20 +2,20 @@
   <title id="t">The learning loop studied in the thesis</title>
   <desc id="d">A camera stream from BDD100K enters a filter that scores frames by coverage and novelty and keeps a share of them. Kept frames go to a fixed storage buffer, which trains a self-supervised model. The model also scores frames for the filter, which is the fast edge. A health monitor reads rank, drift and forgetting from the model without labels and passes them to a controller. The controller sets the filter's mixing weight and acceptance rate and can schedule replay or roll the model back. That slow edge, from the monitor back to the filter, is what the thesis closes.</desc>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5b54"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#185345"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#575757"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#363636"/></marker>
   </defs>
   <style>
-    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1b2a25}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}
     .h{font-family:Georgia,"Times New Roman",serif;font-size:20px}
-    .s{font-size:13.5px;fill:#4a5b54}
-    .tag{font-size:13px;font-weight:600;fill:#185345}
-    .note{font-size:13px;fill:#4a5b54;font-style:italic}
-    .box{fill:#f0f4f0;stroke:#c3d2ca;stroke-width:1.5}
-    .key{fill:#e3eee8;stroke:#185345;stroke-width:2}
-    .ln{stroke:#4a5b54;stroke-width:1.6;fill:none}
-    .fast{stroke:#4a5b54;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
-    .slow{stroke:#185345;stroke-width:3;fill:none}
+    .s{font-size:13.5px;fill:#575757}
+    .tag{font-size:13px;font-weight:600;fill:#363636}
+    .note{font-size:13px;fill:#575757;font-style:italic}
+    .box{fill:#f4f4f4;stroke:#d5d5d5;stroke-width:1.5}
+    .key{fill:#e6e6e6;stroke:#363636;stroke-width:2}
+    .ln{stroke:#575757;stroke-width:1.6;fill:none}
+    .fast{stroke:#575757;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .slow{stroke:#363636;stroke-width:3;fill:none}
   </style>
 
   <!-- fast edge -->

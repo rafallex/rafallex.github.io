@@ -1,6 +1,6 @@
 .debug-page {
   --debug-width: 57rem;
-  --debug-correct-surface: #edf5ef;
+  --debug-correct-surface: #ececec;
   --debug-incorrect-surface: #f9eeea;
   --debug-incorrect-ink: #853b31;
 }
@@ -431,7 +431,7 @@
 
 @media (prefers-color-scheme: dark) {
   .debug-page {
-    --debug-correct-surface: #1a2e25;
+    --debug-correct-surface: #2b2b2b;
     --debug-incorrect-surface: #342521;
     --debug-incorrect-ink: #f2b1a3;
   }

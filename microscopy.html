@@ -6,8 +6,8 @@
   <title>Multimodal microscopy · Rafael Proença</title>
   <meta name="description" content="How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.">
   <link rel="canonical" href="https://rafallex.github.io/microscopy.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141d19">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/microscopy.html">
@@ -23,12 +23,12 @@
   <meta name="twitter:description" content="How Rafael Proença used paired microscopy images and soft-target distillation to improve a Kaggle competition submission.">
   <meta name="twitter:image" content="https://rafallex.github.io/assets/og/microscopy.png">
   <meta name="twitter:image:alt" content="Multimodal microscopy case study: public leaderboard ROC AUC across submissions.">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="assets/microscopy-lab.css?v=2">
+  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest?v=2">
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="assets/microscopy-lab.css?v=3">
   <script defer src="assets/microscopy-viewer.js"></script>
   <script defer src="assets/microscopy-runs.js"></script>
   <script defer src="assets/microscopy-comparison.js?v=2"></script>
@@ -199,13 +199,13 @@
           <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabeled test cells as soft targets and weighted their loss below that of labeled cells. Averaging predictions from three seeds produced the 0.8236 submission, which scored 0.8202 on the private leaderboard. An earlier contrastive pretraining experiment scored 0.5908. The experiment log identifies patient identity as a likely shortcut.</p>
           <figure class="case-figure chart-figure">
             <picture>
-              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/microscopy-leaderboard-dark.webp">
-              <img src="assets/project-figures/microscopy-leaderboard.webp" width="960" height="576" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
+              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/microscopy-leaderboard-dark.webp?v=2">
+              <img src="assets/project-figures/microscopy-leaderboard.webp?v=2" width="960" height="576" loading="lazy" decoding="async" alt="Kaggle public leaderboard ROC AUC was 0.7455 for v19, 0.7563 for v41, 0.7812 for v44, and 0.8236 for v46.">
             </picture>
             <figcaption>
               Public leaderboard ROC AUC for four selected model versions.
               <span class="figure-links">
-                <a href="assets/project-figures/microscopy-leaderboard.webp">View full-size chart</a>
+                <a href="assets/project-figures/microscopy-leaderboard.webp?v=2">View full-size chart</a>
                 <a href="assets/microscopy-leaderboard.png">Original figure</a>
                 <a href="?first=v44&amp;second=v46#microscopy-runs">Compare the hard- and soft-target runs</a>
               </span>
