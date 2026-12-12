@@ -29,9 +29,9 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
   <script defer src="assets/site-search.js?v=5"></script>
-  <script defer src="app.js?v=10"></script>
+  <script defer src="app.js?v=11"></script>
   <!-- review-by 2027-07-01: degree ends Jun 2027; update Person jobTitle and affiliation -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png?v=2", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "affiliation": {"@type": "CollegeOrUniversity", "name": "Uppsala University"}, "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Self-supervised learning", "Semi-supervised learning", "Data selection", "Knowledge distillation", "Multimodal perception", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"], "identifier": "https://orcid.org/0009-0003-7875-1736"}</script>
 </head>
@@ -58,7 +58,7 @@
           <div class="hero-bio">
             <h1 id="hero-title">Rafael Proença</h1>
             <p class="lede">Computer vision &amp; applied machine learning</p>
-            <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how social robots use those predictions to respond to people.</p>
+            <p class="hero-detail">I’m a master’s student at Uppsala University. I study how vision models learn from fewer labels and how social robots can tell who’s paying attention.</p>
             <div class="hero-actions">
               <a class="primary-link" href="#work">Selected work</a>
               <a class="secondary-link" href="#demos">Try the demos</a>
@@ -66,11 +66,16 @@
           </div>
           <figure class="hero-figure">
             <div class="specimen-viewer">
-              <a class="specimen-field" href="microscopy.html#microscopy-lab" aria-label="Explore the synthetic cell images in the microscopy lab">
+              <div class="specimen-field">
                 <picture><source type="image/webp" srcset="assets/brightfield.webp"><img class="brightfield" src="assets/brightfield.jpg" width="820" height="680" alt="Pale cells in brightfield." fetchpriority="high" decoding="async"></picture>
                 <picture><source type="image/webp" srcset="assets/fluorescence.webp"><img class="fluorescence" src="assets/fluorescence.jpg" width="820" height="680" alt="The same cells glowing blue and violet under fluorescence." decoding="async"></picture>
-                <span class="channel-labels" aria-hidden="true"><span>Brightfield</span><span>Fluorescence</span></span>
-              </a>
+                <div class="channel-labels" aria-hidden="true">
+                  <div><span>Brightfield</span></div>
+                  <div><span>Fluorescence</span></div>
+                </div>
+                <input class="specimen-slider" type="range" min="0" max="100" value="50" aria-label="Brightfield share of the synthetic image" hidden>
+                <span class="specimen-grip" aria-hidden="true"></span>
+              </div>
               <fieldset class="specimen-controls" aria-label="Microscopy view">
                 <label><input type="radio" name="channel" value="split" checked><span>Split view</span></label>
                 <label><input type="radio" name="channel" value="brightfield"><span>Brightfield</span></label>
@@ -93,6 +98,25 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="section frame shortlist" id="shortlist" aria-labelledby="shortlist-title" tabindex="-1" hidden>
+      <div class="section-head">
+        <h2 id="shortlist-title">Project shortlist</h2>
+        <a href="#projects">Back to the archive</a>
+      </div>
+      <div class="project-list shortlist-list"></div>
+      <div class="shortlist-actions">
+        <button type="button" class="copy-shortlist">Copy link</button>
+        <button type="button" class="clear-shortlist">Clear shortlist</button>
+        <a href="cv.html">View CV</a>
+        <a href="mailto:rafaeltproenca@gmail.com">Email</a>
+        <a href="https://github.com/rafallex">GitHub</a>
+      </div>
+      <div class="shortlist-share" hidden>
+        <label>Shortlist link<input type="text" readonly></label>
+      </div>
+      <p class="shortlist-status" role="status"></p>
     </section>
 
     <section class="section frame selected-work" id="work" aria-labelledby="feature-title">
@@ -122,13 +146,26 @@
 
         <article class="work-row">
           <p class="project-topic">AI Sweden master’s thesis</p>
-          <h3><a href="thesis.html" style="view-transition-name: case-thesis">Closing the loop</a></h3>
+          <h3><a href="thesis.html" style="view-transition-name: case-thesis">Choosing which video frames to keep</a></h3>
           <div class="work-copy">
-            <p>Health-driven frame selection for self-supervised driving video. A car can’t store every frame its cameras record, so a model that keeps learning on the road has to pick what to keep.</p>
-            <p class="work-result"><strong>18 January to 6 June 2027</strong> · plan, research questions and a synthetic frame simulator</p>
+            <p>A car can’t store every frame its cameras record. For my thesis, I’ll test whether a model’s training signals can help it choose which frames to learn from.</p>
+            <p class="work-result"><strong>January–June 2027</strong> · planned study on BDD100K</p>
             <div class="work-links">
               <a href="thesis.html#questions">Read the research questions</a>
               <a href="thesis.html#frame-simulator">Try the frame simulator</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-row">
+          <p class="project-topic">Furhat Robotics research internship</p>
+          <h3><a href="furhat-internship.html">Tracking attention in a conversation</a></h3>
+          <div class="work-copy">
+            <p>When several people talk to a robot, who’s listening? I built tools that let annotators follow each person across video frames and check attention labels against the recording.</p>
+            <p class="work-result"><strong>June–December 2026</strong> · tracking with YOLOX and BoT-SORT-ReID</p>
+            <div class="work-links">
+              <a href="furhat-internship.html">Read about the internship</a>
+              <a href="furhat-internship.html#work">See the annotation workflow</a>
             </div>
           </div>
         </article>
@@ -351,6 +388,7 @@
         </div>
         <div class="project-view" hidden>
           <p class="filter-status" id="filter-status" role="status"></p>
+          <p class="pin-hint">Pin up to three projects to share a shortlist.</p>
           <button type="button" class="compact-toggle" aria-pressed="false" aria-controls="project-list">Compact view</button>
         </div>
         <div class="project-list" id="project-list">
@@ -389,6 +427,18 @@
             <div class="project-links">
               <a href="radiology.html" data-case-study aria-label="Radiology reference-segmentation case study">Case study</a>
               <span class="project-private">Private team repository</span>
+            </div>
+          </article>
+          <article class="project-card" data-id="furhat-internship" data-category="Robotics">
+            <p class="project-topic">Robotics</p>
+            <div class="project-summary">
+              <h3><a href="furhat-internship.html">Furhat Robotics research internship</a></h3>
+              <p>Built annotation tools for tracking people across a social robot’s recordings and helped train models to estimate attention and engagement.</p>
+              <ul class="project-stack" aria-label="Tools and methods"><li>YOLOX</li><li>BoT-SORT-ReID</li><li>Multi-object tracking</li></ul>
+            </div>
+            <div class="project-links">
+              <a href="furhat-internship.html" data-case-study aria-label="Furhat Robotics internship case study">Case study</a>
+              <a href="furhat-internship.html#work">Annotation workflow</a>
             </div>
           </article>
           <article class="project-card" data-id="furhat" data-category="Robotics">
@@ -539,6 +589,11 @@
           </article>
         </div>
         <p class="empty-projects" hidden>No projects match. Try a shorter search or clear the filters.</p>
+        <div class="shortlist-bar" hidden>
+          <p class="pin-count" role="status"></p>
+          <a href="#shortlist">View shortlist <span aria-hidden="true">↑</span></a>
+          <button type="button" class="copy-shortlist">Copy link</button>
+        </div>
       </div>
     </section>
   </main>

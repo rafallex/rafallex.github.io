@@ -1,6 +1,22 @@
 "use strict";
 
 (() => {
+  const viewer = document.querySelector(".specimen-viewer");
+  if (viewer) {
+    const slider = viewer.querySelector(".specimen-slider");
+    const modes = viewer.querySelector(".specimen-controls");
+    function showSplit() {
+      const percent = slider.valueAsNumber;
+      viewer.style.setProperty("--split", `${percent}%`);
+      slider.setAttribute("aria-valuetext", `${percent}% brightfield, ${100 - percent}% fluorescence`);
+      slider.hidden = modes.querySelector(":checked").value !== "split";
+    }
+    slider.addEventListener("input", showSplit);
+    modes.addEventListener("change", showSplit);
+    window.addEventListener("pageshow", showSplit);
+    showSplit();
+  }
+
   const sectionNav = document.querySelector("[data-section-nav]");
 
   if (sectionNav) {
@@ -185,207 +201,153 @@
   }
 
   const projectList = document.getElementById("project-list");
-  const workSection = document.getElementById("work");
+  const shortlist = document.getElementById("shortlist");
 
-  if (projectList && workSection) {
-    const LIMIT = 3;
+  if (projectList && shortlist) {
+    const limit = 3;
     const cards = new Map(
       [...projectList.querySelectorAll(".project-card[data-id]")].map(card => [card.dataset.id, card])
     );
-    const status = document.getElementById("filter-status");
-    const archiveHeading = document.getElementById("projects-title");
-    const canonical = document.querySelector('link[rel="canonical"]')?.href ?? "https://rafallex.github.io/";
-    const contactEmail = document.querySelector("#contact a[href^='mailto:']");
-    const contactGitHub = document.querySelector("#contact a[href='https://github.com/rafallex']");
-    const canUpdateUrl = ["http:", "https:"].includes(window.location.protocol);
+    const archive = document.getElementById("projects");
+    const bar = archive.querySelector(".shortlist-bar");
+    const count = bar.querySelector(".pin-count");
+    const list = shortlist.querySelector(".shortlist-list");
+    const fallback = shortlist.querySelector(".shortlist-share");
+    const field = fallback.querySelector("input");
+    const copyStatus = shortlist.querySelector(".shortlist-status");
+    const canonical = document.querySelector('link[rel="canonical"]').href;
+    const canUpdateUrl = ["http:", "https:"].includes(location.protocol);
     let pins = [];
-    let section = null;
-    let statusTimer = 0;
-    let previousStatus = "";
+    let copyRequest = 0;
+    let copyTimer;
 
     function readPins() {
-      const value = new URLSearchParams(window.location.search).get("shortlist") ?? "";
-      const ids = [];
-      for (const id of value.split(",").map(part => part.trim())) {
-        if (cards.has(id) && !ids.includes(id)) ids.push(id);
-        if (ids.length === LIMIT) break;
-      }
-      return ids;
+      const value = new URLSearchParams(location.search).get("shortlist") ?? "";
+      const ids = value.split(",").map(id => id.trim()).filter(id => cards.has(id));
+      return [...new Set(ids)].slice(0, limit);
     }
 
-    function shortlistQuery(params) {
-      // Ids are plain slugs, so the list is written with literal commas.
-      const rest = params.toString().replace(/%2C/gi, ",");
-      const list = pins.length ? `shortlist=${pins.join(",")}` : "";
-      const query = [list, rest].filter(Boolean).join("&");
-      return query ? `?${query}` : "";
-    }
-
-    function writeUrl() {
+    function updateUrl() {
       if (!canUpdateUrl) return;
-      const url = new URL(window.location.href);
-      if (!pins.length && !url.searchParams.has("shortlist")) return;
-      url.searchParams.delete("shortlist");
-      url.search = shortlistQuery(url.searchParams);
-      if (url.href !== window.location.href) {
-        window.history.replaceState(window.history.state, "", url.href);
-      }
+      const url = new URL(location.href);
+      if (pins.length) url.searchParams.set("shortlist", pins.join(","));
+      else url.searchParams.delete("shortlist");
+      url.search = url.search.replace(/%2C/gi, ",");
+      if (!pins.length && url.hash === "#shortlist") url.hash = "projects";
+      if (url.href !== location.href) history.replaceState(history.state, "", url.href);
     }
 
-    function announce(message) {
-      if (!status) return;
-      // A second refusal within 4 s must not treat the first message as the text to restore.
-      if (!statusTimer) previousStatus = status.textContent;
-      const previous = previousStatus;
-      window.clearTimeout(statusTimer);
-      status.textContent = message;
-      statusTimer = window.setTimeout(() => {
-        statusTimer = 0;
-        if (status.textContent === message) status.textContent = previous;
-      }, 4000);
-    }
+    const pinSummary = () => `${pins.length} of ${limit} pinned`;
 
-    function makeLink(href, text) {
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = text;
-      return link;
-    }
-
-    function buildSection() {
-      const element = document.createElement("section");
-      element.className = "section frame shortlist";
-      element.id = "shortlist";
-      element.setAttribute("aria-labelledby", "shortlist-title");
-
-      const heading = document.createElement("h2");
-      heading.id = "shortlist-title";
-      heading.tabIndex = -1;
-      heading.textContent = "Shortlist";
-
-      const list = document.createElement("div");
-      list.className = "project-list shortlist-list";
-
-      const actions = document.createElement("div");
-      actions.className = "shortlist-actions";
-      actions.append(makeLink("cv.html", "View CV"));
-      if (contactEmail) actions.append(makeLink(contactEmail.getAttribute("href"), "Email"));
-      if (contactGitHub) actions.append(makeLink(contactGitHub.getAttribute("href"), "GitHub"));
-
-      const copy = document.createElement("button");
-      copy.type = "button";
-      copy.textContent = "Copy link";
-      const clear = document.createElement("button");
-      clear.type = "button";
-      clear.textContent = "Clear";
-      actions.append(copy, clear);
-
-      const fallback = document.createElement("div");
-      fallback.className = "shortlist-share";
+    function resetCopy() {
+      copyRequest++;
+      clearTimeout(copyTimer);
       fallback.hidden = true;
-      const label = document.createElement("label");
-      label.textContent = "Shortlist link";
-      const field = document.createElement("input");
-      field.type = "text";
-      field.readOnly = true;
-      label.append(field);
-      fallback.append(label);
-
-      const copyStatus = document.createElement("p");
-      copyStatus.className = "shortlist-status";
-      copyStatus.setAttribute("role", "status");
-
-      copy.addEventListener("click", async () => {
-        fallback.hidden = true;
-        copyStatus.textContent = "";
-        const url = new URL(canonical);
-        url.search = shortlistQuery(new URLSearchParams());
-        url.hash = "";
-        try {
-          await navigator.clipboard.writeText(url.href);
-          copyStatus.textContent = "Shortlist link copied.";
-        } catch {
-          field.value = url.href;
-          fallback.hidden = false;
-          field.focus();
-          field.select();
-          copyStatus.textContent = "Copy the selected link to share this shortlist.";
-        }
-      });
-      clear.addEventListener("click", () => {
-        pins = [];
-        update();
-        if (archiveHeading) {
-          archiveHeading.tabIndex = -1;
-          archiveHeading.focus();
-        }
-      });
-
-      element.append(heading, list, actions, fallback, copyStatus);
-      return element;
+      field.value = "";
+      copyStatus.textContent = "";
+      count.textContent = pinSummary();
     }
 
-    function renderSection() {
-      if (!pins.length) {
-        section?.remove();
-        section = null;
-        return;
+    async function copyLink(event) {
+      resetCopy();
+      const request = copyRequest;
+      const fromBar = bar.contains(event.currentTarget);
+      const url = new URL(canonical);
+      url.search = `shortlist=${pins.join(",")}`;
+      url.hash = "shortlist";
+      try {
+        await navigator.clipboard.writeText(url.href);
+        if (request !== copyRequest) return;
+        const feedback = fromBar ? count : copyStatus;
+        feedback.textContent = "Link copied";
+        copyTimer = setTimeout(resetCopy, 3000);
+      } catch {
+        if (request !== copyRequest) return;
+        field.value = url.href;
+        fallback.hidden = false;
+        copyStatus.textContent = "Copy the selected link to share this shortlist.";
+        field.focus();
+        field.select();
       }
-      if (!section) {
-        section = buildSection();
-        workSection.before(section);
-      }
-      section.querySelector(".shortlist-list").replaceChildren(...pins.map(id => {
-        const clone = cards.get(id).cloneNode(true);
-        clone.hidden = false;
-        clone.querySelector(".pin-toggle")?.remove();
-        return clone;
-      }));
     }
 
-    function updateButtons() {
+    function render() {
+      resetCopy();
+      shortlist.hidden = bar.hidden = !pins.length;
       for (const [id, card] of cards) {
         const button = card.querySelector(".pin-toggle");
         const pinned = pins.includes(id);
         button.setAttribute("aria-pressed", String(pinned));
         button.textContent = pinned ? "Pinned" : "Pin";
+        button.disabled = !pinned && pins.length === limit;
       }
+
+      list.replaceChildren(...pins.map(id => {
+        const clone = cards.get(id).cloneNode(true);
+        clone.hidden = false;
+        const remove = clone.querySelector(".pin-toggle");
+        remove.removeAttribute("aria-pressed");
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove ${clone.querySelector("h3").textContent} from shortlist`);
+        return clone;
+      }));
     }
 
-    function update() {
-      updateButtons();
-      renderSection();
-      writeUrl();
+    function showArchive() {
+      const heading = document.getElementById("projects-title");
+      heading.tabIndex = -1;
+      heading.focus();
     }
 
     for (const [id, card] of cards) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "pin-toggle";
-      const title = card.querySelector("h3")?.textContent.trim() ?? id;
-      button.setAttribute("aria-label", `Pin ${title} to the shortlist`);
+      button.setAttribute("aria-label", `Pin ${card.querySelector("h3").textContent} to the shortlist`);
       button.addEventListener("click", () => {
-        if (pins.includes(id)) {
-          pins = pins.filter(pin => pin !== id);
-        } else if (pins.length >= LIMIT) {
-          announce("Shortlist holds three projects");
-          return;
-        } else {
-          pins = [...pins, id];
-        }
-        update();
+        // Adding the shortlist above the archive should not move the clicked row.
+        const top = card.getBoundingClientRect().top;
+        pins = pins.includes(id) ? pins.filter(pin => pin !== id) : [...pins, id];
+        render();
+        updateUrl();
+        window.scrollBy({ top: card.getBoundingClientRect().top - top, behavior: "instant" });
       });
-      card.querySelector(".project-links")?.append(button);
+      card.querySelector(".project-links").append(button);
     }
 
+    list.addEventListener("click", event => {
+      const button = event.target.closest(".pin-toggle");
+      if (!button) return;
+      const index = pins.indexOf(button.closest(".project-card").dataset.id);
+      pins.splice(index, 1);
+      render();
+      updateUrl();
+      if (pins.length) list.querySelectorAll(".pin-toggle")[Math.min(index, pins.length - 1)].focus();
+      else showArchive();
+    });
+
+    document.querySelectorAll(".copy-shortlist").forEach(button => button.addEventListener("click", copyLink));
+    shortlist.querySelector(".clear-shortlist").addEventListener("click", () => {
+      pins = [];
+      render();
+      updateUrl();
+      showArchive();
+    });
+
     pins = readPins();
-    update();
-    if (section) {
-      // Otherwise a reload restores the old scroll position after this jump.
-      if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-      const heading = section.querySelector("h2");
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: "start", behavior: "instant" });
+    render();
+    if (canUpdateUrl) {
+      window.addEventListener("popstate", () => {
+        const restored = readPins();
+        if (restored.join() === pins.join()) return;
+        pins = restored;
+        render();
+      });
+    }
+    // Older shared links had no fragment. Respect explicit destinations such as #projects.
+    if (pins.length && !location.hash) {
+      shortlist.focus({ preventScroll: true });
+      shortlist.scrollIntoView({ block: "start", behavior: "instant" });
     }
   }
 })();

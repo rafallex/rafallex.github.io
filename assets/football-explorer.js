@@ -95,11 +95,11 @@
 
   // The expanded tap areas overlap. Pick the closest centre in screen pixels
   // so a marker's order in the DOM never decides which player gets selected.
-  function inspectPoint(event) {
+  function inspectPoint(event, position = event) {
     if (!event.target.closest('.football-marker')) return;
     const bounds = plot.getBoundingClientRect();
-    const x = event.clientX - bounds.left - plot.clientLeft;
-    const y = bounds.top + plot.clientHeight - event.clientY;
+    const x = position.clientX - bounds.left - plot.clientLeft;
+    const y = bounds.top + plot.clientHeight - position.clientY;
     const width = plot.clientWidth;
     const height = plot.clientHeight;
     let nearest;
@@ -266,11 +266,19 @@
     updateClubs();
     renderResults();
   });
+  // Mobile browsers may move the click towards a nearby tap target.
+  // Keep the original coordinates, but wait for a click so scrolling is safe.
+  let touchStart;
+  plot.addEventListener('pointerdown', (event) => {
+    touchStart = event.pointerType === 'touch' ? { clientX: event.clientX, clientY: event.clientY } : undefined;
+  });
+  plot.addEventListener('pointercancel', () => { touchStart = undefined; });
   plot.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'mouse') inspectPoint(event);
   });
   plot.addEventListener('click', (event) => {
-    const id = inspectPoint(event);
+    const id = inspectPoint(event, touchStart);
+    touchStart = undefined;
     if (id) togglePlayer(id);
   });
   for (const id of ['club', 'minimum', 'sort']) options[id].addEventListener('change', () => renderResults());
