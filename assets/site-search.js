@@ -16,6 +16,7 @@
     ["AI Sweden master’s thesis", "Research", "thesis.html", "project closing the loop computer vision driving video self-supervised learning SSL frame selection BDD100K"],
     ["Furhat Robotics internship", "Research", "furhat-internship.html", "social robot attention engagement annotation tracking YOLOX BoT-SORT"],
     ["Multimodal microscopy distillation", "Project", "microscopy.html", "computer vision cells cancer PyTorch EfficientNet Kaggle"],
+    ["Microscopy: what didn’t work", "Project", "microscopy.html#checks", "seed noise floor contrastive InfoNCE patient identity shortcut failed experiments"],
     ["Radiology reference segmentation", "Project", "radiology.html", "computer vision medical imaging 3D Slicer Python FastAPI"],
     ["Emotion-aware Furhat tutor", "Project", "furhat.html", "robotics PyTorch ViT FastAPI vision transformer facial expressions RAF-DB"],
     ["Aang on Furhat", "Project", "aang.html", "robotics avatar Python realtime API Groq edge-tts"],

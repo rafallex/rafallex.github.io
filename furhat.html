@@ -30,7 +30,7 @@
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=2"></script>
+  <script defer src="assets/site-search.js?v=3"></script>
   <link rel="stylesheet" href="assets/furhat-matrix.css?v=1">
   <script defer src="assets/furhat-matrix.js?v=1"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Emotion-aware Furhat tutor", "description": "How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.", "url": "https://rafallex.github.io/furhat.html", "image": "https://rafallex.github.io/assets/og/furhat.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-04", "dateModified": "2026-12-12"}</script>
@@ -72,6 +72,10 @@
             <dd>0.93</dd>
           </div>
           <div>
+            <dt>Test accuracy</dt>
+            <dd>0.96</dd>
+          </div>
+          <div>
             <dt>RAF-DB test subset</dt>
             <dd>2,154 images</dd>
           </div>
@@ -89,7 +93,7 @@
             <li><strong>Respond.</strong> The dialogue controller reads the prediction each turn and asks Gemini for a reply and a gesture. A missing face or a failed API call triggers the neutral response style.</li>
           </ol>
           <h2>What the evaluation showed</h2>
-          <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Training the head first and then the full network worked much better than fine-tuning everything from the start.</p>
+          <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. An earlier run that fine-tuned the whole network from the first epoch, for five epochs, reached 0.76 test accuracy. The two-phase schedule reached 0.96. The earlier run also trained for fewer epochs, so this is not a controlled comparison.</p>
           <p>Sad had the lowest recall. The model identified 134 of the 162 images labelled sad (82.7%). Of the 28 it missed, it classified 11 as happy, 9 as neutral and 8 as angry.</p>
           <p>The scores measure agreement with four annotated facial-expression classes in RAF-DB. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
         </article>
