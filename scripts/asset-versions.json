@@ -1,7 +1,7 @@
 {
   "app.js": {
-    "sha256": "5c8af8af48e9ab47f15ddb0eaf37398d23bf639089cdf4e61e7bc6ff961e2765",
-    "v": "9"
+    "sha256": "14c05b2511de7dd0b229a0b205f2f7284f743204a92c32732ded3768aa17d9cf",
+    "v": "10"
   },
   "assets/case-nav.js": {
     "sha256": "65f7155928c0c564cb6322a496609dd7cd75ce6630262760d2e35cd9c09b53df",
@@ -12,8 +12,8 @@
     "v": "4"
   },
   "assets/digit-lab.css": {
-    "sha256": "7447a8a05f64f82769e03c05f71d59d7457a6e97a8caf1495d731fcd08d5c650",
-    "v": "2"
+    "sha256": "b31d812c509fc9f99ba9c94005938d17074e60df9f88887a0eb89aee43097fff",
+    "v": "3"
   },
   "assets/digit-lab.js": {
     "sha256": "923a9bc415158f931ec6135f41306aed67e2c4f005f978d8a21187275b54ef64",
@@ -28,16 +28,16 @@
     "v": "1"
   },
   "assets/football-explorer.css": {
-    "sha256": "9b601bc5171f8cff376fb7ea341ea5b5c5f2be6c6752c2ad5e140fa363a058cf",
-    "v": "3"
+    "sha256": "89aa79a14d40a0f3e4feb68985f11118688652e499f22afbf643091bd2dbb858",
+    "v": "4"
   },
   "assets/football-explorer.js": {
     "sha256": "69886e42df5a272e703e49240bd75c179b22ee46aa27c31d73f2cab618fe5d94",
     "v": "4"
   },
   "assets/football-rankings.js": {
-    "sha256": "7d65e05c9d5acf8220956d296789b07042c14cedf545d3b3a4e12e190a913a77",
-    "v": "1"
+    "sha256": "0235f29cf817c670d1153989fcfebc7501ab406c02cd2c620f63a217f7977b59",
+    "v": "2"
   },
   "assets/frame-simulator-model.js": {
     "sha256": "4be9437c5888eb7610eddda53ff1aed437e2de537d4a9996dbe03761258f0588",
@@ -48,28 +48,28 @@
     "v": "1"
   },
   "assets/frame-simulator.css": {
-    "sha256": "85056f3d132aa4314698a90ac040943ec532d5fbe9b5cf32b7d2be1a6f49eb48",
-    "v": "3"
+    "sha256": "9329ddeee2e6a13b277f89ce7db59234202818447ec8011a2d6afb7895973827",
+    "v": "4"
   },
   "assets/frame-simulator.js": {
     "sha256": "ce37bb84dbbcdced37fa15289e658089dc8a7eaa3f514aa5cd030019f1ac838d",
     "v": "4"
   },
   "assets/furhat-matrix.css": {
-    "sha256": "c1fd191276c7796e9636a5c951f049ec62a9da8665c68b95f1972367b4c7ab24",
-    "v": "1"
+    "sha256": "8bb98320d7e166adf7ee96e0e45217ef21267c102f7bbbb44f2684965f32872a",
+    "v": "2"
   },
   "assets/furhat-matrix.js": {
-    "sha256": "a4b1fb803cd5f06df8a5d321bb820768f49067f3ef2e5a063a3b2bcdae507300",
-    "v": "1"
+    "sha256": "60e6601db9c09282ccd86eba23bbeb1fe4b9e7a3b4ea12fa245593706a8a7371",
+    "v": "2"
   },
   "assets/microscopy-comparison.js": {
     "sha256": "c8e9757e2f9f5124cc93c6bd4ecc5982d95033ede3c3e84f4f928dfb93db491f",
     "v": "4"
   },
   "assets/microscopy-lab.css": {
-    "sha256": "5fcf8ce8eebe538c9c0a69f76743fd04ec884b37b4d7f542d080e6684d28154b",
-    "v": "4"
+    "sha256": "3b56b5faf2756048aeda35b539d42b71d9c1512ed5e4a4f969d8db0f04c3d647",
+    "v": "5"
   },
   "assets/microscopy-runs.js": {
     "sha256": "5817c4edbe3fd94dc68efd87044445ebbb50c075ff748085bb76ab7880d36618",
@@ -80,8 +80,8 @@
     "v": "1"
   },
   "assets/model-debugging.css": {
-    "sha256": "520376b8a268e66119ac23c777a854791a083beca4b4ebe7e8f58bbe4c4504fd",
-    "v": "5"
+    "sha256": "0a32c56c949a206300414bb3e20c1bbf3f7e4dc03b2869ecd0f3fbada18311eb",
+    "v": "6"
   },
   "assets/model-debugging.js": {
     "sha256": "b90c54ed7c515531d00ce79b29975c22c6f6ee982ad8c73462d95bbab78d9f8a",
@@ -92,11 +92,11 @@
     "v": "5"
   },
   "secretary.js": {
-    "sha256": "52beafa050d659da4bddba50f50cec4d2bee61fbaf9a3ebdf172ab4df1c8ad57",
-    "v": "3"
+    "sha256": "617a6bace426a6952236301502810626676fbaf435cdece365371f66aaf60851",
+    "v": "4"
   },
   "style.css": {
-    "sha256": "5347115d0d952952c652b3ee1cb301ecce1800bbaff94926ec693460abeb9449",
-    "v": "24"
+    "sha256": "20303d73589d262b3d6d1923b6574a0a5442f5fe4807c3f530fe13f8737a013c",
+    "v": "25"
   }
 }

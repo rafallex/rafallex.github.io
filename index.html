@@ -29,9 +29,9 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=25">
   <script defer src="assets/site-search.js?v=5"></script>
-  <script defer src="app.js?v=9"></script>
+  <script defer src="app.js?v=10"></script>
   <!-- review-by 2027-07-01: degree ends Jun 2027; update Person jobTitle and affiliation -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png?v=2", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "affiliation": {"@type": "CollegeOrUniversity", "name": "Uppsala University"}, "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Self-supervised learning", "Semi-supervised learning", "Data selection", "Knowledge distillation", "Multimodal perception", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"], "identifier": "https://orcid.org/0009-0003-7875-1736"}</script>
 </head>
@@ -42,8 +42,8 @@
       <a class="wordmark" href="#top" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation" data-section-nav>
         <a href="#work">Work</a>
-        <a href="#demos">Demos</a>
         <a href="#research">Research</a>
+        <a href="#demos">Demos</a>
         <a href="#projects">Projects</a>
         <a href="cv.html">CV</a>
         <a href="#contact">Contact</a>
@@ -190,6 +190,64 @@
       </div>
     </section>
 
+    <section class="section frame research" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research &amp; education</h2>
+      <div class="research-body">
+        <div class="interests">
+          <h3>Research interests</h3>
+          <p>I’m interested in how vision models can learn from fewer labels and better-chosen data. <a href="thesis.html#questions">My thesis asks</a> whether a model’s own training signals can decide which frames of driving video are worth learning from. <a href="furhat-internship.html">At Furhat</a>, I worked on perceiving attention and engagement from a robot’s own recordings, and <a href="microscopy.html#score">in microscopy I used distillation to learn from unlabelled images</a>.</p>
+          <ul class="project-stack interests-topics" aria-label="Research topics"><li>Self-supervised and semi-supervised learning</li><li>Data selection</li><li>Multimodal perception</li><li>Human–robot interaction</li></ul>
+        </div>
+        <div class="timeline">
+          <article>
+            <p class="timeline-meta">Jan–Jun 2027</p>
+            <div>
+              <h3>AI Sweden</h3>
+              <p>Master’s thesis on selecting useful frames for self-supervised learning from driving video: <cite>Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video</cite>, on BDD100K.</p>
+              <p class="timeline-links"><a href="thesis.html">Thesis page</a> <a href="thesis.html#frame-simulator">Frame simulator</a> <a href="https://aidotse.github.io/cafl4ds/">AI Sweden project overview</a></p>
+            </div>
+          </article>
+          <article>
+            <p class="timeline-meta">Jun–Dec 2026</p>
+            <div>
+              <h3>Furhat Robotics</h3>
+              <p>Research internship on estimating attention and engagement from a robot’s egocentric multimodal recordings, from data collection and annotation to model training. I built annotation tooling around a BoT-SORT-ReID / YOLOX tracking pipeline.</p>
+              <p class="timeline-links"><a href="furhat-internship.html">Internship case study</a></p>
+            </div>
+          </article>
+          <article>
+            <p class="timeline-meta">Sep 2024–Jun 2027</p>
+            <div>
+              <h3>Uppsala University</h3>
+              <p>M.Sc. in Image Analysis and Machine Learning. B.Sc. in Data Science from NOVA IMS, with an exchange semester at Lund University.</p>
+            </div>
+          </article>
+        </div>
+        <dl class="tools-list">
+          <div>
+            <dt>Tools</dt>
+            <dd>Python, PyTorch, Hugging Face, scikit-learn, OpenCV, MATLAB, R, FastAPI, Git</dd>
+          </div>
+          <div>
+            <dt>Vision and deep learning</dt>
+            <dd>Vision Transformers, CNNs, transfer learning, knowledge distillation, semi-supervised learning, multi-object tracking (YOLOX, BoT-SORT-ReID)</dd>
+          </div>
+          <div>
+            <dt>Statistics</dt>
+            <dd>Gaussian processes, hidden Markov models, changepoint detection, bootstrap, functional data analysis, Markov chains</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="research-preview">
+        <a href="thesis.html?route=weather-shift&amp;budget=8&amp;coverage=70&amp;frame=13#frame-simulator" aria-labelledby="research-preview-link" aria-describedby="research-preview-detail">
+          <img src="assets/demo-previews/frame-selection.webp?v=2" width="720" height="360" loading="lazy" decoding="async" alt="">
+          <span id="research-preview-link">Try the frame simulator</span>
+        </a>
+        <p id="research-preview-detail" hidden>Simulator timeline for frames 7 to 18. Both filters keep frames 8 and 9 before the rain. After the change, the fixed filter keeps 13 and 14 while the adaptive filter keeps 15 and 17.</p>
+        <figcaption>The two filters keep different frames when rain starts in this synthetic sequence.</figcaption>
+      </figure>
+    </section>
+
     <section class="section demos" id="demos" aria-labelledby="demos-title">
       <div class="frame demo-directory">
         <h2 id="demos-title">Interactive demos</h2>
@@ -262,64 +320,6 @@
           </li>
         </ul>
       </div>
-    </section>
-
-    <section class="section frame research" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research &amp; education</h2>
-      <div class="research-body">
-        <div class="interests">
-          <h3>Research interests</h3>
-          <p>I’m interested in how vision models can learn from fewer labels and better-chosen data. <a href="thesis.html#questions">My thesis asks</a> whether a model’s own training signals can decide which frames of driving video are worth learning from. <a href="furhat-internship.html">At Furhat</a>, I worked on perceiving attention and engagement from a robot’s own recordings, and <a href="microscopy.html#score">in microscopy I used distillation to learn from unlabelled images</a>.</p>
-          <ul class="project-stack interests-topics" aria-label="Research topics"><li>Self-supervised and semi-supervised learning</li><li>Data selection</li><li>Multimodal perception</li><li>Human–robot interaction</li></ul>
-        </div>
-        <div class="timeline">
-          <article>
-            <p class="timeline-meta">Jan–Jun 2027</p>
-            <div>
-              <h3>AI Sweden</h3>
-              <p>Master’s thesis on selecting useful frames for self-supervised learning from driving video: <cite>Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video</cite>, on BDD100K.</p>
-              <p class="timeline-links"><a href="thesis.html">Thesis page</a> <a href="thesis.html#frame-simulator">Frame simulator</a> <a href="https://aidotse.github.io/cafl4ds/">AI Sweden project overview</a></p>
-            </div>
-          </article>
-          <article>
-            <p class="timeline-meta">Jun–Dec 2026</p>
-            <div>
-              <h3>Furhat Robotics</h3>
-              <p>Research internship on estimating attention and engagement from a robot’s egocentric multimodal recordings, from data collection and annotation to model training. I built annotation tooling around a BoT-SORT-ReID / YOLOX tracking pipeline.</p>
-              <p class="timeline-links"><a href="furhat-internship.html">Internship case study</a></p>
-            </div>
-          </article>
-          <article>
-            <p class="timeline-meta">Sep 2024–Jun 2027</p>
-            <div>
-              <h3>Uppsala University</h3>
-              <p>M.Sc. in Image Analysis and Machine Learning. B.Sc. in Data Science from NOVA IMS, with an exchange semester at Lund University.</p>
-            </div>
-          </article>
-        </div>
-        <dl class="tools-list">
-          <div>
-            <dt>Tools</dt>
-            <dd>Python, PyTorch, Hugging Face, scikit-learn, OpenCV, MATLAB, R, FastAPI, Git</dd>
-          </div>
-          <div>
-            <dt>Vision and deep learning</dt>
-            <dd>Vision Transformers, CNNs, transfer learning, knowledge distillation, semi-supervised learning, multi-object tracking (YOLOX, BoT-SORT-ReID)</dd>
-          </div>
-          <div>
-            <dt>Statistics</dt>
-            <dd>Gaussian processes, hidden Markov models, changepoint detection, bootstrap, functional data analysis, Markov chains</dd>
-          </div>
-        </dl>
-      </div>
-      <figure class="research-preview">
-        <a href="thesis.html?route=weather-shift&amp;budget=8&amp;coverage=70&amp;frame=13#frame-simulator" aria-labelledby="research-preview-link" aria-describedby="research-preview-detail">
-          <img src="assets/demo-previews/frame-selection.webp?v=2" width="720" height="360" loading="lazy" decoding="async" alt="">
-          <span id="research-preview-link">Try the frame simulator</span>
-        </a>
-        <p id="research-preview-detail" hidden>Simulator timeline for frames 7 to 18. Both filters keep frames 8 and 9 before the rain. After the change, the fixed filter keeps 13 and 14 while the adaptive filter keeps 15 and 17.</p>
-        <figcaption>The two filters keep different frames when rain starts in this synthetic sequence.</figcaption>
-      </figure>
     </section>
 
     <section class="section archive" id="projects" aria-labelledby="projects-title">

@@ -39,14 +39,6 @@
   font-size: var(--step--1);
 }
 
-#matrix-modes legend, #expression-matrix caption {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 #matrix-modes label {
   display: inline-flex;
   align-items: center;
@@ -270,7 +262,10 @@
     position: static;
     width: auto;
     height: auto;
+    margin: 0;
+    overflow: visible;
     clip-path: none;
+    white-space: normal;
   }
 
   .matrix-panel {

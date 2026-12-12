@@ -29,10 +29,10 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=25">
   <script defer src="assets/site-search.js?v=5"></script>
-  <link rel="stylesheet" href="assets/furhat-matrix.css?v=1">
-  <script defer src="assets/furhat-matrix.js?v=1"></script>
+  <link rel="stylesheet" href="assets/furhat-matrix.css?v=2">
+  <script defer src="assets/furhat-matrix.js?v=2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Emotion-aware Furhat tutor", "description": "How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.", "url": "https://rafallex.github.io/furhat.html", "image": "https://rafallex.github.io/assets/og/furhat.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-04", "dateModified": "2026-12-12"}</script>
 </head>
 <body class="case-page" id="top">
@@ -42,8 +42,8 @@
       <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
-        <a href="index.html#demos">Demos</a>
         <a href="index.html#research">Research</a>
+        <a href="index.html#demos">Demos</a>
         <a href="index.html#projects">Projects</a>
         <a href="cv.html">CV</a>
         <a href="#contact">Contact</a>
@@ -116,13 +116,13 @@
         <div class="matrix-panel">
           <div class="matrix-chart">
             <fieldset id="matrix-modes" hidden>
-              <legend>Show values as</legend>
+              <legend class="visually-hidden">Show values as</legend>
               <label><input type="radio" name="matrix-mode" value="count" checked>Images</label>
               <label><input type="radio" name="matrix-mode" value="row">Row %</label>
               <label><input type="radio" name="matrix-mode" value="column">Column %</label>
             </fieldset>
             <table id="expression-matrix">
-              <caption>Confusion matrix for 2,154 test images</caption>
+              <caption class="visually-hidden">Confusion matrix for 2,154 test images</caption>
               <colgroup span="1"></colgroup>
               <colgroup span="4"></colgroup>
               <thead>

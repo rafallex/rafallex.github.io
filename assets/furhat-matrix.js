@@ -10,7 +10,7 @@
   const counts = rows.map(row => [...row.cells].slice(1).map(cell => Number(cell.textContent)));
   const rowTotals = counts.map(row => row.reduce((sum, value) => sum + value, 0));
   const columnTotals = columns.map((_, col) => counts.reduce((sum, row) => sum + row[col], 0));
-  const number = new Intl.NumberFormat("en-US");
+  const number = new Intl.NumberFormat("en-GB");
   const percent = (count, total) => `${(100 * count / total).toFixed(1)}%`;
   const directions = {
     ArrowUp: [-1, 0],

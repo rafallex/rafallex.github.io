@@ -1,5 +1,5 @@
 .microscopy-lab {
-  --micro-negative: #843f3d;
+  --micro-negative: var(--negative);
   padding-block: clamp(2.35rem, 5.3vw, 4rem);
   border-block: 1px solid var(--line);
   background: var(--panel);
@@ -549,12 +549,6 @@
 
   .micro-run-controls select {
     padding-inline: .5rem;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .microscopy-lab {
-    --micro-negative: #f0aca5;
   }
 }
 
