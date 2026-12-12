@@ -54,6 +54,8 @@ if (projectTools) {
     const details = [...card.querySelectorAll(".project-topic, .project-summary h3, .project-summary > p, .project-stack li")]
       .map(detail => detail.textContent.trim());
     if (demo) details.push("interactive demo", demo.textContent.trim());
+    if (card.dataset.category === "ML") details.push("machine learning");
+    if (card.dataset.category === "Vision") details.push("computer vision");
     return {
       card,
       category: card.dataset.category,
@@ -69,7 +71,10 @@ if (projectTools) {
   const caseStudy = projectTools.querySelector("#case-study-only");
   const demo = projectTools.querySelector("#demo-only");
   const clear = projectTools.querySelector(".reset-filters");
-  const status = projectTools.querySelector("#filter-status");
+  const view = document.querySelector(".project-view");
+  const status = view.querySelector("#filter-status");
+  const compact = view.querySelector(".compact-toggle");
+  const list = document.getElementById("project-list");
   const empty = document.querySelector(".empty-projects");
   const canUpdateUrl = ["http:", "https:"].includes(window.location.protocol);
 
@@ -79,15 +84,24 @@ if (projectTools) {
 
   function updateProjects() {
     const terms = clean(search.value).match(/\S+/g) ?? [];
+    const counts = new Map();
     let count = 0;
 
     for (const project of projects) {
-      const match = (!topic.value || project.category === topic.value) &&
-        (!caseStudy.checked || project.hasCaseStudy) &&
+      const eligible = (!caseStudy.checked || project.hasCaseStudy) &&
         (!demo.checked || project.hasDemo) &&
         terms.every(term => project.text.includes(term));
+      if (eligible) {
+        counts.set(project.category, (counts.get(project.category) ?? 0) + 1);
+        counts.set("", (counts.get("") ?? 0) + 1);
+      }
+      const match = eligible && (!topic.value || project.category === topic.value);
       project.card.hidden = !match;
       if (match) count += 1;
+    }
+
+    for (const option of topic.options) {
+      option.text = `${option.value || "All topics"} (${counts.get(option.value) ?? 0})`;
     }
 
     const countText = `${count} of ${projects.length} projects`;
@@ -134,6 +148,10 @@ if (projectTools) {
   }
 
   search.addEventListener("input", applyFilters);
+  compact.addEventListener("click", () => {
+    const enabled = list.classList.toggle("compact");
+    compact.setAttribute("aria-pressed", String(enabled));
+  });
   topic.addEventListener("change", applyFilters);
   caseStudy.addEventListener("change", applyFilters);
   demo.addEventListener("change", applyFilters);
@@ -154,4 +172,5 @@ if (projectTools) {
 
   restoreFilters();
   projectTools.hidden = false;
+  view.hidden = false;
 }
