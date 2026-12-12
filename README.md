@@ -25,17 +25,33 @@ Runs offline with Python 3.9 or later and only the standard library. It fails on
 - canonical and `og:url` that don't match the page URL
 - share images that are missing or whose declared size doesn't match the PNG
 - sitemap entries that are missing, duplicated or point to no indexable page
-- local scripts and stylesheets without a `?v=` version, or with different versions on different pages
+- local scripts and stylesheets without a `?v=` version
+- any local file (script, stylesheet, image, share card) referenced with different `?v=` values, where no version counts as a value
+- a script or stylesheet whose contents changed while its `?v=` stayed the same (see below)
 - search entries in `assets/site-search.js` that point to a missing page or anchor
 - archive cards (`.project-card`) without a `data-id`, or two cards with the same one (the ids are used in `?shortlist=a,b,c` links)
 
 It warns, without failing, when a JSON-LD `dateModified` differs from the sitemap `lastmod`, when a sitemap page has no search entry, and when a review-by date has passed.
 
+`scripts/asset-versions.json` records every versioned script and stylesheet with its `?v=` and a SHA-256 of its contents (line endings normalised to LF). If a file's hash changes but the pages still load the recorded version, the check fails and says to bump `?v=`. Once the pages carry the new version, run
+
+```
+python scripts/check-site.py --update-versions
+```
+
+to record it. It refuses to record a new hash under an unchanged version.
+
+```
+python scripts/render-og.py --check
+```
+
+Needs Pillow. Renders every share card in memory and compares it with the PNG in `assets/og/`; it exits 1 and names any card that is stale because a title, h1 or deck changed. It writes nothing.
+
 ## When you change a page
 
-- Bump the `?v=` on every page that loads a CSS or JS file you changed.
+- Bump the `?v=` on every page that loads a CSS or JS file you changed, then run `python scripts/check-site.py --update-versions`.
 - Update the page's `lastmod` in `sitemap.xml` and `dateModified` in its JSON-LD.
-- If the title or deck changes, run `python scripts/render-og.py` and bump the `?v=` on that page's `og:image`, `twitter:image` and JSON-LD `image` so LinkedIn and other sites fetch the new card.
+- If the title or deck changes (`python scripts/render-og.py --check` tells you), run `python scripts/render-og.py` and bump the `?v=` on that page's `og:image`, `twitter:image` and JSON-LD `image` so LinkedIn and other sites fetch the new card.
 - Run the check.
 
 ## Dated text

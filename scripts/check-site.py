@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the portfolio's HTML links and publishing metadata without network access."""
 
+import hashlib
 import json
 import os
 import re
@@ -25,6 +26,8 @@ HEAD_EXEMPT = {"404.html"}
 REVIEW_BY = re.compile(r"<!-- review-by (\d{4}-\d{2}-\d{2}): (.*?) -->")
 # Headings in these containers on case pages need an id so sections can be linked.
 CASE_CONTAINERS = {"case-article", "case-aside"}
+MANIFEST_NAME = "scripts/asset-versions.json"
+MANIFEST = Path(__file__).resolve().parent / "asset-versions.json"
 
 
 def srcset_urls(value):
@@ -169,33 +172,109 @@ def debug_fragments(root):
     ))
 
 
-def check_asset_versions(pages, issues):
+def reference_version(reference):
+    query = dict(
+        part.partition("=")[::2]
+        for part in urlsplit(reference).query.split("&") if part
+    )
+    return query.get("v") or None
+
+
+def file_hash(path):
+    # Hash with LF line endings so a CRLF checkout on Windows gives the same value.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def check_asset_versions(root, pages, issues, update=False):
     # GitHub Pages caches files for ten minutes, so every local script and
     # stylesheet carries a ?v= that is bumped when the file changes. The same
-    # file must use the same version everywhere, or pages can mix old and new code.
+    # file must use the same version everywhere (images and share cards too),
+    # or pages can mix old and new copies. "No version" counts as a version.
     versions = {}
     for source, page in pages.items():
         for line, reference in page.assets:
-            where = f"{source}:{line}"
             try:
                 target = local_target(page_url(source), reference)
             except ValueError:
                 continue
-            if target is None or not target[0].endswith((".js", ".css")):
+            if target and target[0].endswith((".js", ".css")) and not reference_version(reference):
+                issues.append(f"{source}:{line}: {reference!r} has no ?v= cache-busting version")
+        for line, _, reference in page.references:
+            try:
+                target = local_target(page_url(source), reference)
+            except ValueError:
                 continue
-            query = dict(
-                part.partition("=")[::2]
-                for part in urlsplit(reference).query.split("&") if part
-            )
-            version = query.get("v")
-            if not version:
-                issues.append(f"{where}: {reference!r} has no ?v= cache-busting version")
+            if target is None:
                 continue
-            versions.setdefault(target[0], {}).setdefault(version, []).append(where)
+            version = reference_version(reference)
+            places = versions.setdefault(target[0], {}).setdefault(version, [])
+            places.append(f"{source}:{line}")
     for path, seen in sorted(versions.items()):
         if len(seen) > 1:
-            listing = "; ".join(f"v={v} at {', '.join(places)}" for v, places in sorted(seen.items()))
+            listing = "; ".join(
+                f"{'v=' + v if v else 'no version'} at {', '.join(places)}"
+                for v, places in sorted(seen.items(), key=lambda item: item[0] or "")
+            )
             issues.append(f"{path}: referenced with different versions ({listing})")
+    return check_manifest(root, versions, issues, update)
+
+
+def check_manifest(root, versions, issues, update):
+    # scripts/asset-versions.json records each versioned script and stylesheet
+    # with its ?v= and a hash of its contents. A file whose hash changed while
+    # its ?v= stayed the same would be served stale from caches.
+    current = {}
+    for path, seen in versions.items():
+        if not path.endswith((".js", ".css")) or len(seen) != 1 or None in seen:
+            continue
+        if not (root / path).is_file():
+            continue
+        (version, places), = seen.items()
+        pages = len({place.rsplit(":", 1)[0] for place in places})
+        current[path] = (version, file_hash(root / path), pages)
+    try:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        manifest = {}
+        if not update:
+            issues.append(f"{MANIFEST_NAME}: missing; run check-site.py --update-versions")
+    except (OSError, ValueError) as error:
+        issues.append(f"{MANIFEST_NAME}: {error}")
+        return False
+    unbumped = []
+    for path, (version, digest, pages) in sorted(current.items()):
+        entry = manifest.get(path)
+        if entry is None:
+            if not update and manifest:
+                issues.append(f"{path}: not in {MANIFEST_NAME}; run check-site.py --update-versions")
+        elif entry.get("v") == version and entry.get("sha256") != digest:
+            unbumped.append(
+                f"{path} changed but is still v={version}; bump ?v= on {pages} "
+                f"page{'s' if pages != 1 else ''} and run check-site.py --update-versions"
+            )
+        elif entry.get("v") != version and not update:
+            issues.append(
+                f"{path}: pages use v={version} but {MANIFEST_NAME} has v={entry.get('v')}; "
+                "run check-site.py --update-versions"
+            )
+    issues.extend(unbumped)
+    if not update:
+        for path in sorted(set(manifest) - set(current)):
+            issues.append(f"{MANIFEST_NAME}: {path} is no longer loaded with a single ?v=; "
+                          "run check-site.py --update-versions")
+        return False
+    if unbumped:
+        # Recording a new hash under the old version would hide the stale cache.
+        print(f"{MANIFEST_NAME} not updated.", file=sys.stderr)
+        return False
+    data = {path: {"v": version, "sha256": digest} for path, (version, digest, _) in current.items()}
+    text = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    if MANIFEST.exists() and MANIFEST.read_text(encoding="utf-8") == text:
+        print(f"{MANIFEST_NAME} is already current ({len(data)} files).")
+    else:
+        MANIFEST.write_text(text, encoding="utf-8", newline="\n")
+        print(f"Updated {MANIFEST_NAME} ({len(data)} files).")
+    return True
 
 
 def search_entries(root, issues):
@@ -373,7 +452,7 @@ def check_review_dates(root, files, warnings, today=None):
                     warnings.append(f"past review date: {path}:{number} {match.group(2)}")
 
 
-def check_site(root):
+def check_site(root, update_versions=False):
     # Compare URL paths with repository names exactly, even on Windows, to catch
     # case mismatches before GitHub Pages serves the files.
     files = set()
@@ -440,7 +519,7 @@ def check_site(root):
             check_preview(root, source, preview, path, issues)
 
     lastmods = check_sitemap(root, canonical_urls, issues)
-    check_asset_versions(pages, issues)
+    check_asset_versions(root, pages, issues, update_versions)
     warnings = []
     for source, blocks in json_ld.items():
         check_dates(source, blocks, lastmods, warnings)
@@ -461,4 +540,7 @@ def check_site(root):
 
 
 if __name__ == "__main__":
-    sys.exit(check_site(Path(__file__).resolve().parents[1]))
+    arguments = sys.argv[1:]
+    if arguments not in ([], ["--update-versions"]):
+        sys.exit("usage: check-site.py [--update-versions]")
+    sys.exit(check_site(Path(__file__).resolve().parents[1], update_versions=bool(arguments)))

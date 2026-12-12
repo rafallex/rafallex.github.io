@@ -6,14 +6,17 @@ subtitle is the page's h1 when it differs from the title, otherwise the first
 sentence of the case deck, or of the meta description when that sentence uses
 present-tense status wording. Long subtitles are cut at a word boundary.
 Uses Pillow and the site's own font; re-running gives identical files.
+With --check, nothing is written: it exits 1 and names any card whose PNG
+no longer matches what its page would render.
 """
 
 import re
+import sys
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,7 +152,8 @@ def render(title, subtitle):
     return image
 
 
-def main():
+def card_specs():
+    """Yield (name, title, subtitle) for every page with a card in assets/og/."""
     for path in sorted(ROOT.glob("*.html")):
         page = PageText()
         page.feed(path.read_text(encoding="utf-8"))
@@ -158,9 +162,39 @@ def main():
             continue
         name = match.group(1)
         title, subtitle = FIXED.get(name) or card_text(page)
+        yield name, title, subtitle
+
+
+def is_current(name, image):
+    try:
+        with Image.open(OUTPUT / f"{name}.png") as saved:
+            saved = saved.convert(image.mode)
+    except OSError:
+        return False
+    return saved.size == image.size and ImageChops.difference(saved, image).getbbox() is None
+
+
+def check():
+    specs = list(card_specs())
+    stale = [name for name, title, subtitle in specs if not is_current(name, render(title, subtitle))]
+    for name in stale:
+        print(f"{name}.png is stale; run python scripts/render-og.py", file=sys.stderr)
+    if stale:
+        return 1
+    print(f"All {len(specs)} share cards are current.")
+    return 0
+
+
+def main():
+    if sys.argv[1:] == ["--check"]:
+        return check()
+    if sys.argv[1:]:
+        sys.exit("usage: render-og.py [--check]")
+    for name, title, subtitle in card_specs():
         render(title, subtitle).save(OUTPUT / f"{name}.png", optimize=True)
         print(f"{name}.png: {title} | {subtitle}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
