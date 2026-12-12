@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <script defer src="app.js?v=6"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Uppsala University"}, {"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Knowledge distillation", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"]}</script>
 </head>
@@ -57,21 +57,23 @@
             <p class="hero-detail">I’m a master’s student at Uppsala University. I work on how models learn from images and video, and how social robots use those predictions to respond to people.</p>
             <div class="hero-actions">
               <a class="primary-link" href="#work">Selected work</a>
-              <a class="secondary-link" href="cv.html">View CV</a>
+              <a class="secondary-link" href="#demos">Try the demos</a>
             </div>
           </div>
           <figure class="hero-figure">
-            <a class="microscopy-pair" href="microscopy.html#microscopy-lab" aria-label="Explore paired brightfield and fluorescence microscopy images">
-              <span class="microscopy-channel">
-                <img src="assets/brightfield.jpg" width="820" height="680" alt="Cells viewed under brightfield microscopy." fetchpriority="high" decoding="async">
-                <span>Brightfield</span>
-              </span>
-              <span class="microscopy-channel">
-                <img src="assets/fluorescence.jpg" width="820" height="680" alt="The same field of cells under fluorescence microscopy." decoding="async">
-                <span>Fluorescence</span>
-              </span>
-            </a>
-            <figcaption><span>Two views of the same cells</span><a href="microscopy.html">Multimodal microscopy</a></figcaption>
+            <div class="specimen-viewer">
+              <a class="specimen-field" href="microscopy.html#microscopy-lab" aria-label="Explore the synthetic cell images in the microscopy lab">
+                <img class="brightfield" src="assets/brightfield.jpg" width="820" height="680" alt="Pale cells in brightfield." fetchpriority="high" decoding="async">
+                <img class="fluorescence" src="assets/fluorescence.jpg" width="820" height="680" alt="The same cells glowing blue and violet under fluorescence." decoding="async">
+                <span class="channel-labels" aria-hidden="true"><span>Brightfield</span><span>Fluorescence</span></span>
+              </a>
+              <fieldset class="specimen-controls" aria-label="Microscopy view">
+                <label><input type="radio" name="channel" value="split" checked><span>Split view</span></label>
+                <label><input type="radio" name="channel" value="brightfield"><span>Brightfield</span></label>
+                <label><input type="radio" name="channel" value="fluorescence"><span>Fluorescence</span></label>
+              </fieldset>
+            </div>
+            <figcaption><span>Synthetic cell images</span><a href="microscopy.html#microscopy-lab">Explore the microscopy lab <span aria-hidden="true">→</span></a></figcaption>
           </figure>
         </div>
         <div class="hero-index">
@@ -80,7 +82,7 @@
             <li><a href="furhat-internship.html">Furhat Robotics internship</a> <span>Jun–Dec 2026</span></li>
           </ul>
           <div class="hero-links">
-            <a href="#demos">Try the demos</a>
+            <a href="cv.html">View CV</a>
             <a href="https://github.com/rafallex">GitHub</a>
             <a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a>
           </div>
@@ -106,6 +108,8 @@
             <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me make use of unlabelled competition images.</p>
             <p class="work-result"><strong>0.8236 ROC AUC</strong> on the public Kaggle leaderboard (0.8202 private)</p>
             <div class="work-links">
+              <a href="microscopy.html">Read the case study</a>
+              <a href="microscopy.html#microscopy-runs">Compare training runs</a>
               <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy on GitHub">GitHub</a>
             </div>
           </div>
@@ -117,6 +121,7 @@
             <p>I fine-tuned a Vision Transformer and built the vision service for a group-built tutor. The robot used the classifier’s output to adapt its dialogue and gestures.</p>
             <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 images from the RAF-DB test set</p>
             <div class="work-links">
+              <a href="furhat.html">See how the tutor works</a>
               <a href="https://github.com/rafallex/furhat-emotion-tutor" aria-label="Emotion-aware Furhat tutor on GitHub">GitHub</a>
             </div>
           </div>
@@ -128,6 +133,7 @@
             <p>I built a talking Aang character on a Furhat robot. A Python app drives the robot remotely, and a custom asset pack provides the two faces. Each turn, the language model decides on its own whether the moment calls for the Avatar State.</p>
             <p class="work-result">The model tags each reply <code>[CALM]</code> or <code>[AVATAR]</code>.</p>
             <div class="work-links">
+              <a href="aang.html">Explore the robot setup</a>
               <a href="https://github.com/rafallex/aang-furhat" aria-label="Aang on Furhat on GitHub">GitHub</a>
             </div>
           </div>
@@ -139,6 +145,7 @@
             <p>I trained a gradient-boosted model on StatsBomb events to predict whether a completed pass leads to a shot within ten seconds in the same possession.</p>
             <p class="work-result"><strong>0.390 average precision</strong> vs. a 0.065 baseline on held-out Premier League passes</p>
             <div class="work-links">
+              <a href="football.html">Read about the model</a>
               <a href="football.html#pass-danger-explorer">Explore player rankings</a>
               <a href="https://github.com/rafallex/football-pass-danger-model" aria-label="Football pass danger on GitHub">GitHub</a>
             </div>
@@ -155,6 +162,7 @@
             <p>My group modelled a classic stopping problem as a Markov chain. We calculated the probability of choosing the best candidate and checked it with two different simulations.</p>
             <p class="work-result"><strong>Skip 37 of 100</strong> for a 37.1% chance of choosing the best candidate under the model</p>
             <div class="work-links">
+              <a href="secretary-problem.html#stopping-explorer">Try the stopping calculator</a>
               <a href="https://github.com/rafallex/markov-processes-simulations/blob/main/project/Secretary_Problem_Report.pdf">Read the report (PDF)</a>
             </div>
           </div>

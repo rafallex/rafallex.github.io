@@ -321,34 +321,124 @@ code {
   min-width: 0;
 }
 
-.microscopy-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.specimen-viewer {
+  border: 1px solid var(--line);
+  background: #181818;
+}
+
+.specimen-field {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.65;
   overflow: hidden;
-  background: #101725;
+  color: #fff;
   text-decoration: none;
 }
 
-.microscopy-channel {
-  position: relative;
-  overflow: hidden;
-}
-
-.microscopy-channel img {
+.specimen-field img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: clamp(17rem, 25vw, 23rem);
+  height: 100%;
   object-fit: cover;
 }
 
-.microscopy-channel > span {
+.specimen-field .fluorescence {
+  clip-path: inset(0 0 0 50%);
+}
+
+.channel-labels {
   position: absolute;
-  bottom: .85rem;
-  left: .85rem;
-  padding: .25rem .55rem;
-  background: #fff;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: .65rem;
+}
+
+.channel-labels::before {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid #fff;
+  content: "";
+}
+
+.channel-labels span {
+  padding: .15rem .45rem;
+  background: #181818;
+  font: .75rem/1.5 var(--mono);
+}
+
+.specimen-controls {
+  display: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: .25rem;
+  border: 0;
+  gap: .2rem;
+}
+
+@supports selector(:has(input:checked)) {
+  .specimen-controls {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.specimen-controls label {
+  position: relative;
+  flex: 1 1 auto;
+  text-align: center;
+  cursor: pointer;
+}
+
+.specimen-controls input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.specimen-controls span {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding-inline: .4rem;
+  color: #ddd;
+  font-size: .875rem;
+  font-weight: 550;
+}
+
+.specimen-controls label:hover span {
+  text-decoration: underline;
+}
+
+.specimen-controls input:checked + span {
+  background: #f4f4f4;
   color: #181818;
-  font-size: .8125rem;
+  font-weight: 700;
+}
+
+@media (forced-colors: active) {
+  .specimen-controls input:checked + span {
+    border-bottom: 3px solid Highlight;
+  }
+}
+
+.specimen-controls input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.specimen-viewer:has([value="brightfield"]:checked) .fluorescence,
+.specimen-viewer:has([value="fluorescence"]:checked) .brightfield,
+.specimen-viewer:has(input:not([value="split"]):checked) .channel-labels {
+  display: none;
+}
+
+.specimen-viewer:has([value="fluorescence"]:checked) .fluorescence {
+  clip-path: none;
 }
 
 .hero-figure figcaption {
@@ -1916,6 +2006,12 @@ code {
     padding-block: 2.75rem 0;
   }
 
+  .hero-index {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 42rem) {
   .hero-copy {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1928,13 +2024,6 @@ code {
     max-width: 55ch;
   }
 
-  .microscopy-channel img {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-}
-
-@media (max-width: 42rem) {
   .work-list, .work-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1976,7 +2065,11 @@ code {
   }
 
   .hero {
-    padding-block: 2.5rem 0;
+    padding-block: 2rem 0;
+  }
+
+  .hero-actions a {
+    padding-inline: .75rem;
   }
 
   .hero h1 {
