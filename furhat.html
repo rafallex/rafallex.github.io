@@ -28,6 +28,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="assets/furhat-matrix.css">
+  <script defer src="assets/furhat-matrix.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Emotion-aware Furhat tutor", "description": "How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.", "url": "https://rafallex.github.io/furhat.html", "image": "https://rafallex.github.io/assets/og/furhat.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page" id="top">
@@ -53,8 +55,8 @@
         <h1 id="case-title" style="view-transition-name: case-furhat">Emotion-aware Furhat tutor</h1>
         <p class="case-deck">A study tutor that uses facial-expression predictions to adjust how it speaks and gestures.</p>
         <div class="case-actions">
-          <a class="primary-link" href="https://github.com/rafallex/furhat-emotion-tutor">View the code on GitHub</a>
-          <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/facial-emotion-recognition-raf-db.ipynb">Training notebook</a>
+          <a class="primary-link" href="#confusion-matrix">Explore prediction errors</a>
+          <a href="https://github.com/rafallex/furhat-emotion-tutor">View the code on GitHub</a>
           <a href="model-debugging.html#furhat">Debug the evaluation result</a>
         </div>
         <dl class="case-facts">
@@ -85,20 +87,7 @@
           </ol>
           <h2>What the evaluation showed</h2>
           <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. Training the head first and then the full network worked much better than fine-tuning everything from the start.</p>
-          <figure class="case-figure chart-figure">
-            <picture>
-              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/furhat-confusion-dark.webp?v=2">
-              <img src="assets/project-figures/furhat-confusion.webp?v=2" width="960" height="576" loading="lazy" decoding="async" alt="Confusion matrix for angry, happy, neutral, and sad on the 2,154-image test subset. Sad had the lowest recall at 0.83.">
-            </picture>
-            <figcaption>
-              Values are image counts. Shading shows the share within each actual class. Sad had the lowest recall at 0.83.
-              <span class="figure-links">
-                <a href="assets/project-figures/furhat-confusion.webp?v=2">View full-size chart</a>
-                <a href="assets/furhat-confusion.png">Original figure</a>
-                <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/classification_report.txt">Classification report</a>
-              </span>
-            </figcaption>
-          </figure>
+          <p>Sad had the lowest recall. The model identified 134 of the 162 images labelled sad (82.7%). Of the 28 it missed, it classified 11 as happy, 9 as neutral and 8 as angry.</p>
           <p>The scores measure agreement with four annotated facial-expression classes in RAF-DB. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
         </article>
         <aside class="case-aside" aria-label="Project resources">
@@ -111,6 +100,54 @@
             <li><a href="furhat-wellbeing.html">Related study on Furhat wellbeing check-ins</a></li>
           </ul>
         </aside>
+      </div>
+    </section>
+    <section class="matrix-section" id="confusion-matrix" aria-labelledby="matrix-title">
+      <div class="frame">
+        <h2 id="matrix-title">Where did the model go wrong?</h2>
+        <p>Rows show the labels on 2,154 RAF-DB images. Columns show the model’s predictions. Matches fall on the diagonal.</p>
+        <div class="matrix-panel">
+          <div class="matrix-chart">
+            <fieldset id="matrix-modes" hidden>
+              <legend>Show values as</legend>
+              <label><input type="radio" name="matrix-mode" value="count" checked>Images</label>
+              <label><input type="radio" name="matrix-mode" value="row">Row %</label>
+              <label><input type="radio" name="matrix-mode" value="column">Column %</label>
+            </fieldset>
+            <table id="expression-matrix">
+              <caption>Confusion matrix for 2,154 test images</caption>
+              <colgroup span="1"></colgroup>
+              <colgroup span="4"></colgroup>
+              <thead>
+                <tr><td></td><th colspan="4" scope="colgroup">Predicted expression</th></tr>
+                <tr><th scope="col">Label</th><th scope="col">Angry</th><th scope="col">Happy</th><th scope="col">Neutral</th><th scope="col">Sad</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Angry</th><td class="match">310</td><td>6</td><td>9</td><td>4</td></tr>
+                <tr><th scope="row">Happy</th><td>15</td><td class="match">1151</td><td>13</td><td>6</td></tr>
+                <tr><th scope="row">Neutral</th><td>3</td><td>9</td><td class="match">463</td><td>3</td></tr>
+                <tr><th scope="row">Sad</th><td>8</td><td>11</td><td>9</td><td class="match">134</td></tr>
+              </tbody>
+            </table>
+            <p id="matrix-help" hidden>Select a cell or use the arrow keys. Choose a diagonal cell to see recall and precision.</p>
+          </div>
+          <div class="matrix-detail" hidden>
+            <div role="status" aria-atomic="true">
+              <h3 id="matrix-pair"></h3>
+              <p id="matrix-summary"></p>
+              <dl class="matrix-ratios">
+                <div><dt id="matrix-row-label"></dt><dd id="matrix-row-value"></dd></div>
+                <div><dt id="matrix-column-label"></dt><dd id="matrix-column-value"></dd></div>
+              </dl>
+            </div>
+            <button type="button" class="secondary-link" id="matrix-compare"></button>
+          </div>
+        </div>
+        <div class="figure-links">
+          <a href="assets/project-figures/furhat-confusion.webp?v=2">Full-size chart</a>
+          <a href="assets/furhat-confusion.png">Original figure</a>
+          <a href="https://github.com/rafallex/furhat-emotion-tutor/blob/main/output/classification_report.txt">Classification report</a>
+        </div>
       </div>
     </section>
   </main>

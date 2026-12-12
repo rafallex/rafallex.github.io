@@ -102,6 +102,6 @@ const debuggingCases = [
       label: 'Read the classification report',
       url: 'https://github.com/rafallex/furhat-emotion-tutor/blob/c7a8b0fda26fb7bf47c79fa560ce9428396466bd/output/classification_report.txt',
     },
-    project: { label: 'View the Furhat tutor case study', url: 'furhat.html' },
+    project: { label: 'Explore the Furhat confusion matrix', url: 'furhat.html#confusion-matrix' },
   },
 ];

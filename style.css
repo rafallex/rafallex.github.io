@@ -540,6 +540,23 @@ code {
   background: #fff;
 }
 
+.demo-card picture img {
+  aspect-ratio: auto;
+  background: var(--paper);
+}
+
+@media (min-width: 51.01rem) {
+  .demo-list li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .demo-list li:last-child:nth-child(3n + 1) .demo-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
 .demo-card-copy {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2032,6 +2049,17 @@ code {
     padding-inline-start: 0;
     border-block-start: 1px solid var(--line);
     border-inline-start: 0;
+  }
+}
+
+@media (36rem < width <= 51rem) {
+  .demo-list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .demo-list li:last-child:nth-child(odd) .demo-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
   }
 }
 
