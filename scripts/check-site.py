@@ -319,7 +319,7 @@ def check_manifest(root, versions, issues, update):
     if MANIFEST.exists() and MANIFEST.read_text(encoding="utf-8") == text:
         print(f"{MANIFEST_NAME} is already current ({len(data)} files).")
     else:
-        MANIFEST.write_text(text, encoding="utf-8", newline="\n")
+        MANIFEST.write_bytes(text.encode("utf-8"))
         print(f"Updated {MANIFEST_NAME} ({len(data)} files).")
     return True
 

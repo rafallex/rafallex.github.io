@@ -246,14 +246,9 @@
     clearShareFeedback();
     const request = shareRequest;
     const frame = activeFrame + 1;
-    let url;
-    if (canWriteUrl) {
-      syncUrl();
-      url = new URL(location.href);
-    } else {
-      url = new URL(document.querySelector('link[rel="canonical"]').href);
-      url.search = new URLSearchParams(setupParams()).toString();
-    }
+    if (canWriteUrl) syncUrl();
+    const url = new URL(canWriteUrl ? location.href : document.querySelector('link[rel="canonical"]').href);
+    url.search = new URLSearchParams(setupParams()).toString();
     url.hash = 'frame-simulator';
 
     let copied = true;

@@ -33,7 +33,16 @@
     const value = element('delta-value');
     element('share-field').hidden = true;
     element('share-status').textContent = '';
-    if (left.id === right.id) {
+    if (updateAddress && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      const url = new URL(location.href);
+      url.searchParams.set('first', left.id);
+      url.searchParams.set('second', right.id);
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    }
+    const sameRun = left.id === right.id;
+    element('swap').disabled = sameRun;
+    element('share').disabled = sameRun;
+    if (sameRun) {
       value.textContent = '–';
       value.parentElement.dataset.direction = 'same';
       element('delta-label').textContent = 'Choose two different runs to compare';
@@ -50,12 +59,6 @@
     for (const preset of presets) {
       const current = preset.dataset.runFirst === left.id && preset.dataset.runSecond === right.id;
       preset.setAttribute('aria-pressed', String(current));
-    }
-    if (updateAddress && (location.protocol === 'http:' || location.protocol === 'https:')) {
-      const url = new URL(location.href);
-      url.searchParams.set('first', left.id);
-      url.searchParams.set('second', right.id);
-      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
     }
   }
 
@@ -78,8 +81,7 @@
     const url = new URL(location.protocol === 'file:'
       ? document.querySelector('link[rel="canonical"]').href
       : location.href);
-    url.searchParams.set('first', first.value);
-    url.searchParams.set('second', second.value);
+    url.search = new URLSearchParams({ first: first.value, second: second.value }).toString();
     url.hash = 'microscopy-runs';
 
     const shareField = element('share-field');

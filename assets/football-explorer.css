@@ -236,9 +236,6 @@
   transform: translate(-50%, 50%);
   background: var(--accent);
   opacity: .64;
-}
-
-.football-marker {
   cursor: pointer;
 }
 
@@ -256,7 +253,8 @@
 }
 
 .football-point-readout {
-  min-height: 1.4em;
+  min-height: 2.8em;
+  line-height: 1.4;
   margin: .45rem var(--football-chart-end) 0 var(--football-axis-gutter);
   color: var(--muted);
   font-size: var(--step--1);
@@ -268,6 +266,13 @@
   height: .72rem;
   border: 2px solid var(--paper);
   outline: 1px solid var(--accent);
+  opacity: 1;
+}
+
+.football-marker.is-active {
+  z-index: 2;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
   opacity: 1;
 }
 

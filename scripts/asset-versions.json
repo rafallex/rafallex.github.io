@@ -28,12 +28,12 @@
     "v": "1"
   },
   "assets/football-explorer.css": {
-    "sha256": "89aa79a14d40a0f3e4feb68985f11118688652e499f22afbf643091bd2dbb858",
-    "v": "4"
+    "sha256": "451d1f8d650e5fe75ff2256b11e930712d7a8ccce756c4b0e06216ac9d14b274",
+    "v": "5"
   },
   "assets/football-explorer.js": {
-    "sha256": "69886e42df5a272e703e49240bd75c179b22ee46aa27c31d73f2cab618fe5d94",
-    "v": "4"
+    "sha256": "89cc2b1e9d7d9bb94e870af229e196ab33502cb258aba29f9cee546dfbe14942",
+    "v": "5"
   },
   "assets/football-rankings.js": {
     "sha256": "0235f29cf817c670d1153989fcfebc7501ab406c02cd2c620f63a217f7977b59",
@@ -52,8 +52,8 @@
     "v": "4"
   },
   "assets/frame-simulator.js": {
-    "sha256": "ce37bb84dbbcdced37fa15289e658089dc8a7eaa3f514aa5cd030019f1ac838d",
-    "v": "4"
+    "sha256": "94fae5647499ea0d1875aab635b82684aa0ba2dc3cbcd422772d163574b0db3e",
+    "v": "5"
   },
   "assets/furhat-matrix.css": {
     "sha256": "8bb98320d7e166adf7ee96e0e45217ef21267c102f7bbbb44f2684965f32872a",
@@ -64,12 +64,12 @@
     "v": "2"
   },
   "assets/microscopy-comparison.js": {
-    "sha256": "c8e9757e2f9f5124cc93c6bd4ecc5982d95033ede3c3e84f4f928dfb93db491f",
-    "v": "4"
+    "sha256": "00403a22830328c944b3cdc5772f413473a98ef96513b2a27f4a541cab629f02",
+    "v": "5"
   },
   "assets/microscopy-lab.css": {
-    "sha256": "3b56b5faf2756048aeda35b539d42b71d9c1512ed5e4a4f969d8db0f04c3d647",
-    "v": "5"
+    "sha256": "d858f589c5021c2a025607bb126e4e13a3bab8f4dc791f42f1e6d087a76d6c3e",
+    "v": "6"
   },
   "assets/microscopy-runs.js": {
     "sha256": "5817c4edbe3fd94dc68efd87044445ebbb50c075ff748085bb76ab7880d36618",

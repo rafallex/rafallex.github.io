@@ -368,8 +368,15 @@
   cursor: pointer;
 }
 
-.micro-run-controls button:hover,
-.micro-run-actions button:hover {
+.micro-run-controls button:disabled,
+.micro-run-actions button:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.micro-run-controls button:enabled:hover,
+.micro-run-actions button:enabled:hover {
   border-color: var(--accent);
   background: var(--panel);
 }

@@ -31,6 +31,11 @@
   const params = new URLSearchParams(location.search);
   const selected = new Set([...new Set(params.getAll('player'))].filter((id) => players.has(id)).slice(0, maxCompare));
   const viewComparison = element('view-comparison');
+  const plot = element('plot');
+  const readout = element('point-readout');
+  const plotHint = readout.textContent;
+  let points = [];
+  let activePoint = null;
   let matches = [];
   let page = 0;
   let statusTimer = 0;
@@ -56,7 +61,9 @@
   }
 
   function renderChart() {
-    const plot = element('plot');
+    activePoint = null;
+    points = [];
+    readout.textContent = plotHint;
     element('chart').hidden = !matches.length;
     element('plot-empty').hidden = Boolean(matches.length);
     if (!matches.length) {
@@ -72,17 +79,46 @@
     element('y-ticks').replaceChildren(...Array.from({ length: 5 }, (_, i) => tick(percent.format(scoreAxisMax * (4 - i) / 4))));
     element('x-ticks').replaceChildren(...Array.from({ length: 5 }, (_, i) => tick(number.format(passAxisMax * i / 4))));
 
-    const dots = matches.map((player) => {
+    points = matches.map((player) => {
       const marker = document.createElement('span');
       marker.className = 'football-marker';
       marker.dataset.player = player.id;
-      marker.style.setProperty('--point-x', `${player.passes / passAxisMax * 100}%`);
-      marker.style.setProperty('--point-y', `${player.score / scoreAxisMax * 100}%`);
-      marker.title = `${player.name}, ${player.club} · ${number.format(player.passes)} passes · ${percent.format(player.score)}`;
-      return marker;
+      const x = player.passes / passAxisMax;
+      const y = player.score / scoreAxisMax;
+      marker.style.setProperty('--point-x', `${x * 100}%`);
+      marker.style.setProperty('--point-y', `${y * 100}%`);
+      return { marker, player, x, y };
     });
-    plot.replaceChildren(...dots);
+    plot.replaceChildren(...points.map(point => point.marker));
     updateMarkers();
+  }
+
+  // The expanded tap areas overlap. Pick the closest centre in screen pixels
+  // so a marker's order in the DOM never decides which player gets selected.
+  function inspectPoint(event) {
+    if (!event.target.closest('.football-marker')) return;
+    const bounds = plot.getBoundingClientRect();
+    const x = event.clientX - bounds.left - plot.clientLeft;
+    const y = bounds.top + plot.clientHeight - event.clientY;
+    const width = plot.clientWidth;
+    const height = plot.clientHeight;
+    let nearest;
+    let shortest = Infinity;
+    for (const point of points) {
+      const distance = (point.x * width - x) ** 2 + (point.y * height - y) ** 2;
+      if (distance < shortest) {
+        nearest = point;
+        shortest = distance;
+      }
+    }
+    if (nearest !== activePoint) {
+      activePoint?.marker.classList.remove('is-active');
+      activePoint = nearest;
+      nearest.marker.classList.add('is-active');
+      const { name, club, passes, score } = nearest.player;
+      readout.textContent = `${name}, ${club} · ${number.format(passes)} passes · ${percent.format(score)}`;
+    }
+    return nearest.player.id;
   }
 
   function updateMarkers() {
@@ -230,11 +266,12 @@
     updateClubs();
     renderResults();
   });
-  element('plot').addEventListener('click', (event) => {
-    const marker = event.target.closest('.football-marker');
-    if (!marker) return;
-    element('point-readout').textContent = marker.title;
-    togglePlayer(marker.dataset.player);
+  plot.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse') inspectPoint(event);
+  });
+  plot.addEventListener('click', (event) => {
+    const id = inspectPoint(event);
+    if (id) togglePlayer(id);
   });
   for (const id of ['club', 'minimum', 'sort']) options[id].addEventListener('change', () => renderResults());
   options.query.addEventListener('input', renderResults);
