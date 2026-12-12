@@ -29,7 +29,7 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <script defer src="assets/site-search.js?v=4"></script>
   <link rel="stylesheet" href="assets/model-debugging.css?v=4">
   <script defer src="assets/debugging-cases.js?v=4"></script>
@@ -115,6 +115,41 @@
         <li><a href="furhat.html">Furhat tutor</a></li>
       </ul>
     </section>
+    <nav class="frame more-demos" aria-labelledby="more-demos-title">
+      <h2 class="more-demos-title" id="more-demos-title">More demos</h2>
+      <ul class="more-demos-list" role="list">
+        <li>
+          <a class="demo-card" href="secretary-problem.html#stopping-explorer" aria-labelledby="more-demo-stopping-title" aria-describedby="more-demo-stopping-description">
+            <img src="assets/demo-previews/stopping.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-stopping-title">Secretary problem calculator</h3>
+              <p id="more-demo-stopping-description">Choose how many candidates to skip and see how your odds of picking the best compare with the optimum.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="demo-card" href="furhat.html#confusion-matrix" aria-labelledby="more-demo-furhat-title" aria-describedby="more-demo-furhat-description">
+            <picture>
+              <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/furhat-confusion-dark.webp?v=2">
+              <img src="assets/project-figures/furhat-confusion.webp?v=2" width="960" height="576" alt="" loading="lazy" decoding="async">
+            </picture>
+            <div class="demo-card-copy">
+              <h3 id="more-demo-furhat-title">Furhat confusion matrix</h3>
+              <p id="more-demo-furhat-description">The tutor’s vision model missed 28 images labelled sad. See which expressions it predicted instead and compare errors in both directions.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="demo-card" href="microscopy.html#microscopy-lab" aria-labelledby="more-demo-microscopy-title" aria-describedby="more-demo-microscopy-description">
+            <img src="assets/demo-previews/microscopy.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-microscopy-title">Microscopy lab</h3>
+              <p id="more-demo-microscopy-description">Reveal the same field of cells in brightfield and fluorescence, then compare model training runs.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </main>
   <footer class="site-footer" id="contact">
     <div class="frame footer-main">

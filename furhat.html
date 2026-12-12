@@ -29,7 +29,7 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <script defer src="assets/site-search.js?v=4"></script>
   <link rel="stylesheet" href="assets/furhat-matrix.css?v=1">
   <script defer src="assets/furhat-matrix.js?v=1"></script>
@@ -157,6 +157,38 @@
         </div>
       </div>
     </section>
+    <nav class="frame more-demos" aria-labelledby="more-demos-title">
+      <h2 class="more-demos-title" id="more-demos-title">More demos</h2>
+      <ul class="more-demos-list" role="list">
+        <li>
+          <a class="demo-card" href="microscopy.html#microscopy-lab" aria-labelledby="more-demo-microscopy-title" aria-describedby="more-demo-microscopy-description">
+            <img src="assets/demo-previews/microscopy.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-microscopy-title">Microscopy lab</h3>
+              <p id="more-demo-microscopy-description">Reveal the same field of cells in brightfield and fluorescence, then compare model training runs.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="demo-card" href="thesis.html#frame-simulator" aria-labelledby="more-demo-driving-title" aria-describedby="more-demo-driving-description">
+            <img src="assets/demo-previews/driving.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-driving-title">Driving-video frame simulator</h3>
+              <p id="more-demo-driving-description">Set a storage budget and compare which frames two filters keep as road conditions change.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="demo-card" href="mnist.html#digit-lab" aria-labelledby="more-demo-digit-title" aria-describedby="more-demo-digit-description">
+            <img src="assets/demo-previews/digits.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-digit-title">Handwritten digit lab</h3>
+              <p id="more-demo-digit-description">Draw a digit, see what the network’s filters pick up and watch the prediction change with each stroke.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </main>
   <div class="case-footer">
     <nav class="frame case-navigation" aria-label="Case study navigation">
