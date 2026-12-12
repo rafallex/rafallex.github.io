@@ -166,7 +166,10 @@
     updateMarkers();
   }
 
+  let shareRequest = 0;
+
   function hideShareLink() {
+    shareRequest += 1;
     element('share-fallback').hidden = true;
     element('share-status').textContent = '';
   }
@@ -242,7 +245,11 @@
     (element('rows').querySelector('button') || options.query).focus();
   });
   element('share').addEventListener('click', async () => {
-    const url = new URL(location.href);
+    hideShareLink();
+    const request = shareRequest;
+    const url = new URL(location.protocol === 'file:'
+      ? document.querySelector('link[rel="canonical"]').href
+      : location.href);
     url.search = '';
     url.hash = 'pass-danger-explorer';
     for (const [key, input] of Object.entries(options)) {
@@ -252,8 +259,10 @@
 
     try {
       await navigator.clipboard.writeText(url.href);
+      if (request !== shareRequest) return;
       element('share-status').textContent = 'View link copied.';
     } catch {
+      if (request !== shareRequest) return;
       const field = element('share-url');
       field.value = url.href;
       element('share-fallback').hidden = false;

@@ -27,7 +27,7 @@
     return card;
   }
 
-  function renderComparison() {
+  function renderComparison(updateAddress = true) {
     const left = runs.get(first.value);
     const right = runs.get(second.value);
     const delta = Number((right.auc - left.auc).toFixed(4));
@@ -43,10 +43,16 @@
     }
     element('share-field').hidden = true;
     element('share-status').textContent = '';
+    if (updateAddress && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      const url = new URL(location.href);
+      url.searchParams.set('first', left.id);
+      url.searchParams.set('second', right.id);
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    }
   }
 
-  first.addEventListener('change', renderComparison);
-  second.addEventListener('change', renderComparison);
+  first.addEventListener('change', () => renderComparison());
+  second.addEventListener('change', () => renderComparison());
   for (const preset of presets) {
     preset.addEventListener('click', () => {
       first.value = preset.dataset.runFirst;
@@ -84,7 +90,7 @@
     }
   });
 
-  renderComparison();
+  renderComparison(params.has('first') || params.has('second'));
   element('runs-fallback').hidden = true;
   app.hidden = false;
 })();
