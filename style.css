@@ -824,8 +824,8 @@ html:has(.site-search[open]) {
 
 .demo-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.35rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -836,7 +836,7 @@ html:has(.site-search[open]) {
   height: 100%;
   align-content: start;
   gap: 1rem;
-  padding: 1.1rem;
+  padding: .9rem;
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
@@ -853,20 +853,7 @@ html:has(.site-search[open]) {
 }
 
 .demo-card picture img {
-  aspect-ratio: auto;
   background: var(--paper);
-}
-
-@media (min-width: 51.01rem) {
-  .demo-list li:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-  }
-
-  .demo-list li:last-child:nth-child(3n + 1) .demo-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: center;
-    gap: 2rem;
-  }
 }
 
 .demo-card-copy {
@@ -877,7 +864,7 @@ html:has(.site-search[open]) {
 }
 
 .demo-card h3 {
-  font-size: clamp(1.08rem, 2.15vw, 1.45rem);
+  font-size: clamp(1.08rem, 1.55vw, 1.27rem);
   font-weight: 650;
   letter-spacing: -.025em;
   text-wrap: initial;
@@ -887,7 +874,7 @@ html:has(.site-search[open]) {
   grid-column: 1 / -1;
   max-width: 53ch;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .95rem;
   line-height: 1.5;
 }
 
@@ -2710,11 +2697,13 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible {
   }
 }
 
-@media (max-width: 51rem) {
+@media (max-width: 66rem) {
   .demo-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+@media (max-width: 51rem) {
   .hero-index {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2763,17 +2752,6 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible {
 
   .case-aside .case-toc {
     display: none;
-  }
-}
-
-@media (36rem < width <= 51rem) {
-  .demo-list li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .demo-list li:last-child:nth-child(odd) .demo-card {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
   }
 }
 
@@ -2857,16 +2835,30 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible {
     white-space: normal;
   }
 
+  .hero-links {
+    justify-content: space-between;
+    column-gap: .5rem;
+  }
+
+  .demo-directory > h2 {
+    margin-bottom: 1.25rem;
+  }
+
   .demo-list {
     grid-template-columns: minmax(0, 1fr);
+    gap: .6rem;
   }
 
-  .demo-list {
-    gap: 1rem;
+  .demo-list .demo-card {
+    grid-template-columns: 31% minmax(0, 1fr);
+    align-items: center;
+    gap: .8rem;
+    padding: .8rem;
   }
 
-  .demo-card p {
-    font-size: 1rem;
+  .demo-list p {
+    font-size: var(--step--1);
+    line-height: 1.4;
   }
 
   .project-controls {
@@ -3023,82 +3015,4 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-}
-
-.results-table-wrap {
-  overflow-x: auto;
-  border-block: 1px solid var(--line);
-}
-
-.results-table-wrap:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.results-table {
-  min-width: 62rem;
-  margin: 0;
-  font-size: var(--step--1);
-  line-height: 1.5;
-}
-
-.results-table caption {
-  padding: .6rem 0 0;
-}
-
-.results-table th[scope="col"] {
-  text-align: start !important;
-  white-space: nowrap;
-}
-
-.results-table td {
-  text-align: start;
-  white-space: normal;
-}
-
-.results-table tbody th {
-  min-width: 9rem;
-}
-
-.results-table td.results-value {
-  white-space: nowrap;
-}
-
-.results-table td:nth-child(6) {
-  min-width: 16rem;
-}
-
-.results-note {
-  max-width: 69ch;
-  margin-top: 1.25rem;
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-
-@media print {
-  .results-table-wrap {
-    overflow: visible;
-    border: 0;
-  }
-
-  .results-table {
-    min-width: 0;
-    font-size: 8pt;
-  }
-
-  .results-table th, .results-table td {
-    padding: .3rem .25rem;
-  }
-
-  .results-table td.results-value {
-    white-space: normal;
-  }
-
-  .results-table td:nth-child(6), .results-table tbody th {
-    min-width: 0;
-  }
-
-  .results-table tr {
-    break-inside: avoid;
-  }
 }

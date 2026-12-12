@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classical image analysis · Rafael Proença</title>
+  <meta name="description" content="Compare Otsu’s method with iterative thresholding on synthetic rice grains, adjust the lighting and check the segmentation against a known mask.">
+  <link rel="canonical" href="https://rafallex.github.io/classical-image-analysis.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rafael Proença">
+  <meta property="og:url" content="https://rafallex.github.io/classical-image-analysis.html">
+  <meta property="og:title" content="Classical image analysis · Rafael Proença">
+  <meta property="og:description" content="Compare Otsu’s method with iterative thresholding on synthetic rice grains, adjust the lighting and check the segmentation against a known mask.">
+  <meta property="og:image" content="https://rafallex.github.io/assets/og/classical-image-analysis.png?v=1">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Classical image analysis, by Rafael Proença. I implemented two ways to separate an object from its background in MATLAB.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Classical image analysis · Rafael Proença">
+  <meta name="twitter:description" content="Compare Otsu’s method with iterative thresholding on synthetic rice grains, adjust the lighting and check the segmentation against a known mask.">
+  <meta name="twitter:image" content="https://rafallex.github.io/assets/og/classical-image-analysis.png?v=1">
+  <meta name="twitter:image:alt" content="Classical image analysis, by Rafael Proença. I implemented two ways to separate an object from its background in MATLAB.">
+  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest?v=2">
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="assets/threshold-lab.css?v=1">
+  <script defer src="assets/site-search.js?v=8"></script>
+  <script defer src="assets/threshold-model.js?v=1"></script>
+  <script defer src="assets/threshold-lab.js?v=1"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Classical image analysis", "description": "Compare Otsu’s method with iterative thresholding on synthetic rice grains, adjust the lighting and check the segmentation against a known mask.", "url": "https://rafallex.github.io/classical-image-analysis.html", "image": "https://rafallex.github.io/assets/og/classical-image-analysis.png?v=1", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12"}</script>
+</head>
+<body class="case-page" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="index.html" aria-label="Rafael Proença, home">Rafael Proença</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="frame">
+        <a class="case-back" href="index.html#projects">Back to project archive</a>
+        <p class="eyebrow">Uppsala University, Introduction to Image Analysis (1MD110)</p>
+        <h1 id="case-title" style="view-transition-name: case-classical-image-analysis">Classical image analysis</h1>
+        <p class="case-deck">I implemented two ways to separate an object from its background in MATLAB. Here you can try them on a handful of rice and see what happens when the light changes.</p>
+        <div class="case-actions">
+          <a class="primary-link" href="#threshold-lab">Try the thresholding lab</a>
+          <a href="#methods">How the methods work</a>
+          <a href="https://github.com/rafallex/classical-image-analysis">View the code on GitHub</a>
+        </div>
+      </div>
+    </section>
+    <section id="threshold-lab" class="threshold-lab" aria-labelledby="threshold-title">
+      <div class="frame">
+        <h2 id="threshold-title">Thresholding lab</h2>
+        <p class="lab-intro">Try both methods on the same synthetic grains of rice. Can you keep the grains on the left without picking up the background on the right?</p>
+        <figure id="threshold-fallback">
+          <img src="assets/demo-previews/threshold.webp?v=1" width="640" height="320" alt="Synthetic rice under a lighting gradient, alongside a segmentation mask with missed grains on the dark side and extra pixels on the bright side.">
+          <figcaption>Enable JavaScript to adjust the lighting and the cutoff, or <a href="#methods">read how the two methods work</a>.</figcaption>
+        </figure>
+
+        <div class="threshold-workspace" hidden>
+          <div class="threshold-views">
+            <figure>
+              <figcaption id="rice-label">Synthetic input</figcaption>
+              <canvas id="rice-input" width="320" height="320" role="img" aria-labelledby="rice-label" aria-describedby="rice-description"></canvas>
+              <span class="visually-hidden" id="rice-description"></span>
+            </figure>
+            <figure>
+              <figcaption id="mask-label">Predicted mask</figcaption>
+              <canvas id="rice-mask" width="320" height="320" role="img" aria-labelledby="mask-label" aria-describedby="mask-summary"></canvas>
+            </figure>
+            <div class="mask-stats" aria-hidden="true">
+              <div><span>Overlap (IoU)</span><strong id="mask-overlap"></strong></div>
+              <div><span class="missed-key">Missed<span> pixels</span></span><strong id="mask-missed"></strong></div>
+              <div><span class="extra-key">Extra<span> pixels</span></span><strong id="mask-extra"></strong></div>
+            </div>
+            <p id="mask-summary" class="visually-hidden" role="status"></p>
+          </div>
+
+          <div class="threshold-settings">
+            <div class="threshold-options" role="group" aria-label="Set the cutoff automatically">
+              <button type="button" data-method="otsu" aria-pressed="true">Otsu<span></span></button>
+              <button type="button" data-method="iterative" aria-pressed="false">Iterative<span></span></button>
+              <button type="button" data-method="best" aria-pressed="false" aria-describedby="best-help">Best fit<span></span></button>
+            </div>
+            <div>
+              <label class="threshold-readout" for="cutoff">Brightness cutoff <span id="cutoff-value"></span></label>
+              <div class="threshold-chart">
+                <svg id="rice-histogram" viewBox="0 0 256 64" preserveAspectRatio="none" role="img" aria-label="Histogram of pixel intensities from dark to bright. Pixels above the cutoff become foreground.">
+                  <path fill="currentColor"></path>
+                </svg>
+                <span aria-hidden="true"></span>
+              </div>
+              <input type="range" min="0" max="255" value="133" id="cutoff" autocomplete="off" aria-describedby="cutoff-help">
+              <div class="threshold-scale" aria-hidden="true"><span>0 · Dark</span><span>255 · Bright</span></div>
+              <p class="visually-hidden" id="cutoff-help">Move to set a manual cutoff. Brighter pixels count as rice.</p>
+            </div>
+            <div>
+              <label class="threshold-readout" for="gradient">Lighting gradient <span id="gradient-value"></span></label>
+              <input type="range" min="0" max="100" value="58" id="gradient" autocomplete="off">
+              <div class="threshold-scale" aria-hidden="true"><span>Even</span><span>Uneven</span></div>
+            </div>
+            <div class="threshold-toggles">
+              <label><input id="correct-light" type="checkbox" autocomplete="off">Correct lighting</label>
+              <label><input id="show-errors" type="checkbox" checked autocomplete="off">Show errors</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="threshold-actions" hidden>
+          <p id="best-help">Move the cutoff to try your own split. <strong>Best fit</strong> uses the known grain outlines to find the highest possible overlap.</p>
+          <div>
+            <button type="button" id="reset-threshold">Reset</button>
+            <button type="button" id="share-threshold">Copy link</button>
+          </div>
+        </div>
+        <p id="threshold-status" role="status"></p>
+        <label id="threshold-link" hidden>Link to this view <input type="text" readonly></label>
+      </div>
+    </section>
+    <section class="case-content" aria-label="Case study and materials">
+      <div class="frame case-grid">
+        <article class="case-article">
+          <h2 id="methods">Where to draw the line <a class="heading-anchor" href="#methods" aria-label="Link to section: Where to draw the line">#</a></h2>
+          <p>A grain of rice usually looks brighter than the surface it rests on. A simple way to segment the image is to pick a brightness cutoff and mark every pixel above it as rice. The histogram shows how many pixels fall at each brightness level, from 0 to 255.</p>
+          <p>In MATLAB I tried two ways of choosing that cutoff. Both use the histogram alone, so neither knows where a pixel sits in the image.</p>
+          <h3>Otsu’s method</h3>
+          <p>I swept through the possible cutoffs. For each split I squared the difference between the two mean intensities, then multiplied it by each group’s share of the pixels. Otsu’s method chooses the split with the largest score. I also compared my implementation with MATLAB’s <code>graythresh</code> on an image of a hand.</p>
+          <h3>Iterative thresholding</h3>
+          <p>I started just above the image’s mean brightness, computed the mean on either side of the cutoff and moved the cutoff halfway between those two means. I repeated this until the split stopped changing. The iteration can settle on a different split from the one found by searching every cutoff.</p>
+
+          <h2 id="lighting">When the background looks like rice <a class="heading-anchor" href="#lighting" aria-label="Link to section: When the background looks like rice">#</a></h2>
+          <p>Try <a href="classical-image-analysis.html?light=90&amp;method=otsu#threshold-lab">a steep lighting gradient</a>. A bright patch of background on the right can outshine a grain on the left. Lowering the cutoff picks up the grain and the patch together. Even the best single cutoff has to make mistakes.</p>
+          <p>Switch on <strong>Correct lighting</strong> to subtract the brightness gradient before choosing a cutoff. Here I know the gradient because I generated the scene. With a real camera, I’d need to estimate it, for example from a separate image of the empty surface.</p>
+          <p>I built this browser example separately from the MATLAB assignments. The synthetic scene gives me a reference mask for every grain. The overlap score, or intersection over union (IoU), is the number of correctly selected pixels divided by all pixels in either mask. Only <strong>Best fit</strong> uses the reference mask to choose its cutoff.</p>
+
+          <h2 id="colour">Beyond brightness <a class="heading-anchor" href="#colour" aria-label="Link to section: Beyond brightness">#</a></h2>
+          <p>In another assignment I applied Otsu’s method to the red, green and blue channels separately, then to hue, saturation and value. Looking at the six masks side by side let me see which channel separated the object from its surroundings. I also worked on aligning pairs of images, comparing intensity-based registration with matching SIFT features.</p>
+        </article>
+        <aside class="case-aside" aria-label="Project resources">
+          <h2 id="code">MATLAB code <a class="heading-anchor" href="#code" aria-label="Link to section: MATLAB code">#</a></h2>
+          <ul>
+            <li><a href="https://github.com/rafallex/classical-image-analysis/blob/main/assignmentv2.m">Otsu and the MATLAB comparison</a></li>
+            <li><a href="https://github.com/rafallex/classical-image-analysis/blob/main/IterativeTresh.m">Iterative thresholding</a></li>
+            <li><a href="https://github.com/rafallex/classical-image-analysis/blob/main/assignment3.m">Colour segmentation</a></li>
+            <li><a href="https://github.com/rafallex/classical-image-analysis/tree/main/lab4-image-registration">Image registration</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <nav class="frame more-demos" aria-labelledby="more-demos-title">
+      <h2 class="more-demos-title" id="more-demos-title">More demos</h2>
+      <ul class="more-demos-list" role="list">
+        <li>
+          <a class="demo-card" href="mnist.html#digit-lab" aria-labelledby="more-demo-digit-title" aria-describedby="more-demo-digit-description">
+            <img src="assets/demo-previews/digits.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-digit-title">Handwritten digit lab</h3>
+              <p id="more-demo-digit-description">Draw a digit, see what the network’s filters pick up and watch the prediction change with each stroke.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="demo-card" href="model-debugging.html" aria-labelledby="more-demo-debugging-title" aria-describedby="more-demo-debugging-description">
+            <img src="assets/demo-previews/debugging.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-debugging-title">Model debugging challenge</h3>
+              <p id="more-demo-debugging-description">Diagnose three surprising model results, then check your answers against the experiment records.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="demo-card" href="microscopy.html#microscopy-lab" aria-labelledby="more-demo-microscopy-title" aria-describedby="more-demo-microscopy-description">
+            <img src="assets/demo-previews/microscopy.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-copy">
+              <h3 id="more-demo-microscopy-title">Microscopy lab</h3>
+              <p id="more-demo-microscopy-description">Reveal the same field of cells in brightfield and fluorescence, then compare model training runs.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+  <div class="case-footer">
+    <nav class="frame case-navigation" aria-label="Case study navigation">
+      <a class="case-navigation-previous" href="time-to-detection.html">
+        <span class="case-navigation-direction">Previous case study</span>
+        Detecting antibiotic effects
+      </a>
+      <a class="case-navigation-home" href="index.html#projects">All projects</a>
+      <a class="case-navigation-next" href="mnist.html">
+        <span class="case-navigation-direction">Next case study</span>
+        Neural networks from scratch
+      </a>
+    </nav>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div>
+        <h2>Contact</h2>
+        <a class="footer-email" href="mailto:rafaeltproenca@gmail.com">rafaeltproenca@gmail.com</a>
+        <p>M.Sc. student in Image Analysis and Machine Learning, Uppsala University</p>
+        <p>Stockholm, Sweden</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="https://www.linkedin.com/in/rafael-alexandre-proenca/">LinkedIn</a></li>
+        <li><a href="https://github.com/rafallex">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0003-7875-1736">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="frame footer-base">
+      <!-- review-by 2027-01-01: change to © 2026–2027 -->
+      <p>© 2026 Rafael Proença</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -55,6 +55,12 @@ python scripts/render-og.py --check
 
 Needs Pillow. Renders every share card in memory and compares it with the PNG in `assets/og/`; it exits 1 and names any card that is stale because a title, h1 or deck changed. It writes nothing.
 
+### Thresholding lab
+
+Run `node scripts/check-threshold.mjs` to check the three cutoffs for each of the 101 lighting levels with correction on and off. This optional test uses only Node’s standard library. The site itself needs no build step.
+
+The lab generates its own rice image and reference mask. Its scores describe that synthetic scene. If you change the default scene, refresh `assets/demo-previews/threshold.webp` from the two 320 × 320 canvases side by side, input first, and bump its version wherever it appears.
+
 ## When you change a page
 
 - Bump the `?v=` on every page that loads a CSS or JS file you changed, then run `python scripts/check-site.py --update-versions`.

@@ -1,0 +1,240 @@
+/* One source-linked table in both the wide and stacked layouts. */
+.case-hero {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.case-content {
+  padding-top: 0;
+}
+
+.results-table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(.9rem, 1.15vw, 1rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.results-table th, .results-table td {
+  padding-block: clamp(1.25rem, 2vw, 1.8rem);
+  padding-right: clamp(1.15rem, 2.3vw, 2.25rem);
+  text-align: start;
+  vertical-align: top;
+}
+
+.results-table tr > :last-child {
+  padding-right: 0;
+}
+
+.results-table thead th, .results-label {
+  color: var(--muted);
+  font: 500 .81rem/1.4 var(--mono);
+}
+
+.results-table thead th {
+  padding-block: .9rem;
+}
+
+.results-table thead th:first-child {
+  width: 24%;
+}
+
+.results-table thead th:nth-child(3) {
+  width: 22%;
+}
+
+.results-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.results-table tbody tr:target {
+  background: var(--panel);
+  outline: 1px solid var(--ink);
+  outline-offset: .35rem;
+}
+
+.results-table tbody th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.results-table tbody a {
+  display: block;
+  width: fit-content;
+  margin-bottom: .5rem;
+  font-size: 1.14em;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.results-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+  gap: .85rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.results-values strong {
+  display: block;
+  margin: .1rem 0 .25rem;
+  color: var(--ink);
+  font: 500 clamp(1.5rem, 2.05vw, 1.85rem)/1.1 var(--display);
+  letter-spacing: -.025em;
+}
+
+.results-label {
+  display: none;
+}
+
+.results-note {
+  max-width: 76ch;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+@media screen and (max-width: 62rem) {
+  .results-table, .results-table tbody {
+    display: block;
+    font-size: 1rem;
+  }
+
+  /* Keep the column headers available to assistive technology. */
+  .results-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .results-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 2rem;
+    padding-block: 1.5rem;
+  }
+
+  .results-table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .results-table tbody th, .results-table tbody td {
+    padding: 0;
+  }
+
+  .results-values strong {
+    font-size: 1.85rem;
+  }
+
+  .results-label {
+    display: block;
+    margin-bottom: .25rem;
+  }
+}
+
+@media screen and (max-width: 39rem) {
+  .results-table tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .results-table tbody a {
+    margin-bottom: .3rem;
+    font-size: 1.25rem;
+  }
+
+  .results-values {
+    border-left: 2px solid var(--ink);
+    padding-left: 1rem;
+  }
+}
+
+@media print {
+  .frame {
+    width: 100%;
+  }
+
+  .case-content {
+    padding-bottom: .75rem;
+  }
+
+  .case-back, .eyebrow, .footer-main h2, .footer-main p, .contact-links {
+    display: none;
+  }
+
+  .case-hero {
+    padding-block: .4rem 1rem;
+  }
+
+  .case-hero h1 {
+    font-size: 25pt;
+  }
+
+  .case-deck {
+    max-width: none;
+    margin-top: .5rem;
+    font-size: 10pt;
+  }
+
+  .results-note {
+    max-width: none;
+    margin-top: .75rem;
+  }
+
+  .site-footer {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .footer-main, .footer-base {
+    width: auto;
+    margin: 0;
+    border: 0;
+    padding: .5rem 0 0;
+  }
+
+  .footer-base, .footer-email {
+    margin: 0;
+    font-size: 9pt;
+  }
+
+  .results-table, .results-note {
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .results-table tr {
+    break-inside: avoid;
+  }
+
+  .results-table th, .results-table td, .results-table thead th {
+    padding: .4rem .65rem .4rem 0;
+  }
+
+  .results-table tbody a {
+    font-size: 1.05em;
+  }
+
+  .results-values, .results-table thead th {
+    font-size: 8pt;
+  }
+
+  .results-values {
+    gap: .3rem;
+  }
+
+  .results-values strong {
+    margin: 0;
+    font-size: 11pt;
+  }
+}

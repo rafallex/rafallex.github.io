@@ -8,6 +8,7 @@
     ["Microscopy lab", "Demo", "microscopy.html#microscopy-lab", "computer vision brightfield fluorescence cells training runs distillation"],
     ["Driving-video frame simulator", "Demo", "thesis.html#frame-simulator", "AI Sweden thesis computer vision filter storage budget selection"],
     ["Handwritten digit lab", "Demo", "mnist.html#digit-lab", "MNIST neural network CNN draw classifier digits machine learning"],
+    ["Thresholding lab", "Demo", "classical-image-analysis.html#threshold-lab", "image segmentation computer vision rice Otsu iterative lighting histogram mask IoU"],
     ["Football pass danger explorer", "Demo", "football.html#pass-danger-explorer", "soccer player rankings StatsBomb"],
     ["Model debugging challenge", "Demo", "model-debugging.html", "quiz fairness Furhat microscopy diagnosis"],
     ["Secretary problem calculator", "Demo", "secretary-problem.html#stopping-explorer", "optimal stopping probability Markov"],
@@ -31,7 +32,7 @@
     ["LLM trustworthiness evaluation", "Project", "llm-trustworthiness.html", "machine learning fairness toxicity Gemma DecodingTrust Hugging Face"],
     ["LLM evaluation: where the errors went", "Section", "llm-trustworthiness.html#confusion", "confusion matrix recall yes no income Adult debiasing prompt"],
     ["The Secretary Problem", "Project", "secretary-problem.html", "statistics optimal stopping Python Markov process simulations Monte Carlo"],
-    ["Classical image analysis", "GitHub", "https://github.com/rafallex/classical-image-analysis", "project computer vision MATLAB SIFT Landsat segmentation"],
+    ["Classical image analysis", "Project", "classical-image-analysis.html", "computer vision MATLAB SIFT Landsat segmentation registration Otsu thresholding"],
     ["Greek mythology chatbot", "GitHub", "https://github.com/rafallex/greek-mythology-chatbot", "project machine learning Qwen3 LoRA Gradio"],
     ["Multimodal mushroom chatbot", "GitHub", "https://github.com/rafallex/mushroom-id-chatbot", "project software Python Gradio Gemini Hugging Face"],
 
@@ -40,6 +41,13 @@
     ["Research & education", "Page", "index.html#research", "interests Uppsala University NOVA IMS Lund experience skills"],
     ["Project archive", "Page", "index.html#projects", "all projects filter topics"],
     ["Results at a glance", "Page", "results.html", "all results metrics numbers scores ROC AUC F1 accuracy test sets evaluation caveats comparison table"],
+    ["Microscopy scores", "Result", "results.html#microscopy", "results evaluation public private ROC AUC Kaggle leaderboard"],
+    ["Furhat tutor scores", "Result", "results.html#furhat", "results evaluation test accuracy macro F1 emotion classification RAF-DB recall"],
+    ["Football pass danger scores", "Result", "results.html#football", "results evaluation soccer ROC AUC average precision StatsBomb passes"],
+    ["MNIST accuracy", "Result", "results.html#mnist", "results scores evaluation digits CNN PyTorch NumPy neural networks"],
+    ["LLM prompt accuracy", "Result", "results.html#llm-trustworthiness", "results evaluation trustworthiness Gemma fairness DecodingTrust debiasing income"],
+    ["Furhat wellbeing study", "Result", "results.html#furhat-wellbeing", "results evaluation empathy likability RoPE Mann Whitney"],
+    ["Secretary problem probability", "Result", "results.html#secretary-problem", "results evaluation optimal stopping candidate simulation"],
     ["CV", "Page", "cv.html", "résumé curriculum vitae PDF download Rafael Proença"],
     ["Contact", "Page", "index.html#contact", "email LinkedIn GitHub ORCID Stockholm"]
   ];

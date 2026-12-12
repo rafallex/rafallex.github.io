@@ -29,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=28">
-  <script defer src="assets/site-search.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=29">
+  <script defer src="assets/site-search.js?v=8"></script>
   <script defer src="app.js?v=11"></script>
   <!-- review-by 2027-07-01: degree ends Jun 2027; update Person jobTitle and affiliation -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png?v=2", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "affiliation": {"@type": "CollegeOrUniversity", "name": "Uppsala University"}, "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Self-supervised learning", "Semi-supervised learning", "Data selection", "Knowledge distillation", "Multimodal perception", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"], "identifier": "https://orcid.org/0009-0003-7875-1736"}</script>
@@ -91,6 +91,7 @@
             <li><a href="furhat-internship.html">Furhat Robotics internship</a> <span>Jun–Dec 2026</span></li>
           </ul>
           <div class="hero-links">
+            <a href="results.html">Results</a>
             <a href="cv.html">View CV</a>
             <a href="mailto:rafaeltproenca@gmail.com">Email</a>
             <a href="https://github.com/rafallex">GitHub</a>
@@ -124,7 +125,7 @@
         <h2 id="feature-title">Selected work</h2>
         <div class="work-links">
           <a class="work-all" href="#projects">Browse the project archive</a>
-          <a class="work-all" href="results.html">All results in one table</a>
+          <a class="work-all" href="results.html">Results at a glance</a>
         </div>
       </div>
       <div class="work-list">
@@ -297,7 +298,7 @@
               <img src="assets/demo-previews/microscopy.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
               <div class="demo-card-copy">
                 <h3 id="demo-microscopy-title">Microscopy lab</h3>
-                <p id="demo-microscopy-description">Reveal the same field of cells in brightfield and fluorescence, then compare model training runs.</p>
+                <p id="demo-microscopy-description">Reveal two views of the same cells and compare training runs.</p>
               </div>
             </a>
           </li>
@@ -305,8 +306,8 @@
             <a class="demo-card" href="thesis.html#frame-simulator" aria-labelledby="demo-driving-title" aria-describedby="demo-driving-description">
               <img src="assets/demo-previews/driving.webp" width="640" height="320" alt="" loading="lazy" decoding="async">
               <div class="demo-card-copy">
-                <h3 id="demo-driving-title">Driving-video frame simulator</h3>
-                <p id="demo-driving-description">Set a storage budget and compare which frames two filters keep as road conditions change.</p>
+                <h3 id="demo-driving-title">Frame selection</h3>
+                <p id="demo-driving-description">Set a storage limit and see which driving frames each filter keeps.</p>
               </div>
             </a>
           </li>
@@ -314,8 +315,17 @@
             <a class="demo-card" href="mnist.html#digit-lab" aria-labelledby="demo-digit-title" aria-describedby="demo-digit-description">
               <img src="assets/demo-previews/digits.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
               <div class="demo-card-copy">
-                <h3 id="demo-digit-title">Handwritten digit lab</h3>
-                <p id="demo-digit-description">Draw a digit, see what the network’s filters pick up and watch the prediction change with each stroke.</p>
+                <h3 id="demo-digit-title">Handwritten digits</h3>
+                <p id="demo-digit-description">Draw a digit and see what the network picks up with each stroke.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="demo-card" href="classical-image-analysis.html#threshold-lab" aria-labelledby="demo-threshold-title" aria-describedby="demo-threshold-description">
+              <img src="assets/demo-previews/threshold.webp?v=1" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-threshold-title">Thresholding lab</h3>
+                <p id="demo-threshold-description">Separate rice from the background as the lighting changes.</p>
               </div>
             </a>
           </li>
@@ -323,8 +333,8 @@
             <a class="demo-card" href="football.html#pass-danger-explorer" aria-labelledby="demo-football-title" aria-describedby="demo-football-description">
               <img src="assets/demo-previews/football.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
               <div class="demo-card-copy">
-                <h3 id="demo-football-title">Football pass danger explorer</h3>
-                <p id="demo-football-description">Filter historical StatsBomb samples and compare players by how often their passes are predicted to lead to a shot.</p>
+                <h3 id="demo-football-title">Football pass danger</h3>
+                <p id="demo-football-description">Compare players by the predicted chance of a shot after a pass.</p>
               </div>
             </a>
           </li>
@@ -332,8 +342,8 @@
             <a class="demo-card" href="model-debugging.html" aria-labelledby="demo-debugging-title" aria-describedby="demo-debugging-description">
               <img src="assets/demo-previews/debugging.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
               <div class="demo-card-copy">
-                <h3 id="demo-debugging-title">Model debugging challenge</h3>
-                <p id="demo-debugging-description">Diagnose three surprising model results, then check your answers against the experiment records.</p>
+                <h3 id="demo-debugging-title">Model debugging</h3>
+                <p id="demo-debugging-description">Diagnose three surprising results using the experiment records.</p>
               </div>
             </a>
           </li>
@@ -341,8 +351,8 @@
             <a class="demo-card" href="secretary-problem.html#stopping-explorer" aria-labelledby="demo-stopping-title" aria-describedby="demo-stopping-description">
               <img src="assets/demo-previews/stopping.webp?v=2" width="640" height="320" alt="" loading="lazy" decoding="async">
               <div class="demo-card-copy">
-                <h3 id="demo-stopping-title">Secretary problem calculator</h3>
-                <p id="demo-stopping-description">Choose how many candidates to skip and see how your odds of picking the best compare with the optimum.</p>
+                <h3 id="demo-stopping-title">Secretary problem</h3>
+                <p id="demo-stopping-description">Decide how many candidates to skip before making an offer.</p>
               </div>
             </a>
           </li>
@@ -354,7 +364,7 @@
               </picture>
               <div class="demo-card-copy">
                 <h3 id="demo-furhat-title">Furhat confusion matrix</h3>
-                <p id="demo-furhat-description">The tutor’s vision model missed 28 images labelled sad. See which expressions it predicted instead and compare errors in both directions.</p>
+                <p id="demo-furhat-description">See which expressions the tutor’s vision model mixed up.</p>
               </div>
             </a>
           </li>
@@ -521,12 +531,14 @@
           <article class="project-card" data-id="classical-image-analysis" data-category="Vision">
             <p class="project-topic">Vision</p>
             <div class="project-summary">
-              <h3><a href="https://github.com/rafallex/classical-image-analysis">Classical image analysis</a></h3>
-              <p>Implemented thresholding, histogram equalisation, segmentation and registration on natural images and multispectral Landsat scenes.</p>
+              <h3><a href="classical-image-analysis.html">Classical image analysis</a></h3>
+              <p>Implemented Otsu and iterative thresholding in MATLAB. I also worked on colour segmentation, image registration and multispectral Landsat imagery.</p>
               <ul class="project-stack" aria-label="Tools"><li>MATLAB</li><li>SIFT</li><li>Landsat</li></ul>
             </div>
             <div class="project-links">
               <a href="https://github.com/rafallex/classical-image-analysis" aria-label="Classical image analysis on GitHub">GitHub</a>
+              <a href="classical-image-analysis.html" data-case-study aria-label="Classical image analysis case study">Case study</a>
+              <a href="classical-image-analysis.html#threshold-lab" data-demo>Thresholding lab</a>
             </div>
           </article>
           <article class="project-card" data-id="mnist" data-category="ML">
