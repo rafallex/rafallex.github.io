@@ -117,6 +117,7 @@
       const row = node('tr', index === evidence.highlight ? 'is-key-row' : '');
       const heading = node('th', '', values[0]);
       heading.scope = 'row';
+      if (index === evidence.highlight) heading.append(node('span', 'visually-hidden', ' (key evidence)'));
       row.append(heading, ...values.slice(1).map((value) => node('td', '', value)));
       return row;
     }));

@@ -13,6 +13,8 @@
   let tiles = [];
   let playback = null;
   let shareRequest = 0;
+  let comparisonStatus = '';
+  let statusTimer = null;
 
   function makeTile(frame) {
     const button = document.createElement('button');
@@ -108,7 +110,13 @@
     });
   }
 
-  function updateComparison() {
+  function announceComparison() {
+    window.clearTimeout(statusTimer);
+    statusTimer = null;
+    element('comparison-status').textContent = comparisonStatus;
+  }
+
+  function updateComparison(deferStatus = false) {
     for (const filter of filters) {
       const selected = [...results[filter].picked].map((id) => scenario.frames[id]);
       const novelty = selected.reduce((total, frame) => total + frame.novelty, 0) / selected.length;
@@ -118,12 +126,18 @@
     }
     const total = results.fixed.picked.size;
     const shared = [...results.fixed.picked].filter((id) => results.adaptive.picked.has(id)).length;
-    element('comparison-status').textContent = shared === total
+    comparisonStatus = shared === total
       ? `The filters keep the same ${total} frames at this setting.`
       : `The filters share ${shared} of their ${total} saved frames.`;
+    if (!deferStatus) {
+      announceComparison();
+      return;
+    }
+    window.clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(announceComparison, 400);
   }
 
-  function scoreRoute(previewChange = false) {
+  function scoreRoute(previewChange = false, deferStatus = false) {
     const budget = Number(controls.budget.value);
     const weight = Number(controls.weight.value) / 100;
     element('budget-value').value = `${budget} / ${scenario.frames.length}`;
@@ -133,7 +147,7 @@
     controls.weight.setAttribute('aria-valuetext', `${percent.format(weight)} coverage, ${percent.format(1 - weight)} novelty`);
     results = simulate(scenario.id, budget, weight);
     updateTimeline();
-    updateComparison();
+    updateComparison(deferStatus);
     if (previewChange) {
       const differingFrame = scenario.frames.find(({ id }) =>
         id >= scenario.shiftIndex && results.fixed.picked.has(id) !== results.adaptive.picked.has(id)
@@ -236,10 +250,11 @@
   controls.budget.value = rangeParam(params.get('budget'), controls.budget) ?? controls.budget.defaultValue;
   controls.weight.value = rangeParam(params.get('coverage'), controls.weight) ?? controls.weight.defaultValue;
   controls.route.addEventListener('change', () => openRoute());
+  for (const id of ['budget-value', 'weight-value']) element(id).setAttribute('aria-hidden', 'true');
   for (const control of [controls.budget, controls.weight]) {
     control.addEventListener('input', () => {
       clearShareFeedback();
-      scoreRoute();
+      scoreRoute(false, true);
     });
   }
   controls.scrub.addEventListener('input', () => chooseFrame(Number(controls.scrub.value) - 1));
