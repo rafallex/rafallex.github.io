@@ -1,15 +1,58 @@
 # Rafael Proença portfolio
 
-Open `index.html` to preview the site. Keep `style.css`, `app.js`, `secretary.js`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `404.html` and the `assets` directory alongside it. The site uses static files and has no server or build step. To preview the 404 page and the root-relative links it uses, serve the folder locally, for example with `python -m http.server`.
+Source for https://rafallex.github.io/. Plain HTML, CSS and JavaScript served by GitHub Pages from `main`. There is no build step and no third-party scripts.
 
-Run `python scripts/check-site.py` from the repository root to check local links, anchors, sitemap coverage and social previews. It runs offline with Python 3.9 or later and uses the standard library.
+## Preview
 
-## Publish with GitHub Pages
+Serve the repository root and open http://127.0.0.1:8000/:
 
-1. Put these files at the root of your `rafallex.github.io` repository and push them to `main`.
-2. In the repository, open **Settings → Pages**. Select **Deploy from a branch**, choose `main` and `/ (root)`, and save.
-3. After the deployment succeeds, open `https://rafallex.github.io/` signed out and add the URL to your GitHub profile.
+```
+python -m http.server
+```
 
-The canonical URLs and share image metadata use https://rafallex.github.io/. Update those URLs in the HTML files if you publish on another domain.
+Opening `index.html` directly also works, but the 404 page and its root-relative links need a server.
 
-[GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+## Check
+
+```
+python scripts/check-site.py
+```
+
+Runs offline with Python 3.9 or later and only the standard library. It fails on:
+
+- broken local links, images and anchors (with exact file-name case, as GitHub Pages is case-sensitive)
+- missing head tags: description, Open Graph and Twitter tags, canonical, icon, apple-touch-icon and manifest links, and exactly one JSON-LD block that parses
+- canonical and `og:url` that don't match the page URL
+- share images that are missing or whose declared size doesn't match the PNG
+- sitemap entries that are missing, duplicated or point to no indexable page
+- local scripts and stylesheets without a `?v=` version, or with different versions on different pages
+- search entries in `assets/site-search.js` that point to a missing page or anchor
+
+It warns, without failing, when a JSON-LD `dateModified` differs from the sitemap `lastmod`, when a sitemap page has no search entry, and when a review-by date has passed.
+
+## When you change a page
+
+- Bump the `?v=` on every page that loads a CSS or JS file you changed.
+- Update the page's `lastmod` in `sitemap.xml` and `dateModified` in its JSON-LD.
+- If the title changes, regenerate its share image in `assets/og/`.
+- Run the check.
+
+## Dated text
+
+Text that goes out of date has a marker next to it:
+
+```
+<!-- review-by 2027-01-01: change to © 2026–2027 -->
+```
+
+The check lists every marker whose date has passed. Known dates:
+
+- 1 Jan 2027: footer year on every page
+- 18 Jan 2027: thesis starts (CV profile)
+- 6 Jun 2027: thesis ends (thesis page status)
+- Jun 2027: degree ends (homepage Person JSON-LD)
+
+## Figures
+
+- `scripts/render-project-figures.py` rebuilds the project charts with matplotlib and Pillow.
+- `scripts/train-digit-demo.py` retrains the digit demo weights with CPU PyTorch and torchvision.

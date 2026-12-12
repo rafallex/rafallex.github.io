@@ -7,6 +7,7 @@ import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
@@ -20,6 +21,8 @@ REQUIRED_META = ("description", "og:title", "og:description", "og:image", "og:ur
                  "twitter:card", "twitter:image")
 REQUIRED_LINKS = ("canonical", "icon", "apple-touch-icon", "manifest")
 HEAD_EXEMPT = {"404.html"}
+# Dated text is marked with <!-- review-by YYYY-MM-DD: note --> next to it.
+REVIEW_BY = re.compile(r"<!-- review-by (\d{4}-\d{2}-\d{2}): (.*?) -->")
 
 
 def srcset_urls(value):
@@ -292,6 +295,27 @@ def check_dates(source, blocks, lastmods, warnings):
             warnings.append(f"{source}: JSON-LD dateModified {modified} differs from sitemap lastmod {lastmod}")
 
 
+def check_review_dates(root, files, warnings, today=None):
+    # Markers are reminders, not errors: a past date warns but does not fail.
+    today = today or date.today()
+    for path in sorted(files):
+        if not (path.lower().endswith(".html") or path == "site.webmanifest"):
+            continue
+        try:
+            lines = (root / path).read_text(encoding="utf-8-sig").splitlines()
+        except (OSError, UnicodeError):
+            continue
+        for number, text in enumerate(lines, 1):
+            for match in REVIEW_BY.finditer(text):
+                try:
+                    due = date.fromisoformat(match.group(1))
+                except ValueError:
+                    warnings.append(f"{path}:{number}: invalid review-by date {match.group(1)}")
+                    continue
+                if due <= today:
+                    warnings.append(f"past review date: {path}:{number} {match.group(2)}")
+
+
 def check_site(root):
     # Compare URL paths with repository names exactly, even on Windows, to catch
     # case mismatches before GitHub Pages serves the files.
@@ -363,6 +387,7 @@ def check_site(root):
     for source, blocks in json_ld.items():
         check_dates(source, blocks, lastmods, warnings)
     searched = check_search(root, files, pages, cases, canonical_urls, issues, warnings)
+    check_review_dates(root, files, warnings)
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
     if issues:
