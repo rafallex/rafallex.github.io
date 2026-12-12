@@ -32,7 +32,7 @@ const debuggingCases = [
     },
     project: {
       label: 'Read the LLM evaluation case study',
-      url: 'llm-trustworthiness.html#results',
+      url: 'llm-trustworthiness.html#confusion',
     },
   },
   {

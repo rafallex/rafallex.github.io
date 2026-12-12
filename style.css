@@ -2164,6 +2164,69 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible {
   white-space: nowrap;
 }
 
+.confusion-table th[scope="row"] {
+  overflow-wrap: anywhere;
+}
+
+.confusion-table td {
+  background: color-mix(in srgb, var(--ink) calc(var(--cell-share, 0) * 24%), var(--paper));
+}
+
+.confusion.is-interactive .confusion-table {
+  margin-top: .5rem;
+}
+
+.confusion-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .9rem;
+}
+
+.confusion-toggle button {
+  min-height: 2.25rem;
+  padding: 0 .8rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confusion-toggle button:hover {
+  text-decoration: underline;
+}
+
+.confusion-toggle button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.confusion-toggle button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.confusion-summary {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .confusion-table td {
+    background: none;
+  }
+
+  .confusion-toggle button[aria-pressed="true"] {
+    border: 3px solid Highlight;
+  }
+}
+
 .data-attribution {
   display: flex;
   align-items: center;
@@ -2890,8 +2953,12 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible {
 }
 
 @media print {
-  .masthead, .site-search, .case-footer, .project-tools, .project-view, .pin-toggle, .shortlist-actions, .shortlist-share, .shortlist-bar, .skip, .stopping-explorer, .more-demos, .footer-base a {
+  .masthead, .site-search, .case-footer, .project-tools, .project-view, .pin-toggle, .shortlist-actions, .shortlist-share, .shortlist-bar, .skip, .stopping-explorer, .more-demos, .footer-base a, .confusion-toggle, .confusion-summary {
     display: none !important;
+  }
+
+  .confusion-table[hidden] {
+    display: table !important;
   }
 
   :root {

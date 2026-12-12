@@ -29,6 +29,7 @@
     ["Detecting antibiotic effects", "Project", "time-to-detection.html", "statistics Gaussian processes changepoints hidden Markov models"],
     ["Neural networks from scratch", "Project", "mnist.html", "MNIST digits machine learning deep learning NumPy PyTorch CNN ResNet backpropagation"],
     ["LLM trustworthiness evaluation", "Project", "llm-trustworthiness.html", "machine learning fairness toxicity Gemma DecodingTrust Hugging Face"],
+    ["LLM evaluation: where the errors went", "Section", "llm-trustworthiness.html#confusion", "confusion matrix recall yes no income Adult debiasing prompt"],
     ["The Secretary Problem", "Project", "secretary-problem.html", "statistics optimal stopping Python Markov process simulations Monte Carlo"],
     ["Classical image analysis", "GitHub", "https://github.com/rafallex/classical-image-analysis", "project computer vision MATLAB SIFT Landsat segmentation"],
     ["Greek mythology chatbot", "GitHub", "https://github.com/rafallex/greek-mythology-chatbot", "project machine learning Qwen3 LoRA Gradio"],

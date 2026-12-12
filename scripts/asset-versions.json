@@ -8,8 +8,8 @@
     "v": "2"
   },
   "assets/debugging-cases.js": {
-    "sha256": "c2b0f18489be38afef40353bf66fdb229a1e4d608805110e68c3add1f84bdb6c",
-    "v": "4"
+    "sha256": "bd498985e7aa9fd5efece4494660a9c2adefd8ffc009fb623062f4a0417da913",
+    "v": "5"
   },
   "assets/digit-lab.css": {
     "sha256": "b31d812c509fc9f99ba9c94005938d17074e60df9f88887a0eb89aee43097fff",
@@ -63,6 +63,10 @@
     "sha256": "60e6601db9c09282ccd86eba23bbeb1fe4b9e7a3b4ea12fa245593706a8a7371",
     "v": "2"
   },
+  "assets/llm-confusion.js": {
+    "sha256": "eb5cb84bf9d6b51b2af57f79a8401f8a9003e5c38e9652a32de901b477bf7aae",
+    "v": "1"
+  },
   "assets/microscopy-comparison.js": {
     "sha256": "00403a22830328c944b3cdc5772f413473a98ef96513b2a27f4a541cab629f02",
     "v": "5"
@@ -72,8 +76,8 @@
     "v": "6"
   },
   "assets/microscopy-runs.js": {
-    "sha256": "5817c4edbe3fd94dc68efd87044445ebbb50c075ff748085bb76ab7880d36618",
-    "v": "1"
+    "sha256": "a06d0c7871df79da9954b0256824f07351453b09999242a2991f7df074292672",
+    "v": "2"
   },
   "assets/microscopy-viewer.js": {
     "sha256": "5744b157cb9c8363a4ccbbd41f377a3b20e8244b3b6acae73c9665897c71e8b4",
@@ -88,15 +92,15 @@
     "v": "3"
   },
   "assets/site-search.js": {
-    "sha256": "0c024b15c01147202cc1a99654694970cb29ab5df431420057a3107806a9eda0",
-    "v": "5"
+    "sha256": "aa3afef352656dc99b7021b38b15009cebe9348c8de284f2956ef6089a2973d9",
+    "v": "6"
   },
   "secretary.js": {
     "sha256": "617a6bace426a6952236301502810626676fbaf435cdece365371f66aaf60851",
     "v": "4"
   },
   "style.css": {
-    "sha256": "96cadd8550b3800c36523ad075912e09fa9fa71fab4288d978c355321ec55ccf",
-    "v": "26"
+    "sha256": "07d76ade7233f62867dac874eae811d65b58c7958b84f0674cf0c4d8450dc444",
+    "v": "27"
   }
 }
