@@ -36,6 +36,7 @@ class Page(HTMLParser):
         self.indexable = True
         self.open_graph_url = None
         self.previews = []
+        self.assets = []
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -49,6 +50,10 @@ class Page(HTMLParser):
                 self.references.append((line, attribute, attrs[attribute]))
         for url in srcset_urls(attrs.get("srcset") or ""):
             self.references.append((line, "srcset", url))
+        if tag == "script" and attrs.get("src"):
+            self.assets.append((line, attrs["src"]))
+        if tag == "link" and "stylesheet" in (attrs.get("rel") or "").lower().split() and attrs.get("href"):
+            self.assets.append((line, attrs["href"]))
 
         if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.canonicals.append(attrs.get("href"))
@@ -102,6 +107,82 @@ def debug_fragments(root):
         cases.read_text(encoding="utf-8-sig"),
         re.MULTILINE,
     ))
+
+
+def check_asset_versions(pages, issues):
+    # GitHub Pages caches files for ten minutes, so every local script and
+    # stylesheet carries a ?v= that is bumped when the file changes. The same
+    # file must use the same version everywhere, or pages can mix old and new code.
+    versions = {}
+    for source, page in pages.items():
+        for line, reference in page.assets:
+            where = f"{source}:{line}"
+            try:
+                target = local_target(page_url(source), reference)
+            except ValueError:
+                continue
+            if target is None or not target[0].endswith((".js", ".css")):
+                continue
+            query = dict(
+                part.partition("=")[::2]
+                for part in urlsplit(reference).query.split("&") if part
+            )
+            version = query.get("v")
+            if not version:
+                issues.append(f"{where}: {reference!r} has no ?v= cache-busting version")
+                continue
+            versions.setdefault(target[0], {}).setdefault(version, []).append(where)
+    for path, seen in sorted(versions.items()):
+        if len(seen) > 1:
+            listing = "; ".join(f"v={v} at {', '.join(places)}" for v, places in sorted(seen.items()))
+            issues.append(f"{path}: referenced with different versions ({listing})")
+
+
+def search_entries(root, issues):
+    script = root / "assets/site-search.js"
+    try:
+        text = script.read_text(encoding="utf-8-sig")
+    except OSError as error:
+        issues.append(f"assets/site-search.js: {error}")
+        return []
+    match = re.search(r"const directory = \[(.*?)\n\s*\];", text, re.DOTALL)
+    if not match:
+        issues.append("assets/site-search.js: could not find the directory array")
+        return []
+    start = text[:match.start(1)].count("\n") + 1
+    entries = []
+    for entry in re.finditer(r'\[\s*"[^"]*",\s*"[^"]*",\s*"([^"]+)"', match.group(1)):
+        line = start + match.group(1)[:entry.start()].count("\n")
+        entries.append((line, entry.group(1)))
+    if not entries:
+        issues.append("assets/site-search.js: the directory array has no entries")
+    return entries
+
+
+def check_search(root, files, pages, cases, canonical_urls, issues, warnings):
+    # site-search.js resolves its paths against the site root.
+    checked = 0
+    covered = set()
+    for line, reference in search_entries(root, issues):
+        where = f"assets/site-search.js:{line}"
+        try:
+            target = local_target(f"{SITE}/", reference)
+        except ValueError:
+            issues.append(f"{where}: invalid search URL {reference!r}")
+            continue
+        if target is None:
+            continue
+        checked += 1
+        path, fragment = target
+        covered.add(page_url(path))
+        if path not in files:
+            issues.append(f"{where}: search entry {reference!r} refers to missing {path}")
+        elif fragment and path in pages and fragment not in pages[path].fragments:
+            if path != "model-debugging.html" or fragment not in cases:
+                issues.append(f"{where}: search entry {reference!r} has no matching anchor")
+    for url in sorted(canonical_urls - covered):
+        warnings.append(f"assets/site-search.js: no search entry for sitemap URL {url}")
+    return checked
 
 
 def check_preview(root, source, preview, path, issues):
@@ -214,12 +295,20 @@ def check_site(root):
             check_preview(root, source, preview, path, issues)
 
     check_sitemap(root, canonical_urls, issues)
+    check_asset_versions(pages, issues)
+    warnings = []
+    searched = check_search(root, files, pages, cases, canonical_urls, issues, warnings)
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
     if issues:
         for issue in issues:
             print(issue, file=sys.stderr)
         print(f"Site check failed with {len(issues)} issue(s).", file=sys.stderr)
         return 1
-    print(f"Checked {len(pages)} pages, {checked} local references, and {len(canonical_urls)} sitemap URLs.")
+    print(
+        f"Checked {len(pages)} pages, {checked} local references, "
+        f"{len(canonical_urls)} sitemap URLs, and {searched} local search entries."
+    )
     return 0
 
 
