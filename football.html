@@ -59,7 +59,7 @@
           <a class="primary-link" href="#pass-danger-explorer">Explore player rankings</a>
           <a href="#case-study">Read the case study</a>
           <a href="https://github.com/rafallex/football-pass-danger-model/blob/57b65247d3312650985736f3f6d21afdfe24579b/a2-xDA-pass-danger/xDA_P_model.ipynb">Open the model notebook</a>
-          <a href="https://github.com/rafallex/football-pass-danger-model">Project repository</a>
+          <a href="https://github.com/rafallex/football-pass-danger-model">View the code on GitHub</a>
         </div>
         <dl class="case-facts">
           <div>
@@ -209,7 +209,7 @@
           <h2 id="case-study" tabindex="-1">From pass to outcome</h2>
           <p>I used StatsBomb event data from the 2015–16 Premier League. A completed pass counted as positive if the same team took a shot within ten seconds in the same possession. The model uses the pass’s start and end coordinates, distance, angle, direction, height, and body part.</p>
           <h2>Evaluating a rare outcome</h2>
-          <p>I trained a gradient-boosted classifier on a stratified 80/20 split of 8,787 passes. About 6.5% of the test passes had a positive label, so I reported average precision alongside ROC-AUC. The positive rate gives a reference point for interpreting precision across different thresholds.</p>
+          <p>I trained a gradient-boosted classifier on a stratified 80/20 split of 8,787 passes. About 6.5% of the test passes had a positive label, so I reported average precision alongside ROC AUC. The positive rate gives a reference point for interpreting precision across different thresholds.</p>
           <figure class="case-figure chart-figure">
             <picture>
               <source media="screen and (prefers-color-scheme: dark)" srcset="assets/project-figures/football-precision-recall-dark.webp?v=2">

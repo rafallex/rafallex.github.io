@@ -88,10 +88,12 @@ def microscopy(theme):
     ax.plot(MICROSCOPY_AUC, color=theme["accent"], linewidth=2.5)
     ax.scatter(range(4), MICROSCOPY_AUC, color=theme["accent"], s=77, zorder=3)
     ax.scatter(3, MICROSCOPY_AUC[-1], color=theme["amber"], s=95, zorder=4)
+    # The line only rises, so the space above-left of each point is clear of it.
     for index, value in enumerate(MICROSCOPY_AUC):
+        first = index == 0
         ax.annotate(
-            f"{value:.4f}", (index, value), xytext=(-8, 8) if index == 2 else (0, 9),
-            textcoords="offset points", ha="right" if index == 2 else "center",
+            f"{value:.4f}", (index, value), xytext=(0, 11) if first else (-9, 9),
+            textcoords="offset points", ha="center" if first else "right",
             color=theme["amber"] if index == 3 else theme["ink"],
             fontsize=17, fontweight="bold",
         )

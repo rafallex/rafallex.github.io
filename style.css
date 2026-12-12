@@ -585,6 +585,16 @@ code {
   font-size: var(--step--1);
 }
 
+/* Standalone text links: pad the hit area to at least 24px without moving the layout. */
+.hero-links a, .work-links a, .project-summary h3 a, .footer-base a,
+.micro-run-card > a, .micro-run-actions a, .cv-page h3 a {
+  padding-block: .15rem;
+}
+
+.football-data-note a {
+  padding-block: .35rem;
+}
+
 .case-figure figcaption {
   margin-top: .45rem;
   color: var(--muted);
@@ -633,8 +643,6 @@ code {
 
 .interests .interests-topics {
   margin-top: .75rem;
-  color: var(--muted);
-  font-size: var(--step--1);
 }
 
 .research-preview {
@@ -1010,12 +1018,10 @@ code {
 }
 
 .case-hero h1 {
-  max-width: 24ch;
-  font-family: var(--body);
-  font-size: clamp(2.35rem, 5.75vw, 4.875rem);
-  font-weight: 700;
-  line-height: .97;
-  letter-spacing: -.057em;
+  max-width: 20ch;
+  font-size: clamp(2.6rem, 5.75vw, 4.875rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
 
