@@ -61,6 +61,7 @@
     });
     element('steps').replaceChildren(...steps);
     element('progress').textContent = `${answers.size} of ${cases.length} answered`;
+    element('restart').hidden = answers.size === 0;
   }
 
   function renderChoices() {
@@ -97,7 +98,10 @@
     const correct = answers.get(current.id) === current.correct;
     feedback.classList.toggle('is-correct', correct);
     feedback.classList.toggle('is-incorrect', !correct);
-    element('feedback-title').textContent = current.finding;
+    element('feedback-title').replaceChildren(
+      node('span', 'debug-verdict', correct ? 'Correct. ' : 'Not this one. The correct diagnosis is marked above. '),
+      current.finding,
+    );
     element('explanation').textContent = current.explanation;
     element('next-check').textContent = current.nextCheck;
     element('source').href = current.source.url;
@@ -192,11 +196,16 @@
     const next = [...cases.slice(after), ...cases.slice(0, after)].find(({ id }) => !answers.has(id));
     navigate(next.id);
   });
-  element('reset').addEventListener('click', () => {
+  function resetAll() {
     answers.clear();
     drafts.clear();
     saveAnswers();
     navigate(cases[0].id);
+  }
+  element('reset').addEventListener('click', resetAll);
+  element('restart').addEventListener('click', () => {
+    resetAll();
+    element('question').focus();
   });
   for (const id of ['steps', 'review']) {
     element(id).addEventListener('click', (event) => {

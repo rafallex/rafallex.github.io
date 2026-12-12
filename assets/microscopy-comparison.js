@@ -30,9 +30,19 @@
   function renderComparison(updateAddress = true) {
     const left = runs.get(first.value);
     const right = runs.get(second.value);
+    const value = element('delta-value');
+    element('share-field').hidden = true;
+    element('share-status').textContent = '';
+    if (left.id === right.id) {
+      value.textContent = '–';
+      value.parentElement.dataset.direction = 'same';
+      element('delta-label').textContent = 'Choose two different runs to compare';
+      element('run-cards').replaceChildren(makeCard(left));
+      for (const preset of presets) preset.setAttribute('aria-pressed', 'false');
+      return;
+    }
     const delta = Number((right.auc - left.auc).toFixed(4));
     const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
-    const value = element('delta-value');
     value.textContent = `${sign}${Math.abs(delta).toFixed(4)}`;
     value.parentElement.dataset.direction = delta < 0 ? 'negative' : delta > 0 ? 'positive' : 'same';
     element('delta-label').textContent = `Public ROC AUC difference, ${right.id} minus ${left.id}`;
@@ -41,8 +51,6 @@
       const current = preset.dataset.runFirst === left.id && preset.dataset.runSecond === right.id;
       preset.setAttribute('aria-pressed', String(current));
     }
-    element('share-field').hidden = true;
-    element('share-status').textContent = '';
     if (updateAddress && (location.protocol === 'http:' || location.protocol === 'https:')) {
       const url = new URL(location.href);
       url.searchParams.set('first', left.id);

@@ -33,6 +33,7 @@
   const viewComparison = element('view-comparison');
   let matches = [];
   let page = 0;
+  let statusTimer = 0;
 
   function setOption(select, value, fallback) {
     select.value = Array.from(select.options).some((option) => option.value === value) ? value : fallback;
@@ -174,7 +175,20 @@
     element('share-status').textContent = '';
   }
 
-  function renderResults() {
+  function togglePlayer(id) {
+    if (selected.has(id)) selected.delete(id);
+    else if (selected.size < maxCompare) selected.add(id);
+    hideShareLink();
+    renderComparison();
+  }
+
+  function writeStatus(season, entries) {
+    clearTimeout(statusTimer);
+    if (element('season').textContent !== season) element('season').textContent = season;
+    element('entry-status').textContent = entries;
+  }
+
+  function renderResults(event) {
     const league = currentLeague();
     const query = normalise(options.query.value);
     const minimum = Number(options.minimum.value);
@@ -186,8 +200,14 @@
 
     const passes = matches.reduce((total, player) => total + player.passes, 0);
     const summedScores = matches.reduce((total, player) => total + player.passes * player.score, 0);
-    element('season').textContent = `${league.label} · ${league.season}`;
-    element('entry-status').textContent = `. ${number.format(matches.length)} matching entries.`;
+    const season = `${league.label} · ${league.season}`;
+    const entries = `. ${number.format(matches.length)} matching ${matches.length === 1 ? 'entry' : 'entries'}.`;
+    if (event?.type === 'input') {
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => writeStatus(season, entries), 400);
+    } else {
+      writeStatus(season, entries);
+    }
     element('entry-count').textContent = number.format(matches.length);
     element('pass-count').textContent = number.format(passes);
     element('weighted-score').textContent = passes ? percent.format(summedScores / passes) : '–';
@@ -210,7 +230,13 @@
     updateClubs();
     renderResults();
   });
-  for (const id of ['club', 'minimum', 'sort']) options[id].addEventListener('change', renderResults);
+  element('plot').addEventListener('click', (event) => {
+    const marker = event.target.closest('.football-marker');
+    if (!marker) return;
+    element('point-readout').textContent = marker.title;
+    togglePlayer(marker.dataset.player);
+  });
+  for (const id of ['club', 'minimum', 'sort']) options[id].addEventListener('change', () => renderResults());
   options.query.addEventListener('input', renderResults);
   element('reset').addEventListener('click', () => {
     options.league.value = leagues[0].id;
@@ -222,11 +248,7 @@
   });
   element('rows').addEventListener('click', (event) => {
     const id = event.target.closest('button[data-player]')?.dataset.player;
-    if (!id) return;
-    if (selected.has(id)) selected.delete(id);
-    else if (selected.size < maxCompare) selected.add(id);
-    hideShareLink();
-    renderComparison();
+    if (id) togglePlayer(id);
   });
   element('comparisons').addEventListener('click', (event) => {
     const id = event.target.closest('button[data-player]')?.dataset.player;

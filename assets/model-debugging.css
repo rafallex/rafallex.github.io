@@ -111,8 +111,60 @@
   display: none;
 }
 
-.debug-page .debug-progress {
+.debug-page .debug-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1rem;
   margin: .8rem 0 .45rem;
+}
+
+.debug-page .debug-restart {
+  min-height: 2.75rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+.debug-page .debug-restart:hover {
+  border-color: var(--ink);
+}
+
+.debug-page .debug-restart[hidden] {
+  display: none;
+}
+
+.debug-page .debug-verdict {
+  display: block;
+  margin-bottom: .35rem;
+  color: currentColor;
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.debug-page .debug-writeups-title {
+  margin-top: 1.6rem;
+}
+
+.debug-page .debug-writeups {
+  margin: .55rem 0 1.4rem;
+  padding-inline-start: 1.2rem;
+}
+
+.debug-page .debug-writeups li + li {
+  margin-top: .3rem;
+}
+
+.debug-page .debug-progress {
+  margin: 0;
   color: var(--muted);
   font-size: var(--step--1);
   font-variant-numeric: tabular-nums;

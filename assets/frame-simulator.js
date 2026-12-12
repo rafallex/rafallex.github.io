@@ -15,6 +15,10 @@
   let shareRequest = 0;
   let comparisonStatus = '';
   let statusTimer = null;
+  let urlTimer = null;
+  let urlReady = false;
+  const urlKeys = ['route', 'budget', 'coverage', 'frame'];
+  const canWriteUrl = location.protocol === 'http:' || location.protocol === 'https:';
 
   function makeTile(frame) {
     const button = document.createElement('button');
@@ -158,16 +162,45 @@
     }
   }
 
+  function setupParams() {
+    return {
+      route: scenario.id,
+      budget: controls.budget.value,
+      coverage: controls.weight.value,
+      frame: String(activeFrame + 1),
+    };
+  }
+
+  function syncUrl({ clear = false, debounce = false } = {}) {
+    if (!urlReady || !canWriteUrl) return;
+    window.clearTimeout(urlTimer);
+    urlTimer = null;
+    if (debounce) {
+      urlTimer = window.setTimeout(() => syncUrl({ clear }), 300);
+      return;
+    }
+    const url = new URL(location.href);
+    const values = setupParams();
+    for (const key of urlKeys) {
+      if (clear) url.searchParams.delete(key);
+      else url.searchParams.set(key, values[key]);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+  }
+
   function stopPlayback() {
+    const wasPlaying = playback !== null;
     window.clearInterval(playback);
     playback = null;
     element('play').textContent = 'Play';
+    if (wasPlaying) syncUrl();
   }
 
   function chooseFrame(id) {
     stopPlayback();
     clearShareFeedback();
     selectFrame(id);
+    syncUrl();
   }
 
   function stepFrame(direction) {
@@ -200,6 +233,7 @@
     element('route-description').textContent = scenario.description;
     drawTimeline();
     scoreRoute(frame === undefined);
+    syncUrl();
   }
 
   function clearShareFeedback() {
@@ -212,15 +246,14 @@
     clearShareFeedback();
     const request = shareRequest;
     const frame = activeFrame + 1;
-    const url = new URL(location.protocol === 'file:'
-      ? document.querySelector('link[rel="canonical"]').href
-      : location.href);
-    url.search = new URLSearchParams({
-      route: scenario.id,
-      budget: controls.budget.value,
-      coverage: controls.weight.value,
-      frame: String(frame),
-    }).toString();
+    let url;
+    if (canWriteUrl) {
+      syncUrl();
+      url = new URL(location.href);
+    } else {
+      url = new URL(document.querySelector('link[rel="canonical"]').href);
+      url.search = new URLSearchParams(setupParams()).toString();
+    }
     url.hash = 'frame-simulator';
 
     let copied = true;
@@ -255,6 +288,7 @@
     control.addEventListener('input', () => {
       clearShareFeedback();
       scoreRoute(false, true);
+      syncUrl({ debounce: true });
     });
   }
   controls.scrub.addEventListener('input', () => chooseFrame(Number(controls.scrub.value) - 1));
@@ -299,9 +333,11 @@
     controls.budget.value = controls.budget.defaultValue;
     controls.weight.value = controls.weight.defaultValue;
     openRoute();
+    syncUrl({ clear: true });
   });
 
   openRoute(params.get('frame'));
+  urlReady = true;
   element('fallback').hidden = true;
   app.hidden = false;
 })();
