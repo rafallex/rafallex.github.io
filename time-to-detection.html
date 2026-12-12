@@ -27,6 +27,8 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=20">
   <script defer src="assets/site-search.js?v=2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Detecting antibiotic effects", "description": "Rafael Proença compares five methods for detecting growth-rate differences in time-lapse data and explains how the choice of time origin affects the estimates.", "url": "https://rafallex.github.io/time-to-detection.html", "image": "https://rafallex.github.io/assets/og/time-to-detection.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
@@ -79,7 +81,7 @@
           <h2>Putting the curves on the same clock</h2>
           <p>I used existing segmentation masks to build growth time series for treated and untreated groups. Imaging started an hour before treatment. I shifted the time axis so treatment occurs at zero and the earlier frames provide a baseline.</p>
           <figure class="case-figure case-figure-compact">
-            <img src="assets/ttd-growth-rates.png" width="436" height="339" decoding="async" alt="The dashed line marks treatment at zero hours. The untreated reference stays near 0.25 per hour while the treated curve declines and eventually turns negative.">
+            <img src="assets/ttd-growth-rates.webp?v=2" width="436" height="339" decoding="async" alt="The dashed line marks treatment at zero hours. The untreated reference stays near 0.25 per hour while the treated curve declines and eventually turns negative.">
             <figcaption>
               Growth-rate trajectories on the treatment-relative time axis.
               <span class="figure-links">

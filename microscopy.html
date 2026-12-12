@@ -27,6 +27,8 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=20">
   <script defer src="assets/site-search.js?v=2"></script>
   <link rel="stylesheet" href="assets/microscopy-lab.css?v=4">
@@ -100,11 +102,11 @@
           <div class="micro-image-body">
             <div class="micro-image-stage" id="micro-image-stage" data-mode="pair">
               <figure class="micro-channel micro-brightfield">
-                <img src="assets/brightfield.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic brightfield field of pale cells on a light background.">
+                <picture><source type="image/webp" srcset="assets/brightfield.webp"><img src="assets/brightfield.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic brightfield field of pale cells on a light background."></picture>
                 <figcaption>Brightfield</figcaption>
               </figure>
               <figure class="micro-channel micro-fluorescence">
-                <img src="assets/fluorescence.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic fluorescence view of the same field, with cells glowing blue and violet.">
+                <picture><source type="image/webp" srcset="assets/fluorescence.webp"><img src="assets/fluorescence.jpg" width="820" height="680" loading="lazy" decoding="async" alt="Synthetic fluorescence view of the same field, with cells glowing blue and violet."></picture>
                 <figcaption>Fluorescence</figcaption>
               </figure>
               <div class="micro-wipe-divider" aria-hidden="true"></div>
