@@ -220,6 +220,218 @@ code {
   text-underline-offset: .4em;
 }
 
+/* Portfolio search */
+
+.bar nav {
+  margin-left: auto;
+}
+
+.search-open, .search-line button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.search-open:hover, .search-line button:hover {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+
+.search-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: .86rem;
+  height: .86rem;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+  margin: 0 .16rem .16rem 0;
+}
+
+.search-icon::after {
+  position: absolute;
+  top: 89%;
+  left: 87%;
+  width: .43rem;
+  border-top: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  content: "";
+}
+
+.search-open kbd {
+  padding: .18rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: .75rem/1.1 var(--mono);
+}
+
+html:has(.site-search[open]) {
+  overflow: hidden;
+}
+
+.site-search {
+  position: fixed;
+  width: min(38rem, 100% - 2rem);
+  max-width: none;
+  max-height: none;
+  margin: min(10vh, 6rem) auto auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.site-search::backdrop {
+  background: rgb(0 0 0 / 48%);
+}
+
+.search-body {
+  display: flex;
+  flex-direction: column;
+  max-height: min(78vh, 36rem);
+  max-height: min(78dvh, 36rem);
+}
+
+.search-line, .search-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 1.25rem;
+}
+
+.search-line {
+  border-bottom: 1px solid var(--line);
+}
+
+.search-line:focus-within {
+  border-color: var(--ink);
+}
+
+.search-line input {
+  flex: 1;
+  min-width: 0;
+  min-height: 4rem;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.search-line input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 27.2rem;
+}
+
+.search-results a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.4rem;
+  padding: .7rem 1.25rem;
+  font-weight: 550;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.search-results a + a {
+  border-top: 1px solid var(--line);
+}
+
+.search-results a span {
+  flex: none;
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.search-results a:hover, .search-results a:focus-visible {
+  background: var(--panel);
+  outline-offset: -3px;
+}
+
+.search-body:has(input:focus:not(:placeholder-shown)) .search-results:not(:hover) a:first-child {
+  background: var(--panel);
+}
+
+.search-body:has(input:focus-visible) .search-line {
+  box-shadow: inset 0 -2px var(--ink);
+}
+
+.search-empty {
+  padding: 1.5rem 1.25rem;
+}
+
+.search-footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-block: .7rem;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+@media (max-width: 50rem), (pointer: coarse) {
+  .search-open kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 36rem), (pointer: coarse) {
+  .search-footer span + span {
+    display: none;
+  }
+}
+
+@media (max-width: 43rem) {
+  .bar nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    column-gap: .25rem;
+  }
+
+  .search-open {
+    min-height: 2.25rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .site-search {
+    margin-top: .75rem;
+    width: calc(100% - 1.5rem);
+  }
+
+  .search-line, .search-footer, .search-results a {
+    padding-inline: .85rem;
+    gap: .65rem;
+  }
+
+  .search-line input {
+    min-height: 3.5rem;
+    font-size: 1rem;
+  }
+}
+
 /* Hero */
 
 .intro {
@@ -2096,7 +2308,7 @@ code {
   }
 }
 
-@media (max-width: 39rem) {
+@media (max-width: 43rem) {
   html {
     scroll-padding-top: 6rem;
   }
@@ -2112,10 +2324,8 @@ code {
   }
 
   .bar nav {
-    width: 100%;
     flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 0 .25rem;
+    row-gap: 0;
     overflow-x: auto;
     scrollbar-width: none;
     font-size: var(--step--1);
@@ -2233,7 +2443,7 @@ code {
 }
 
 @media print {
-  .masthead, .case-footer, .project-tools, .project-view, .skip, .stopping-explorer, .footer-base a {
+  .masthead, .site-search, .case-footer, .project-tools, .project-view, .skip, .stopping-explorer, .footer-base a {
     display: none !important;
   }
 
