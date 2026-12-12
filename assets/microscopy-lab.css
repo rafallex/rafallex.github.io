@@ -583,3 +583,9 @@
     background: CanvasText;
   }
 }
+
+@media print {
+  .microscopy-lab {
+    display: none;
+  }
+}

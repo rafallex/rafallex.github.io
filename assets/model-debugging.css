@@ -472,3 +472,9 @@
     font-weight: 700;
   }
 }
+
+@media print {
+  .debug-page .debug-app {
+    display: none !important;
+  }
+}
