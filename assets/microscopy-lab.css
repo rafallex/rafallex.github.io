@@ -160,7 +160,26 @@
   clip-path: inset(0 calc(100% - var(--micro-split)) 0 0);
 }
 
-.micro-image-stage[data-mode="wipe"] figcaption,
+/* In wipe mode the captions become corner tags: fluorescence sits in the clipped
+   left layer, brightfield in the layer underneath on the right. */
+.micro-image-stage[data-mode="wipe"] figcaption {
+  position: absolute;
+  top: .5rem;
+  padding: .12rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  line-height: 1.4;
+}
+
+.micro-image-stage[data-mode="wipe"] .micro-fluorescence figcaption {
+  left: .5rem;
+}
+
+.micro-image-stage[data-mode="wipe"] .micro-brightfield figcaption {
+  right: .5rem;
+}
+
 .micro-wipe-divider {
   display: none;
 }

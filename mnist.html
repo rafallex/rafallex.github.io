@@ -31,10 +31,10 @@
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=28">
   <script defer src="assets/site-search.js?v=7"></script>
-  <link rel="stylesheet" href="assets/digit-lab.css?v=3">
+  <link rel="stylesheet" href="assets/digit-lab.css?v=4">
   <script defer src="assets/digit-weights.js?v=1"></script>
   <script defer src="assets/digit-model.js?v=1"></script>
-  <script defer src="assets/digit-lab.js?v=2"></script>
+  <script defer src="assets/digit-lab.js?v=4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Neural networks from scratch", "description": "Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.", "url": "https://rafallex.github.io/mnist.html", "image": "https://rafallex.github.io/assets/og/mnist.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-04", "dateModified": "2026-12-12"}</script>
 </head>
 <body class="case-page" id="top">
@@ -100,8 +100,13 @@
               <button type="button" id="digit-undo">Undo</button>
               <button type="button" id="digit-clear">Clear</button>
             </div>
+            <p id="digit-example-label" class="digit-line" hidden></p>
             <label for="digit-cover">Cover from bottom <span id="digit-amount" aria-hidden="true">0%</span></label>
             <input id="digit-cover" type="range" min="0" max="100" step="1" value="0" autocomplete="off">
+            <div class="digit-controls">
+              <button type="button" id="digit-find-change">Find where it changes</button>
+            </div>
+            <p id="digit-change" class="digit-line" hidden></p>
           </div>
           <div class="digit-features">
             <h3>Inside the network</h3>

@@ -127,12 +127,23 @@
       element(`${filter}-total`).textContent = `${selected.length} / ${scenario.frames.length}`;
       element(`${filter}-types`).textContent = new Set(selected.map((frame) => frame.condition)).size;
       element(`${filter}-novelty`).textContent = novelty.toFixed(2);
+      const after = selected.filter((frame) => frame.id >= scenario.shiftIndex);
+      const afterNovelty = after.reduce((sum, frame) => sum + frame.novelty, 0) / (after.length || 1);
+      element(`${filter}-after`).textContent = after.length
+        ? `${after.length} kept, mean novelty ${afterNovelty.toFixed(2)}`
+        : '–';
     }
     const total = results.fixed.picked.size;
     const shared = [...results.fixed.picked].filter((id) => results.adaptive.picked.has(id)).length;
+    const fixedAfter = [...results.fixed.picked].filter((id) => id >= scenario.shiftIndex);
+    const adaptiveAfter = [...results.adaptive.picked].filter((id) => id >= scenario.shiftIndex);
+    const sharedAfter = fixedAfter.filter((id) => results.adaptive.picked.has(id)).length;
+    const afterStatus = fixedAfter.length === adaptiveAfter.length
+      ? `After the change, the filters share ${sharedAfter} of their ${fixedAfter.length} saved frames.`
+      : `After the change, the filters share ${sharedAfter} saved frames (fixed keeps ${fixedAfter.length}, adaptive keeps ${adaptiveAfter.length}).`;
     comparisonStatus = shared === total
       ? `The filters keep the same ${total} frames at this setting.`
-      : `The filters share ${shared} of their ${total} saved frames.`;
+      : `The filters share ${shared} of their ${total} saved frames. ${afterStatus}`;
     if (!deferStatus) {
       announceComparison();
       return;

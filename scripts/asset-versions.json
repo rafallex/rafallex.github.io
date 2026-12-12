@@ -12,12 +12,12 @@
     "v": "5"
   },
   "assets/digit-lab.css": {
-    "sha256": "b31d812c509fc9f99ba9c94005938d17074e60df9f88887a0eb89aee43097fff",
-    "v": "3"
+    "sha256": "5b58370b75d5205261b55394b239ffae53849ccc1b7fb0080ebcbb9c4f9d7af8",
+    "v": "4"
   },
   "assets/digit-lab.js": {
-    "sha256": "923a9bc415158f931ec6135f41306aed67e2c4f005f978d8a21187275b54ef64",
-    "v": "2"
+    "sha256": "7df694633782d8ba526df3120942e1ecfba9b7f22127636e526fa5d896fdc502",
+    "v": "4"
   },
   "assets/digit-model.js": {
     "sha256": "83a4d63469887e18732cb6a111ee5bfbbfa8e0fb9f8adfc7ea8b6adaef87fd8a",
@@ -48,20 +48,20 @@
     "v": "1"
   },
   "assets/frame-simulator.css": {
-    "sha256": "9329ddeee2e6a13b277f89ce7db59234202818447ec8011a2d6afb7895973827",
-    "v": "4"
-  },
-  "assets/frame-simulator.js": {
-    "sha256": "94fae5647499ea0d1875aab635b82684aa0ba2dc3cbcd422772d163574b0db3e",
+    "sha256": "1098964e576d05cfb385f48bd65d65f666156ca2866727d47f832a779355305e",
     "v": "5"
   },
+  "assets/frame-simulator.js": {
+    "sha256": "8c7f0a8a677b998b06e8769c30f2cd3853e176badacdaaa082ccbd87d7325da9",
+    "v": "7"
+  },
   "assets/furhat-matrix.css": {
-    "sha256": "8bb98320d7e166adf7ee96e0e45217ef21267c102f7bbbb44f2684965f32872a",
-    "v": "2"
+    "sha256": "fc5c55c9c2dc1bf6d39c646094528d3658b11b174eda8ab03a54ebde9904ca72",
+    "v": "4"
   },
   "assets/furhat-matrix.js": {
-    "sha256": "60e6601db9c09282ccd86eba23bbeb1fe4b9e7a3b4ea12fa245593706a8a7371",
-    "v": "2"
+    "sha256": "79d3902b65708b4ddbe305fcaf35ab0a0bf40154f7d4e0209c78447c6b6e0f3a",
+    "v": "3"
   },
   "assets/llm-confusion.js": {
     "sha256": "eb5cb84bf9d6b51b2af57f79a8401f8a9003e5c38e9652a32de901b477bf7aae",
@@ -72,8 +72,8 @@
     "v": "5"
   },
   "assets/microscopy-lab.css": {
-    "sha256": "d858f589c5021c2a025607bb126e4e13a3bab8f4dc791f42f1e6d087a76d6c3e",
-    "v": "6"
+    "sha256": "4470a42213f871101487e9164eec2ff69db45854fb5fe41f9fed1ac469019016",
+    "v": "7"
   },
   "assets/microscopy-runs.js": {
     "sha256": "a06d0c7871df79da9954b0256824f07351453b09999242a2991f7df074292672",
@@ -96,8 +96,8 @@
     "v": "7"
   },
   "secretary.js": {
-    "sha256": "617a6bace426a6952236301502810626676fbaf435cdece365371f66aaf60851",
-    "v": "4"
+    "sha256": "7a80cf87204ff8f937e927e793993778be783de972c599465653f0cb25b71f38",
+    "v": "5"
   },
   "style.css": {
     "sha256": "42940bace6c5c5fa6c5016a90ab6adcdf271b7523ee00bbfdd45ed406f1cf702",

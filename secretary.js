@@ -11,6 +11,10 @@
     const result = stoppingCalculator.querySelector("#stopping-result");
     const useOptimum = stoppingCalculator.querySelector("#use-optimum");
     const chart = stoppingCalculator.querySelector("#stopping-chart");
+    const simulate = stoppingCalculator.querySelector("#secretary-simulate");
+    const simulation = stoppingCalculator.querySelector("#secretary-simulation");
+    const trials = 1000;
+    const formatCount = new Intl.NumberFormat("en-GB");
     const canvas = chart.querySelector("canvas");
     const context = canvas.getContext("2d");
     const formatPercent = new Intl.NumberFormat("en-GB", {
@@ -85,6 +89,22 @@
       }
       context.fillText("Candidates skipped", (left + right) / 2, height - 6);
 
+      const limit = 1 / Math.E;
+      if (limit * 100 <= maximumPercent) {
+        context.save();
+        context.strokeStyle = color("--ink");
+        context.fillStyle = color("--ink");
+        context.setLineDash([5, 4]);
+        context.beginPath();
+        context.moveTo(left, y(limit));
+        context.lineTo(right, y(limit));
+        context.stroke();
+        context.textAlign = "right";
+        context.textBaseline = "bottom";
+        context.fillText("1/e ≈ 36.8%", right, y(limit) - 3);
+        context.restore();
+      }
+
       context.strokeStyle = color("--accent");
       context.lineWidth = 2;
       context.lineJoin = "round";
@@ -134,6 +154,35 @@
       drawChart();
     }
 
+    // Random orders of ranks 1..count (1 is best): skip the first `skipped`, then take the
+    // first candidate better than everyone skipped. Counts how often that is the best.
+    function runSimulation(count, skipped) {
+      const order = new Int32Array(count);
+      let wins = 0;
+      for (let trial = 0; trial < trials; trial += 1) {
+        for (let index = 0; index < count; index += 1) order[index] = index + 1;
+        for (let index = count - 1; index > 0; index -= 1) {
+          const swap = Math.floor(Math.random() * (index + 1));
+          const held = order[index];
+          order[index] = order[swap];
+          order[swap] = held;
+        }
+        let bestSkipped = count + 1;
+        for (let index = 0; index < skipped; index += 1) bestSkipped = Math.min(bestSkipped, order[index]);
+        for (let index = skipped; index < count; index += 1) {
+          if (order[index] < bestSkipped) {
+            if (order[index] === 1) wins += 1;
+            break;
+          }
+        }
+      }
+      return wins;
+    }
+
+    function clearSimulation() {
+      simulation.textContent = "";
+    }
+
     function updateCandidateCount() {
       const count = candidates.valueAsNumber;
       const skipped = skips.valueAsNumber;
@@ -144,11 +193,24 @@
       showResult();
     }
 
-    candidates.addEventListener("input", updateCandidateCount);
-    skips.addEventListener("input", showResult);
+    candidates.addEventListener("input", () => {
+      clearSimulation();
+      updateCandidateCount();
+    });
+    skips.addEventListener("input", () => {
+      clearSimulation();
+      showResult();
+    });
     useOptimum.addEventListener("click", () => {
+      if (skips.valueAsNumber !== analysis.optimalSkips[0]) clearSimulation();
       skips.valueAsNumber = analysis.optimalSkips[0];
       showResult();
+    });
+    simulate.addEventListener("click", () => {
+      const skipped = skips.valueAsNumber;
+      const wins = runSimulation(candidates.valueAsNumber, skipped);
+      const exact = formatPercent.format(analysis.probabilities[skipped]);
+      simulation.textContent = `Simulation: chose the best candidate in ${formatCount.format(wins)} of ${formatCount.format(trials)} random orders (exact: ${exact}). Each run gives a slightly different count.`;
     });
 
     updateCandidateCount();

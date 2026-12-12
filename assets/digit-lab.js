@@ -12,6 +12,9 @@
   const clear = document.getElementById("digit-clear");
   const example = document.getElementById("digit-example");
   const cover = document.getElementById("digit-cover");
+  const findChange = document.getElementById("digit-find-change");
+  const changeNote = document.getElementById("digit-change");
+  const exampleLabel = document.getElementById("digit-example-label");
   const amount = document.getElementById("digit-amount");
   const maps = document.getElementById("digit-maps");
   const scores = document.getElementById("digit-scores");
@@ -32,14 +35,16 @@
 
   // Hand-drawn examples go through the same pipeline as pointer strokes.
   const examples = [
-    "M182 153 C80 108 118 46 184 56 C263 68 209 132 153 169 C43 240 119 310 201 272 C275 236 210 167 182 153",
-    "M91 111 C126 29 240 43 219 123 Q209 159 84 268 Q155 256 254 259",
-    "M146 54 L78 200 L254 189 M207 93 L180 281",
-    "M85 74 Q150 65 254 61 Q174 176 135 276",
-    "M109 87 C222 20 279 84 141 154 C291 132 221 321 85 252",
-    "M216 48 C149 77 63 219 121 265 C188 311 266 217 217 172 Q178 135 107 209"
+    { digit: 8, path: "M182 153 C80 108 118 46 184 56 C263 68 209 132 153 169 C43 240 119 310 201 272 C275 236 210 167 182 153" },
+    { digit: 2, path: "M91 111 C126 29 240 43 219 123 Q209 159 84 268 Q155 256 254 259" },
+    { digit: 4, path: "M146 54 L78 200 L254 189 M207 93 L180 281" },
+    { digit: 7, path: "M85 74 Q150 65 254 61 Q174 176 135 276" },
+    { digit: 3, path: "M109 87 C222 20 279 84 141 154 C291 132 221 321 85 252" },
+    { digit: 6, path: "M216 48 C149 77 63 219 121 265 C188 311 266 217 217 172 Q178 135 107 209" }
   ];
   let nextExample = 0;
+  // Set by "Find where it changes"; cleared by any other edit.
+  let changeMessage = "";
   let showingExample = false;
   let pointer = null;
   let frame = 0;
@@ -118,10 +123,16 @@
     const label = result ? `Prediction: ${result.prediction}` : "Prediction: –";
     if (prediction.value !== label) prediction.value = label;
     // Announce only settled predictions, not every frame of a stroke.
-    if (pointer === null && label !== announced) {
+    if (changeMessage) {
+      announced = label;
+      announcement.textContent = changeMessage;
+    } else if (pointer === null && label !== announced) {
       announced = label;
       announcement.textContent = label;
     }
+    changeNote.textContent = changeMessage;
+    changeNote.hidden = !changeMessage;
+    exampleLabel.hidden = !showingExample;
     showMaps(result?.maps);
     rows.forEach(({ row, bar, score }, index) => {
       const percent = result ? result.scores[index] * 100 : 0;
@@ -131,6 +142,7 @@
     });
     clear.disabled = strokes.length === 0;
     cover.disabled = strokes.length === 0;
+    findChange.disabled = strokes.length === 0;
     undo.disabled = showingExample || strokes.length === 0;
     if (focusSource?.disabled) example.focus();
     focusSource = null;
@@ -143,7 +155,36 @@
   }
 
   function update() {
+    changeMessage = "";
     if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  // Classify the current strokes at every cover level without drawing the results.
+  function findWhereItChanges() {
+    const original = cover.value;
+    ink.clearRect(0, 0, pad.width, pad.height);
+    for (const stroke of strokes) ink.stroke(stroke);
+    const predictionAt = level => {
+      cover.value = String(level);
+      const pixels = prepareInput();
+      return pixels ? classifyDigit(pixels).prediction : null;
+    };
+    const start = predictionAt(0);
+    let message = "";
+    let found = null;
+    for (let level = 1; start !== null && level <= 100; level++) {
+      const next = predictionAt(level);
+      if (next === null) break;
+      if (next !== start) {
+        found = level;
+        message = `Prediction changes from ${start} to ${next} at ${level}% covered.`;
+        break;
+      }
+    }
+    if (start !== null && found === null) message = `The prediction stays ${start} until the digit is fully covered.`;
+    cover.value = found === null ? original : String(found);
+    update();
+    changeMessage = message;
   }
 
   function addPoint(event, first) {
@@ -205,12 +246,15 @@
     showingExample = true;
     cover.value = "0";
     strokes.length = 0;
-    strokes.push(new Path2D(examples[nextExample]));
+    const { digit, path } = examples[nextExample];
+    strokes.push(new Path2D(path));
+    exampleLabel.textContent = `Example ${nextExample + 1} of ${examples.length}, drawn as ${digit === 8 ? "an" : "a"} ${digit}`;
     nextExample = (nextExample + 1) % examples.length;
     update();
   }
   example.addEventListener("click", loadExample);
   cover.addEventListener("input", update);
+  findChange.addEventListener("click", findWhereItChanges);
   loadExample();
   lab.querySelector(".digit-workspace").hidden = false;
   document.getElementById("digit-fallback").hidden = true;

@@ -31,10 +31,10 @@
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=28">
   <script defer src="assets/site-search.js?v=7"></script>
-  <link rel="stylesheet" href="assets/frame-simulator.css?v=4">
+  <link rel="stylesheet" href="assets/frame-simulator.css?v=5">
   <script defer src="assets/frame-simulator-model.js?v=1"></script>
   <script defer src="assets/frame-simulator-scene.js?v=1"></script>
-  <script defer src="assets/frame-simulator.js?v=5"></script>
+  <script defer src="assets/frame-simulator.js?v=7"></script>
   <script defer src="assets/case-nav.js?v=2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video", "description": "Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.", "url": "https://rafallex.github.io/thesis.html", "image": "https://rafallex.github.io/assets/og/thesis.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "about": ["Self-supervised learning", "Data selection", "Continual learning", "Autonomous driving"], "datePublished": "2026-12-06", "dateModified": "2026-12-12"}</script>
 </head>
@@ -194,6 +194,7 @@
                   <div><dt>Frames kept</dt><dd id="frame-lab-fixed-total"></dd></div>
                   <div><dt>Scene types kept</dt><dd id="frame-lab-fixed-types"></dd></div>
                   <div><dt>Mean novelty</dt><dd id="frame-lab-fixed-novelty"></dd></div>
+                  <div class="frame-lab-after"><dt>After the change</dt><dd id="frame-lab-fixed-after"></dd></div>
                 </dl>
               </div>
               <div class="frame-lab-total frame-lab-adaptive">
@@ -202,6 +203,7 @@
                   <div><dt>Frames kept</dt><dd id="frame-lab-adaptive-total"></dd></div>
                   <div><dt>Scene types kept</dt><dd id="frame-lab-adaptive-types"></dd></div>
                   <div><dt>Mean novelty</dt><dd id="frame-lab-adaptive-novelty"></dd></div>
+                  <div class="frame-lab-after"><dt>After the change</dt><dd id="frame-lab-adaptive-after"></dd></div>
                 </dl>
               </div>
             </div>

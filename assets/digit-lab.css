@@ -103,6 +103,12 @@
   font-weight: 600;
 }
 
+.digit-line {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
 #digit-cover {
   accent-color: var(--accent);
   width: 100%;

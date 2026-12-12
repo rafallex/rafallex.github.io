@@ -428,6 +428,16 @@
   line-height: 1.35;
 }
 
+.frame-lab-total .frame-lab-after {
+  grid-column: 1 / -1;
+  padding-top: .55rem;
+  border-top: 1px solid var(--line);
+}
+
+.frame-lab-total .frame-lab-after dd {
+  font-size: var(--step-0);
+}
+
 .frame-lab-method {
   max-width: 75ch;
   color: var(--muted);

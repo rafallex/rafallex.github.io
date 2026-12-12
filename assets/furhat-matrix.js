@@ -46,12 +46,18 @@
     const mode = modes.querySelector("input:checked").value;
     const units = mode === "count" ? "image counts" : `${mode} percentages`;
     table.caption.textContent = `Confusion matrix for 2,154 test images (${units})`;
+    const share = (r, c) => counts[r][c] / (mode === "column" ? columnTotals[c] : rowTotals[r]);
+    // Errors are shaded relative to the largest error in this view, so the rare ones stay visible.
+    const largestError = Math.max(...counts.flatMap((row, r) => row.map((_, c) => r === c ? 0 : share(r, c))));
     cells.forEach((row, r) => row.forEach((button, c) => {
       const count = counts[r][c];
       const total = mode === "column" ? columnTotals[c] : rowTotals[r];
       const value = mode === "count" ? number.format(count) : percent(count, total);
       const description = mode === "count" ? `${value} images` : `${value} of the ${mode}`;
       button.textContent = value;
+      const cellShare = share(r, c);
+      button.parentElement.style.setProperty("--cell-share", cellShare.toFixed(3));
+      button.parentElement.style.setProperty("--cell-fill", (r === c ? cellShare : cellShare / largestError).toFixed(3));
       button.setAttribute("aria-label", `Labelled ${labels[r]}, predicted ${labels[c]}, ${description}`);
     }));
   }
