@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script defer src="app.js?v=7"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Uppsala University"}, {"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Knowledge distillation", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"]}</script>
 </head>
@@ -189,6 +189,15 @@
               <div class="demo-card-copy">
                 <h3 id="demo-driving-title">Driving-video frame simulator</h3>
                 <p id="demo-driving-description">Set a storage budget and compare which frames two filters keep as road conditions change.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="demo-card" href="mnist.html#digit-lab" aria-labelledby="demo-digit-title" aria-describedby="demo-digit-description">
+              <img src="assets/demo-previews/digits.png" width="640" height="320" alt="" loading="lazy" decoding="async">
+              <div class="demo-card-copy">
+                <h3 id="demo-digit-title">Handwritten digit lab</h3>
+                <p id="demo-digit-description">Draw a digit, see what the network’s filters pick up and watch the prediction change with each stroke.</p>
               </div>
             </a>
           </li>
@@ -443,6 +452,7 @@
             <div class="project-links">
               <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet" aria-label="Neural networks from scratch on GitHub">GitHub</a>
               <a href="mnist.html" data-case-study aria-label="Neural networks from scratch case study">Case study</a>
+              <a href="mnist.html#digit-lab" data-demo>Draw a digit</a>
             </div>
           </article>
           <article class="project-card" data-category="ML">

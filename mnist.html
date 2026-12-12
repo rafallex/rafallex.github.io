@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neural networks from scratch · Rafael Proença</title>
-  <meta name="description" content="Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.">
+  <meta name="description" content="Draw a digit and see a neural network classify it in your browser. Explore Rafael Proença’s MNIST coursework in NumPy and PyTorch.">
   <link rel="canonical" href="https://rafallex.github.io/mnist.html">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
@@ -28,6 +28,10 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="assets/digit-lab.css">
+  <script defer src="assets/digit-weights.js"></script>
+  <script defer src="assets/digit-model.js"></script>
+  <script defer src="assets/digit-lab.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Neural networks from scratch", "description": "Rafael Proença’s MNIST coursework, from NumPy backpropagation to PyTorch experiments with convolution, Adam, residual blocks and regularisation.", "url": "https://rafallex.github.io/mnist.html", "image": "https://rafallex.github.io/assets/og/mnist.png", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}}</script>
 </head>
 <body class="case-page" id="top">
@@ -53,7 +57,8 @@
         <h1 id="case-title" style="view-transition-name: case-mnist">Neural networks from scratch</h1>
         <p class="case-deck">I implemented backpropagation in NumPy, then used PyTorch to compare convolutional models, optimisers and regularisation on MNIST.</p>
         <div class="case-actions">
-          <a class="primary-link" href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha2-cnn-pytorch/HA2_Report.pdf">Read the CNN report (PDF)</a>
+          <a class="primary-link" href="#digit-lab">Draw a digit</a>
+          <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet/blob/main/ha2-cnn-pytorch/HA2_Report.pdf">Read the CNN report (PDF)</a>
           <a href="https://github.com/rafallex/mnist-from-scratch-to-resnet">View the code on GitHub</a>
         </div>
         <dl class="case-facts">
@@ -72,13 +77,59 @@
         </dl>
       </div>
     </section>
+    <section id="digit-lab" class="digit-lab" aria-labelledby="digit-title">
+      <div class="frame">
+        <h2 id="digit-title">Handwritten digit lab</h2>
+        <p id="digit-help">Draw a digit from 0 to 9. Try covering part of it to see when the prediction changes. Your drawing stays in your browser.</p>
+        <p id="digit-fallback">The drawing pad requires JavaScript. You can also <a href="#mnist-results">compare the coursework models</a>.</p>
+        <div class="digit-workspace" hidden>
+          <div class="digit-sketch">
+            <div class="digit-head">
+              <h3>Drawing pad</h3>
+              <output id="digit-prediction" aria-live="polite"></output>
+            </div>
+            <div class="digit-paper">
+              <canvas id="digit-pad" width="336" height="336" aria-label="Draw one digit here with a mouse, pen or finger" aria-describedby="digit-help"></canvas>
+            </div>
+            <div class="digit-controls">
+              <button type="button" id="digit-example">Next example <span aria-hidden="true">→</span></button>
+              <button type="button" id="digit-undo">Undo</button>
+              <button type="button" id="digit-clear">Clear</button>
+            </div>
+            <label for="digit-cover">Cover from bottom <span id="digit-amount" aria-hidden="true">0%</span></label>
+            <input id="digit-cover" type="range" min="0" max="100" step="1" value="0" autocomplete="off">
+          </div>
+          <div class="digit-features">
+            <h3>Inside the network</h3>
+            <figure>
+              <canvas id="digit-input" width="28" height="28" aria-label="Centred grayscale input"></canvas>
+              <figcaption>Model input · 28 × 28 pixels</figcaption>
+            </figure>
+            <figure>
+              <div id="digit-maps" aria-hidden="true"></div>
+              <figcaption>Each square shows where a different first-layer filter responds. Brighter pixels mean a stronger response.</figcaption>
+            </figure>
+          </div>
+          <div class="digit-results">
+            <h3>Digit scores</h3>
+            <ul id="digit-scores" aria-label="Softmax scores by digit" role="list"></ul>
+            <p>These scores show how strongly the model favours each digit. It can give a high score even to a scribble.</p>
+          </div>
+        </div>
+        <details class="digit-note">
+          <summary>How the browser model works</summary>
+          <p>The pad centres your drawing in a 28 × 28 image. The slider hides part of the image while keeping the digit’s size and position fixed. Two convolutional layers apply filters, and max pooling keeps the strongest responses in each 2 × 2 block. A final linear layer and softmax produce the ten scores.</p>
+          <p>This small network was trained separately for the demo. The JavaScript version classified 9,879 of 10,000 MNIST test images correctly. Drawings made with a mouse or finger can look different from those samples. <a href="https://github.com/rafallex/rafallex.github.io/blob/main/scripts/train-digit-demo.py">Demo training code</a></p>
+        </details>
+      </div>
+    </section>
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>Implementing the baseline</h2>
+          <h2>Implementing the coursework baseline</h2>
           <p>For the first assignment, I wrote the forward pass, backpropagation and mini-batch stochastic gradient descent in NumPy. I used a numerically stable softmax and cross-entropy loss. After 50 epochs the two-hidden-layer network reached 98.04% test accuracy, compared with 92.69% for the linear baseline.</p>
 
-          <h2>Comparing models in PyTorch</h2>
+          <h2 id="mnist-results">Comparing models in PyTorch</h2>
           <p>In the second assignment, a CNN with three convolutional layers matched the dense PyTorch baseline’s 98.20% test accuracy with about 80% fewer parameters. The dense model trained for 50 epochs and the CNN for 20. The optimiser comparison kept the CNN architecture fixed. Adam reached about 98% test accuracy after one epoch and finished at 98.99%, compared with 98.20% with SGD.</p>
 
           <table class="comparison-table">

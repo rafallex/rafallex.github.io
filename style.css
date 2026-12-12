@@ -512,19 +512,11 @@ code {
 
 .demo-list {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.demo-list li {
-  grid-column: span 2;
-}
-
-.demo-list li:nth-child(-n + 2) {
-  grid-column: span 3;
 }
 
 .demo-card {
@@ -2000,19 +1992,6 @@ code {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .demo-list li, .demo-list li:nth-child(-n + 2) {
-    grid-column: auto;
-  }
-
-  .demo-list li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .demo-list li:last-child .demo-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-  }
-
   .hero-index {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2139,7 +2118,7 @@ code {
     white-space: normal;
   }
 
-  .demo-list, .demo-list li:last-child .demo-card {
+  .demo-list {
     grid-template-columns: minmax(0, 1fr);
   }
 

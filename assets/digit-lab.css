@@ -1,0 +1,255 @@
+.digit-lab {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+#digit-help, #digit-fallback {
+  margin-top: .65rem;
+  color: var(--muted);
+}
+
+.digit-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr);
+  margin-top: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.digit-workspace > div {
+  padding: clamp(1rem, 2.2vw, 2rem);
+}
+
+.digit-features {
+  border-inline: 1px solid var(--line);
+}
+
+.digit-head, .digit-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  justify-content: space-between;
+}
+
+.digit-workspace h3 {
+  letter-spacing: -.025em;
+  font-size: 1.15rem;
+}
+
+#digit-prediction {
+  font: .9rem var(--mono);
+}
+
+.digit-paper {
+  position: relative;
+  margin-block: 1rem .75rem;
+  overflow: hidden;
+  outline: 1px solid var(--line);
+}
+
+.digit-paper::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--covered, 0%);
+  background: repeating-linear-gradient(135deg, #303030dd 0 5px, #404040dd 5px 7px);
+  box-shadow: inset 0 1px #fff;
+  pointer-events: none;
+  content: "";
+}
+
+#digit-pad {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  background: radial-gradient(#414141 1px, transparent 1.3px) center / 6.25% 6.25% #141414;
+}
+
+.digit-controls button {
+  min-height: 2.75rem;
+  padding: .3rem .6rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#digit-example {
+  margin-right: auto;
+}
+
+.digit-controls button:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+.digit-controls button:enabled:hover {
+  background: var(--panel);
+}
+
+.digit-sketch label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+#digit-cover {
+  accent-color: var(--accent);
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.digit-note summary {
+  display: list-item;
+  padding-block: .75rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.digit-note p + p {
+  margin-top: .7rem;
+}
+
+.digit-features figure, #digit-scores {
+  margin: 1rem 0 0;
+}
+
+.digit-features canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+#digit-input {
+  width: min(52%, 10rem);
+  margin-inline: auto;
+}
+
+#digit-maps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .3rem;
+}
+
+.digit-lab figcaption, .digit-results p, .digit-note {
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.digit-features figcaption {
+  text-align: center;
+}
+
+#digit-scores {
+  list-style: none;
+  padding: 0;
+}
+
+#digit-scores li {
+  display: grid;
+  grid-template-columns: 1ch 1fr 6ch;
+  align-items: center;
+  gap: .85rem;
+  min-height: clamp(1.7rem, 2.65vw, 2.45rem);
+  font: .9rem var(--mono);
+  text-align: right;
+  color: var(--muted);
+}
+
+#digit-scores .winner {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#digit-scores li span:first-child {
+  background: var(--panel);
+}
+
+#digit-scores li span:first-child::before {
+  content: "";
+  display: block;
+  height: .7rem;
+  width: var(--score);
+  background: currentColor;
+}
+
+.digit-note {
+  margin-top: 1rem;
+  max-width: 90ch;
+}
+
+@media (max-width: 62rem) {
+  .digit-workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .digit-results {
+    border-left: 1px solid var(--line);
+  }
+
+  .digit-features {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    order: 1;
+    grid-column: 1 / -1;
+    column-gap: 1.5rem;
+    border-inline: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .digit-features h3 {
+    grid-column: 1 / -1;
+  }
+
+  #digit-input {
+    width: min(100%, 10rem);
+  }
+
+  #digit-maps {
+    max-width: 20rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .digit-workspace, .digit-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .digit-results {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .digit-sketch {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .digit-controls button {
+    padding-inline: .4rem;
+  }
+}
+
+@media print {
+  .digit-lab {
+    display: none;
+  }
+}
