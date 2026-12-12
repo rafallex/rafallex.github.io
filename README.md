@@ -27,6 +27,7 @@ Runs offline with Python 3.9 or later and only the standard library. It fails on
 - sitemap entries that are missing, duplicated or point to no indexable page
 - local scripts and stylesheets without a `?v=` version, or with different versions on different pages
 - search entries in `assets/site-search.js` that point to a missing page or anchor
+- archive cards (`.project-card`) without a `data-id`, or two cards with the same one (the ids are used in `?shortlist=a,b,c` links)
 
 It warns, without failing, when a JSON-LD `dateModified` differs from the sitemap `lastmod`, when a sitemap page has no search entry, and when a review-by date has passed.
 

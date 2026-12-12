@@ -53,6 +53,7 @@ class Page(HTMLParser):
         self.json_ld = []
         self.in_json_ld = False
         self.ids = []
+        self.project_cards = []
         self.labelled_by = set()
         self.case_stack = []
         self.case_headings = []
@@ -65,6 +66,8 @@ class Page(HTMLParser):
             self.fragments.add(attrs["id"])
             self.ids.append((line, attrs["id"]))
         self.labelled_by.update((attrs.get("aria-labelledby") or "").split())
+        if "project-card" in (attrs.get("class") or "").split():
+            self.project_cards.append((line, attrs.get("data-id")))
         self.track_case_headings(tag, attrs, line)
         if tag == "a" and attrs.get("name"):
             self.fragments.add(attrs["name"])
@@ -312,6 +315,15 @@ def check_ids(source, page, issues):
             issues.append(f"{source}:{line}: id {value!r} repeats the id on line {first[value]}")
         else:
             first[value] = line
+    # app.js uses data-id on archive cards for ?shortlist= links.
+    cards = {}
+    for line, card_id in page.project_cards:
+        if not card_id:
+            issues.append(f"{source}:{line}: .project-card has no data-id")
+        elif card_id in cards:
+            issues.append(f"{source}:{line}: .project-card data-id {card_id!r} repeats the one on line {cards[card_id]}")
+        else:
+            cards[card_id] = line
     for heading in page.case_headings:
         where = f"{source}:{heading['line']}"
         if not heading["id"]:

@@ -29,9 +29,9 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
   <script defer src="assets/site-search.js?v=4"></script>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
   <!-- review-by 2027-07-01: degree ends Jun 2027; update Person jobTitle and affiliation -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/", "image": "https://rafallex.github.io/assets/social-preview.png?v=2", "jobTitle": "M.Sc. student, Image Analysis and Machine Learning", "affiliation": {"@type": "CollegeOrUniversity", "name": "Uppsala University"}, "email": "mailto:rafaeltproenca@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "NOVA IMS"}, {"@type": "CollegeOrUniversity", "name": "Lund University"}], "knowsAbout": ["Computer vision", "Deep learning", "Self-supervised learning", "Semi-supervised learning", "Data selection", "Knowledge distillation", "Multimodal perception", "Human-robot interaction"], "sameAs": ["https://github.com/rafallex", "https://www.linkedin.com/in/rafael-alexandre-proenca/", "https://orcid.org/0009-0003-7875-1736"], "identifier": "https://orcid.org/0009-0003-7875-1736"}</script>
 </head>
@@ -352,7 +352,7 @@
           <button type="button" class="compact-toggle" aria-pressed="false" aria-controls="project-list">Compact view</button>
         </div>
         <div class="project-list" id="project-list">
-          <article class="project-card" data-category="Vision">
+          <article class="project-card" data-id="microscopy" data-category="Vision">
             <p class="project-topic">Vision</p>
             <div class="project-summary">
               <h3><a href="microscopy.html">Multimodal microscopy distillation</a></h3>
@@ -365,7 +365,7 @@
               <a href="microscopy.html#microscopy-lab" data-demo>Microscopy lab</a>
             </div>
           </article>
-          <article class="project-card" data-category="Vision">
+          <article class="project-card" data-id="thesis" data-category="Vision">
             <p class="project-topic">Vision</p>
             <div class="project-summary">
               <h3><a href="thesis.html">AI Sweden master’s thesis</a></h3>
@@ -377,7 +377,7 @@
               <a href="thesis.html#frame-simulator" data-demo>Frame simulator</a>
             </div>
           </article>
-          <article class="project-card" data-category="Vision">
+          <article class="project-card" data-id="radiology" data-category="Vision">
             <p class="project-topic">Vision</p>
             <div class="project-summary">
               <h3><a href="radiology.html">Radiology reference-segmentation tool</a></h3>
@@ -389,7 +389,7 @@
               <span class="project-private">Private team repository</span>
             </div>
           </article>
-          <article class="project-card" data-category="Robotics">
+          <article class="project-card" data-id="furhat" data-category="Robotics">
             <p class="project-topic">Robotics</p>
             <div class="project-summary">
               <h3><a href="furhat.html">Emotion-aware Furhat tutor</a></h3>
@@ -402,7 +402,7 @@
               <a href="furhat.html#confusion-matrix" data-demo>Confusion matrix</a>
             </div>
           </article>
-          <article class="project-card" data-category="Robotics">
+          <article class="project-card" data-id="aang" data-category="Robotics">
             <p class="project-topic">Robotics</p>
             <div class="project-summary">
               <h3><a href="aang.html">Aang on Furhat</a></h3>
@@ -414,7 +414,7 @@
               <a href="aang.html" data-case-study aria-label="Aang on Furhat case study">Case study</a>
             </div>
           </article>
-          <article class="project-card" data-category="Robotics">
+          <article class="project-card" data-id="content-safety" data-category="Robotics">
             <p class="project-topic">Robotics</p>
             <div class="project-summary">
               <h3><a href="content-safety.html">Jules on Furhat: a content-safety red team</a></h3>
@@ -426,7 +426,7 @@
               <a href="content-safety.html" data-case-study aria-label="Jules on Furhat content-safety case study">Case study</a>
             </div>
           </article>
-          <article class="project-card" data-category="Robotics">
+          <article class="project-card" data-id="furhat-wellbeing" data-category="Robotics">
             <p class="project-topic">Robotics</p>
             <div class="project-summary">
               <h3><a href="furhat-wellbeing.html">Furhat wellbeing check-ins</a></h3>
@@ -438,7 +438,7 @@
               <a href="furhat-wellbeing.html" data-case-study aria-label="Furhat wellbeing check-ins case study">Case study</a>
             </div>
           </article>
-          <article class="project-card" data-category="ML">
+          <article class="project-card" data-id="football" data-category="ML">
             <p class="project-topic">ML</p>
             <div class="project-summary">
               <h3><a href="football.html">Football pass danger</a></h3>
@@ -451,7 +451,7 @@
               <a href="football.html#pass-danger-explorer" data-demo>Player explorer</a>
             </div>
           </article>
-          <article class="project-card" data-category="Statistics">
+          <article class="project-card" data-id="time-to-detection" data-category="Statistics">
             <p class="project-topic">Statistics</p>
             <div class="project-summary">
               <h3><a href="time-to-detection.html">Detecting antibiotic effects</a></h3>
@@ -463,7 +463,7 @@
               <a href="time-to-detection.html" data-case-study aria-label="Detecting antibiotic effects case study">Case study</a>
             </div>
           </article>
-          <article class="project-card" data-category="Vision">
+          <article class="project-card" data-id="classical-image-analysis" data-category="Vision">
             <p class="project-topic">Vision</p>
             <div class="project-summary">
               <h3><a href="https://github.com/rafallex/classical-image-analysis">Classical image analysis</a></h3>
@@ -474,7 +474,7 @@
               <a href="https://github.com/rafallex/classical-image-analysis" aria-label="Classical image analysis on GitHub">GitHub</a>
             </div>
           </article>
-          <article class="project-card" data-category="ML">
+          <article class="project-card" data-id="mnist" data-category="ML">
             <p class="project-topic">ML</p>
             <div class="project-summary">
               <h3><a href="mnist.html">Neural networks from scratch</a></h3>
@@ -487,7 +487,7 @@
               <a href="mnist.html#digit-lab" data-demo>Draw a digit</a>
             </div>
           </article>
-          <article class="project-card" data-category="ML">
+          <article class="project-card" data-id="llm-trustworthiness" data-category="ML">
             <p class="project-topic">ML</p>
             <div class="project-summary">
               <h3><a href="llm-trustworthiness.html">LLM trustworthiness evaluation</a></h3>
@@ -500,7 +500,7 @@
               <a href="model-debugging.html#fairness" data-demo>Debug this result</a>
             </div>
           </article>
-          <article class="project-card" data-category="Statistics">
+          <article class="project-card" data-id="secretary-problem" data-category="Statistics">
             <p class="project-topic">Statistics</p>
             <div class="project-summary">
               <h3><a href="secretary-problem.html">Markov process simulations</a></h3>
@@ -513,7 +513,7 @@
               <a href="secretary-problem.html#stopping-explorer" data-demo>Stopping calculator</a>
             </div>
           </article>
-          <article class="project-card" data-category="ML">
+          <article class="project-card" data-id="greek-mythology-chatbot" data-category="ML">
             <p class="project-topic">ML</p>
             <div class="project-summary">
               <h3><a href="https://github.com/rafallex/greek-mythology-chatbot">Greek mythology chatbot</a></h3>
@@ -524,7 +524,7 @@
               <a href="https://github.com/rafallex/greek-mythology-chatbot" aria-label="Greek mythology chatbot on GitHub">GitHub</a>
             </div>
           </article>
-          <article class="project-card" data-category="Software">
+          <article class="project-card" data-id="mushroom-id-chatbot" data-category="Software">
             <p class="project-topic">Software</p>
             <div class="project-summary">
               <h3><a href="https://github.com/rafallex/mushroom-id-chatbot">Multimodal mushroom chatbot</a></h3>

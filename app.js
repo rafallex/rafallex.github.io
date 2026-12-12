@@ -53,7 +53,7 @@ if (projectTools) {
   // Short terms match the start of a word, so "ai" does not hit "trained".
   const matchTerm = (project, term) =>
     term.length >= 4 ? project.text.includes(term) : project.words.some(word => word.startsWith(term));
-  const projects = [...document.querySelectorAll(".project-card")].map(card => {
+  const projects = [...document.querySelectorAll("#project-list .project-card")].map(card => {
     const demo = card.querySelector("a[data-demo]");
     const details = [...card.querySelectorAll(".project-topic, .project-summary h3, .project-summary > p, .project-stack li")]
       .map(detail => detail.textContent.trim());
@@ -148,6 +148,8 @@ if (projectTools) {
 
     if (filters.some(([, value]) => value)) url.hash = "projects";
 
+    // Keep the shortlist's commas readable after searchParams re-encodes the query.
+    url.search = url.search.replace(/%2C/gi, ",");
     if (url.href !== window.location.href) {
       window.history.replaceState(window.history.state, "", url.href);
     }
@@ -179,4 +181,209 @@ if (projectTools) {
   restoreFilters();
   projectTools.hidden = false;
   view.hidden = false;
+}
+
+const projectList = document.getElementById("project-list");
+const workSection = document.getElementById("work");
+
+if (projectList && workSection) {
+  const LIMIT = 3;
+  const cards = new Map(
+    [...projectList.querySelectorAll(".project-card[data-id]")].map(card => [card.dataset.id, card])
+  );
+  const status = document.getElementById("filter-status");
+  const archiveHeading = document.getElementById("projects-title");
+  const canonical = document.querySelector('link[rel="canonical"]')?.href ?? "https://rafallex.github.io/";
+  const contactEmail = document.querySelector("#contact a[href^='mailto:']");
+  const contactGitHub = document.querySelector("#contact a[href='https://github.com/rafallex']");
+  const canUpdateUrl = ["http:", "https:"].includes(window.location.protocol);
+  let pins = [];
+  let section = null;
+  let statusTimer = 0;
+  let previousStatus = "";
+
+  function readPins() {
+    const value = new URLSearchParams(window.location.search).get("shortlist") ?? "";
+    const ids = [];
+    for (const id of value.split(",").map(part => part.trim())) {
+      if (cards.has(id) && !ids.includes(id)) ids.push(id);
+      if (ids.length === LIMIT) break;
+    }
+    return ids;
+  }
+
+  function shortlistQuery(params) {
+    // Ids are plain slugs, so the list is written with literal commas.
+    const rest = params.toString().replace(/%2C/gi, ",");
+    const list = pins.length ? `shortlist=${pins.join(",")}` : "";
+    const query = [list, rest].filter(Boolean).join("&");
+    return query ? `?${query}` : "";
+  }
+
+  function writeUrl() {
+    if (!canUpdateUrl) return;
+    const url = new URL(window.location.href);
+    if (!pins.length && !url.searchParams.has("shortlist")) return;
+    url.searchParams.delete("shortlist");
+    url.search = shortlistQuery(url.searchParams);
+    if (url.href !== window.location.href) {
+      window.history.replaceState(window.history.state, "", url.href);
+    }
+  }
+
+  function announce(message) {
+    if (!status) return;
+    // A second refusal within 4 s must not treat the first message as the text to restore.
+    if (!statusTimer) previousStatus = status.textContent;
+    const previous = previousStatus;
+    window.clearTimeout(statusTimer);
+    status.textContent = message;
+    statusTimer = window.setTimeout(() => {
+      statusTimer = 0;
+      if (status.textContent === message) status.textContent = previous;
+    }, 4000);
+  }
+
+  function makeLink(href, text) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = text;
+    return link;
+  }
+
+  function buildSection() {
+    const element = document.createElement("section");
+    element.className = "section frame shortlist";
+    element.id = "shortlist";
+    element.setAttribute("aria-labelledby", "shortlist-title");
+
+    const heading = document.createElement("h2");
+    heading.id = "shortlist-title";
+    heading.tabIndex = -1;
+    heading.textContent = "Shortlist";
+
+    const list = document.createElement("div");
+    list.className = "project-list shortlist-list";
+
+    const actions = document.createElement("div");
+    actions.className = "shortlist-actions";
+    actions.append(makeLink("cv.html", "View CV"));
+    if (contactEmail) actions.append(makeLink(contactEmail.getAttribute("href"), "Email"));
+    if (contactGitHub) actions.append(makeLink(contactGitHub.getAttribute("href"), "GitHub"));
+
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Copy link";
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.textContent = "Clear";
+    actions.append(copy, clear);
+
+    const fallback = document.createElement("div");
+    fallback.className = "shortlist-share";
+    fallback.hidden = true;
+    const label = document.createElement("label");
+    label.textContent = "Shortlist link";
+    const field = document.createElement("input");
+    field.type = "text";
+    field.readOnly = true;
+    label.append(field);
+    fallback.append(label);
+
+    const copyStatus = document.createElement("p");
+    copyStatus.className = "shortlist-status";
+    copyStatus.setAttribute("role", "status");
+
+    copy.addEventListener("click", async () => {
+      fallback.hidden = true;
+      copyStatus.textContent = "";
+      const url = new URL(canonical);
+      url.search = shortlistQuery(new URLSearchParams());
+      url.hash = "";
+      try {
+        await navigator.clipboard.writeText(url.href);
+        copyStatus.textContent = "Shortlist link copied.";
+      } catch {
+        field.value = url.href;
+        fallback.hidden = false;
+        field.focus();
+        field.select();
+        copyStatus.textContent = "Copy the selected link to share this shortlist.";
+      }
+    });
+    clear.addEventListener("click", () => {
+      pins = [];
+      update();
+      if (archiveHeading) {
+        archiveHeading.tabIndex = -1;
+        archiveHeading.focus();
+      }
+    });
+
+    element.append(heading, list, actions, fallback, copyStatus);
+    return element;
+  }
+
+  function renderSection() {
+    if (!pins.length) {
+      section?.remove();
+      section = null;
+      return;
+    }
+    if (!section) {
+      section = buildSection();
+      workSection.before(section);
+    }
+    section.querySelector(".shortlist-list").replaceChildren(...pins.map(id => {
+      const clone = cards.get(id).cloneNode(true);
+      clone.hidden = false;
+      clone.querySelector(".pin-toggle")?.remove();
+      return clone;
+    }));
+  }
+
+  function updateButtons() {
+    for (const [id, card] of cards) {
+      const button = card.querySelector(".pin-toggle");
+      const pinned = pins.includes(id);
+      button.setAttribute("aria-pressed", String(pinned));
+      button.textContent = pinned ? "Pinned" : "Pin";
+    }
+  }
+
+  function update() {
+    updateButtons();
+    renderSection();
+    writeUrl();
+  }
+
+  for (const [id, card] of cards) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pin-toggle";
+    const title = card.querySelector("h3")?.textContent.trim() ?? id;
+    button.setAttribute("aria-label", `Pin ${title} to the shortlist`);
+    button.addEventListener("click", () => {
+      if (pins.includes(id)) {
+        pins = pins.filter(pin => pin !== id);
+      } else if (pins.length >= LIMIT) {
+        announce("Shortlist holds three projects");
+        return;
+      } else {
+        pins = [...pins, id];
+      }
+      update();
+    });
+    card.querySelector(".project-links")?.append(button);
+  }
+
+  pins = readPins();
+  update();
+  if (section) {
+    // Otherwise a reload restores the old scroll position after this jump.
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const heading = section.querySelector("h2");
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 }
