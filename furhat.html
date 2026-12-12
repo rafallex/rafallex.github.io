@@ -29,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="assets/site-search.js?v=4"></script>
   <link rel="stylesheet" href="assets/furhat-matrix.css?v=1">
   <script defer src="assets/furhat-matrix.js?v=1"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Emotion-aware Furhat tutor", "description": "How Rafael Proença built a four-class vision model and FastAPI service for an emotion-aware Furhat study tutor.", "url": "https://rafallex.github.io/furhat.html", "image": "https://rafallex.github.io/assets/og/furhat.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-04", "dateModified": "2026-12-12"}</script>
@@ -85,20 +85,20 @@
     <section class="case-content" aria-label="Case study">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>How the system fits together</h2>
+          <h2 id="system">How the system fits together <a class="heading-anchor" href="#system" aria-label="Link to section: How the system fits together">#</a></h2>
           <p>I fine-tuned the ViT-Base classifier and built the FastAPI service for this Uppsala University group project. My team built the conversation logic and robot integration together.</p>
           <ol class="case-flow">
             <li><strong>Capture.</strong> A background worker reads webcam frames and crops the largest detected face.</li>
             <li><strong>Classify.</strong> ViT-Base predicts one of four labels. FastAPI exposes the latest label and confidence through <code>GET /mood</code>.</li>
             <li><strong>Respond.</strong> The dialogue controller reads the prediction each turn and asks Gemini for a reply and a gesture. A missing face or a failed API call triggers the neutral response style.</li>
           </ol>
-          <h2>What the evaluation showed</h2>
+          <h2 id="evaluation">What the evaluation showed <a class="heading-anchor" href="#evaluation" aria-label="Link to section: What the evaluation showed">#</a></h2>
           <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. An earlier run that fine-tuned the whole network from the first epoch, for five epochs, reached 0.76 test accuracy. The two-phase schedule reached 0.96. The earlier run also trained for fewer epochs, so this is not a controlled comparison.</p>
           <p>Sad had the lowest recall. The model identified 134 of the 162 images labelled sad (82.7%). Of the 28 it missed, it classified 11 as happy, 9 as neutral and 8 as angry.</p>
           <p>The scores measure agreement with four annotated facial-expression classes in RAF-DB. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
         </article>
         <aside class="case-aside" aria-label="Project resources">
-          <h2>Explore the project</h2>
+          <h2 id="materials">Explore the project <a class="heading-anchor" href="#materials" aria-label="Link to section: Explore the project">#</a></h2>
           <p>The end-to-end demo uses a physical or virtual Furhat robot, a webcam, a Gemini API key, and a locally trained checkpoint. The notebook and evaluation artifacts are public.</p>
           <ul>
             <li><a href="https://github.com/rafallex/furhat-emotion-tutor">Project repository</a></li>

@@ -1564,6 +1564,73 @@ html:has(.site-search[open]) {
   overflow-wrap: anywhere;
 }
 
+/* Section links on case pages */
+
+.heading-anchor {
+  margin-inline-start: .2em;
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: .6em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  vertical-align: .15em;
+  opacity: 0;
+}
+
+.case-aside .heading-anchor {
+  font-size: .85em;
+  vertical-align: 0;
+}
+
+h2:hover > .heading-anchor, .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.heading-anchor:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: 1;
+  }
+}
+
+.case-toc {
+  margin-bottom: 1.6rem;
+}
+
+.case-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-toc li + li {
+  margin-top: .1rem;
+}
+
+.case-toc a {
+  display: block;
+  padding: .2rem 0 .2rem .75rem;
+  border-inline-start: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.case-toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.case-toc a[aria-current="true"] {
+  border-inline-start-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .case-note {
   margin-top: 1.2rem;
   padding-top: .9rem;
@@ -2475,6 +2542,10 @@ html:has(.site-search[open]) {
 
   .case-aside {
     position: static;
+  }
+
+  .heading-anchor, .case-toc {
+    display: none;
   }
 
   .case-figure, .work-row {

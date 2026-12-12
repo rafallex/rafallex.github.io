@@ -29,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="assets/site-search.js?v=4"></script>
   <style>
     .face-pack {
       max-width: 44rem;
@@ -155,7 +155,7 @@
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>Hands-free conversation</h2>
+          <h2 id="hands-free">Hands-free conversation <a class="heading-anchor" href="#hands-free" aria-label="Link to section: Hands-free conversation">#</a></h2>
           <p>A Python app drives the robot live over the Furhat Realtime API, the WebSocket API on port 9000. Open-mic speech recognition feeds the language model, and the reply is spoken in character. There is no push-to-talk by default, and a self-echo filter stops Aang from replying to himself.</p>
           <p>The camera is used only to turn him toward the speaker. There is no vision model. Without an API key he still runs and performs, falling back to a few canned lines instead of free conversation.</p>
           <figure class="case-figure">
@@ -163,7 +163,7 @@
             <figcaption>One conversational turn. The tag on each reply decides whether Aang stays calm or enters the Avatar State.</figcaption>
           </figure>
 
-          <h2>A face the API cannot paint</h2>
+          <h2 id="face">A face the API cannot paint <a class="heading-anchor" href="#face" aria-label="Link to section: A face the API cannot paint">#</a></h2>
           <p>The Furhat projects a texture onto a physical mask, and the Realtime API can only select a face that is already installed. Furhat’s character import only recombines existing library textures, so it cannot add a new marking either. The blue arrow tattoo is therefore baked into a custom FaceCore skin texture and installed as an asset pack.</p>
           <p>Each asset-pack deploy replaces the previous one, so a build script bundles both characters into one pack. They share the same skin, which keeps the arrow in exactly the same spot, and the app swaps faces when the Avatar State begins and ends.</p>
           <figure class="case-figure face-pack" aria-labelledby="face-pack-caption">
@@ -194,21 +194,21 @@
           </figure>
           <p>The skin is deliberately dark and warm, because the projector over-brightens and over-warms colours, so the white arrow and eyes stand out against it. A per-turn self-heal re-asserts the face so the robot never reverts to a stock one.</p>
 
-          <h2>The Avatar State</h2>
+          <h2 id="avatar-state">The Avatar State <a class="heading-anchor" href="#avatar-state" aria-label="Link to section: The Avatar State">#</a></h2>
           <p>The transformation is choreographed: a swap to the glowing face, a frozen, unblinking glare, a breathing white and cyan LED surge, a slow head rise, a wind whoosh, and a different LLM persona that speaks as the voice of all past Avatars.</p>
           <div class="case-callout">
             <p>The language model reads the recognised speech each turn and tags its reply [CALM] or [AVATAR]. No keyword, no button.</p>
           </div>
           <p>Spoken trigger phrases and an <kbd>a</kbd> hotkey exist only as manual overrides. The state always burns back down, after a timeout of 25 seconds by default, or as soon as the model judges that the moment has calmed.</p>
 
-          <h2>One deep voice, not a chorus</h2>
+          <h2 id="voice">One deep voice, not a chorus <a class="heading-anchor" href="#voice" aria-label="Link to section: One deep voice, not a chorus">#</a></h2>
           <p>Each Avatar State line is re-synthesised with edge-tts with the pitch dropped by about 30 Hz, then served to the robot over HTTP on the local network. It stays dry, with no reverb and no layered copies. The original idea, a “chorus of past lives” made of layered, detuned copies plus reverb, was tried and dropped: on the robot’s own speaker it doubled and sounded muddy. If rendering fails, Aang falls back to the robot’s native deep voice.</p>
 
-          <h2>Running it</h2>
+          <h2 id="running">Running it <a class="heading-anchor" href="#running" aria-label="Link to section: Running it">#</a></h2>
           <p>Stop any running Furhat AI Creator skill first, because both apps want the robot’s voice and listening pipeline. Run on Ethernet: Wi-Fi was unstable in testing, and the robot has to reach the PC on one local port to fetch the rendered voice and wind audio. Every setting, from the faces and voices to the model and the Avatar State timeout, is an environment variable.</p>
         </article>
         <aside class="case-aside" aria-label="Project resources">
-          <h2>Project materials</h2>
+          <h2 id="materials">Project materials <a class="heading-anchor" href="#materials" aria-label="Link to section: Project materials">#</a></h2>
           <ul>
             <li><a href="https://github.com/rafallex/aang-furhat">Source repository</a></li>
             <li><a href="https://github.com/rafallex/aang-furhat#setup">Setup instructions</a></li>

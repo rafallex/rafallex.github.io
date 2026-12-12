@@ -14,6 +14,9 @@
     ["Furhat confusion matrix", "Demo", "furhat.html#confusion-matrix", "robotics tutor emotion expressions errors precision recall RAF-DB"],
 
     ["AI Sweden master’s thesis", "Research", "thesis.html", "project closing the loop computer vision driving video self-supervised learning SSL frame selection BDD100K"],
+    ["Thesis: research questions", "Section", "thesis.html#questions", "AI Sweden feedback oracle label-free health signals stability"],
+    ["Thesis: how I’ll test it", "Section", "thesis.html#method", "AI Sweden method streams filter controller MAE SimSiam Vision Transformer"],
+    ["Thesis: time plan", "Section", "thesis.html#plan", "AI Sweden schedule weeks 2027"],
     ["Furhat Robotics internship", "Research", "furhat-internship.html", "social robot attention engagement annotation tracking YOLOX BoT-SORT"],
     ["Multimodal microscopy distillation", "Project", "microscopy.html", "computer vision cells cancer PyTorch EfficientNet Kaggle"],
     ["Microscopy: what didn’t work", "Project", "microscopy.html#checks", "seed noise floor contrastive InfoNCE patient identity shortcut failed experiments"],

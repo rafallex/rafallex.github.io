@@ -29,12 +29,13 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="assets/site-search.js?v=4"></script>
   <link rel="stylesheet" href="assets/frame-simulator.css?v=3">
   <script defer src="assets/frame-simulator-model.js?v=1"></script>
   <script defer src="assets/frame-simulator-scene.js?v=1"></script>
   <script defer src="assets/frame-simulator.js?v=3"></script>
+  <script defer src="assets/case-nav.js?v=1"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Closing the Loop: Health-Driven Frame Selection for Self-Supervised Driving Video", "description": "Rafael Proença’s master’s thesis at AI Sweden: letting a self-supervised model’s own health signals decide which driving-video frames it keeps.", "url": "https://rafallex.github.io/thesis.html", "image": "https://rafallex.github.io/assets/og/thesis.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "about": ["Self-supervised learning", "Data selection", "Continual learning", "Autonomous driving"], "datePublished": "2026-12-06", "dateModified": "2026-12-12"}</script>
 </head>
 <body class="case-page" id="top">
@@ -208,7 +209,7 @@
     <section class="case-content" aria-label="Thesis plan">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2 id="thesis-problem" tabindex="-1">The problem</h2>
+          <h2 id="thesis-problem" tabindex="-1">The problem <a class="heading-anchor" href="#thesis-problem" aria-label="Link to section: The problem">#</a></h2>
           <p>Cars produce camera data faster than they can store it. If a model is going to keep improving from that data without anyone labelling it, something has to decide which frames are worth keeping. Keep the wrong ones, such as hours of the same empty motorway, and a self-supervised model can collapse, forget earlier conditions or overfit to whatever it sees most.</p>
           <p>AI Sweden’s project <a href="https://aidotse.github.io/cafl4ds/">Continuous, Active Federated Learning for Data Streams</a> studies this with a learning loop. A filter picks frames, a self-supervised model trains on them, and a health monitor checks the model. In the project’s earlier phases the monitor only watches and logs. My thesis is Phase 3 of the project: let the monitor steer the filter, and see what happens.</p>
 
@@ -217,7 +218,7 @@
             <figcaption>The loop. The dashed fast edge already exists in the project. The thesis adds the slow edge, from the health monitor through a controller back to the filter. Diagram drawn for this page.</figcaption>
           </figure>
 
-          <h2 id="questions">Research questions</h2>
+          <h2 id="questions">Research questions <a class="heading-anchor" href="#questions" aria-label="Link to section: Research questions">#</a></h2>
           <ol class="thesis-questions">
             <li><strong>Does feedback help at all?</strong> With a controller that is allowed to see labelled probe accuracy (an oracle), does the closed loop beat the same filter left at a fixed setting, on model health, downstream performance and forgetting?</li>
             <li><strong>Are label-free signals enough?</strong> Do health signals that need no labels warn of trouble early enough to act on, and how close does a controller using only them get to the oracle?</li>
@@ -225,7 +226,7 @@
           </ol>
           <p>The oracle is there to separate two questions that are easy to mix up. If even the oracle can’t beat a fixed filter, then steering the filter doesn’t help, and the quality of the health signals doesn’t matter. If the oracle wins but the label-free controller doesn’t, the problem is the signals.</p>
 
-          <h2>How I’ll test it</h2>
+          <h2 id="method">How I’ll test it <a class="heading-anchor" href="#method" aria-label="Link to section: How I’ll test it">#</a></h2>
           <h3>Two streams</h3>
           <p>Both are built from BDD100K. One is temporally correlated, the way consecutive frames from a single car are. The other has drift and sensor corruption injected at known points, so I know exactly when something changed and can check whether the monitor noticed.</p>
           <h3 id="thesis-filter">The filter</h3>
@@ -251,7 +252,7 @@
           <h3>Models</h3>
           <p>MAE, where the project expects forgetting to show up, and SimSiam, a minimal joint-embedding method where it expects collapse. Both use a small Vision Transformer trained from scratch, which makes the dynamics easier to see than a large pretrained model would.</p>
 
-          <h2>What gets measured</h2>
+          <h2 id="metrics">What gets measured <a class="heading-anchor" href="#metrics" aria-label="Link to section: What gets measured">#</a></h2>
           <ul>
             <li><strong>Health:</strong> RankMe and per-dimension variance for collapse, CKA and cosine drift for representation drift, and a reconstruction retention gap for MAE.</li>
             <li><strong>Downstream quality:</strong> nearest-neighbour and linear-probe accuracy on frozen features, plus a few-shot test where the whole encoder is fine-tuned. Every trained model is compared with the same network left at its random starting weights.</li>
@@ -265,10 +266,10 @@
             <p>A negative result is still a result. If feedback doesn’t beat the fixed filter, the monitor stays a passive alarm, and that is worth knowing before anyone builds it into a car.</p>
           </div>
 
-          <h2>Scope</h2>
+          <h2 id="scope">Scope <a class="heading-anchor" href="#scope" aria-label="Link to section: Scope">#</a></h2>
           <p>Federated training, comparing filters across storage budgets, the Zenseact Open Dataset confirmation and the project’s other sub-studies are out of scope. They belong to later phases or to the two parallel AI Sweden degree projects. Training is centralised on one server.</p>
 
-          <h2 id="plan">Time plan</h2>
+          <h2 id="plan">Time plan <a class="heading-anchor" href="#plan" aria-label="Link to section: Time plan">#</a></h2>
           <p>Twenty weeks, full time, 18 January to 6 June 2027.</p>
           <ol class="thesis-plan">
             <li><span class="thesis-plan-weeks">Weeks 1–4</span><span>Start-up, revised plan and literature review</span></li>
@@ -281,7 +282,17 @@
           <p>If the work falls behind, the comparison of the fixed filter with the two controllers stays, and codebook replay is dropped first.</p>
         </article>
         <aside class="case-aside" aria-label="Thesis links and reading">
-          <h2>Project</h2>
+          <nav class="case-toc" aria-label="On this page">
+            <ol>
+              <li><a href="#thesis-problem">The problem</a></li>
+              <li><a href="#questions">Research questions</a></li>
+              <li><a href="#method">How I’ll test it</a></li>
+              <li><a href="#metrics">What gets measured</a></li>
+              <li><a href="#scope">Scope</a></li>
+              <li><a href="#plan">Time plan</a></li>
+            </ol>
+          </nav>
+          <h2 id="project">Project <a class="heading-anchor" href="#project" aria-label="Link to section: Project">#</a></h2>
           <ul>
             <li><a href="https://aidotse.github.io/cafl4ds/">Continuous, Active Federated Learning for Data Streams</a> (AI Sweden)</li>
             <li><a href="https://aidotse.github.io/cafl4ds/project-plan/">The project’s plan and phases</a></li>

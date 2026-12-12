@@ -23,6 +23,8 @@ REQUIRED_LINKS = ("canonical", "icon", "apple-touch-icon", "manifest")
 HEAD_EXEMPT = {"404.html"}
 # Dated text is marked with <!-- review-by YYYY-MM-DD: note --> next to it.
 REVIEW_BY = re.compile(r"<!-- review-by (\d{4}-\d{2}-\d{2}): (.*?) -->")
+# Headings in these containers on case pages need an id so sections can be linked.
+CASE_CONTAINERS = {"case-article", "case-aside"}
 
 
 def srcset_urls(value):
@@ -50,12 +52,20 @@ class Page(HTMLParser):
         self.links = set()
         self.json_ld = []
         self.in_json_ld = False
+        self.ids = []
+        self.labelled_by = set()
+        self.case_stack = []
+        self.case_headings = []
+        self.heading = None
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         line, _ = self.getpos()
         if attrs.get("id"):
             self.fragments.add(attrs["id"])
+            self.ids.append((line, attrs["id"]))
+        self.labelled_by.update((attrs.get("aria-labelledby") or "").split())
+        self.track_case_headings(tag, attrs, line)
         if tag == "a" and attrs.get("name"):
             self.fragments.add(attrs["name"])
         for attribute in ("href", "src", "poster"):
@@ -79,9 +89,27 @@ class Page(HTMLParser):
         if tag == "meta":
             self.read_metadata(attrs, line)
 
+    def track_case_headings(self, tag, attrs, line):
+        # Count nested elements with the container's tag name to find where it ends.
+        if self.case_stack and tag == self.case_stack[-1][0]:
+            self.case_stack[-1][1] += 1
+        elif CASE_CONTAINERS & set((attrs.get("class") or "").split()):
+            self.case_stack.append([tag, 1])
+        if tag == "h2" and self.case_stack:
+            self.heading = {"line": line, "id": attrs.get("id"), "anchors": []}
+            self.case_headings.append(self.heading)
+        elif tag == "a" and self.heading is not None and "heading-anchor" in (attrs.get("class") or "").split():
+            self.heading["anchors"].append(attrs.get("href"))
+
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_json_ld = False
+        if tag == "h2":
+            self.heading = None
+        if self.case_stack and tag == self.case_stack[-1][0]:
+            self.case_stack[-1][1] -= 1
+            if not self.case_stack[-1][1]:
+                self.case_stack.pop()
 
     def handle_data(self, data):
         if self.in_json_ld:
@@ -277,6 +305,23 @@ def check_head(source, page, issues):
         issues.append(f"{source}: expected exactly one application/ld+json block, found {len(page.json_ld)}")
 
 
+def check_ids(source, page, issues):
+    first = {}
+    for line, value in page.ids:
+        if value in first:
+            issues.append(f"{source}:{line}: id {value!r} repeats the id on line {first[value]}")
+        else:
+            first[value] = line
+    for heading in page.case_headings:
+        where = f"{source}:{heading['line']}"
+        if not heading["id"]:
+            issues.append(f"{where}: case-page h2 has no id")
+        elif heading["id"] not in page.labelled_by and heading["anchors"] != [f"#{heading['id']}"]:
+            # Headings that name a widget through aria-labelledby skip the link,
+            # so the widget's accessible name stays the heading text.
+            issues.append(f"{where}: case-page h2 needs one heading-anchor link to #{heading['id']}")
+
+
 def parse_json_ld(source, page, issues):
     parsed = []
     for block in page.json_ld:
@@ -346,6 +391,7 @@ def check_site(root):
     for source, page in pages.items():
         canonical = page_url(source)
         check_head(source, page, issues)
+        check_ids(source, page, issues)
         json_ld[source] = parse_json_ld(source, page, issues)
         if page.indexable:
             canonical_urls.add(canonical)

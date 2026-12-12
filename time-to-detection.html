@@ -29,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="assets/site-search.js?v=4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Detecting antibiotic effects", "description": "Rafael Proença compares five methods for detecting growth-rate differences in time-lapse data and explains how the choice of time origin affects the estimates.", "url": "https://rafallex.github.io/time-to-detection.html", "image": "https://rafallex.github.io/assets/og/time-to-detection.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-04", "dateModified": "2026-12-12"}</script>
 </head>
 <body class="case-page" id="top">
@@ -78,7 +78,7 @@
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>Putting the curves on the same clock</h2>
+          <h2 id="alignment">Putting the curves on the same clock <a class="heading-anchor" href="#alignment" aria-label="Link to section: Putting the curves on the same clock">#</a></h2>
           <p>I used existing segmentation masks to build growth time series for treated and untreated groups. Imaging started an hour before treatment. I shifted the time axis so treatment occurs at zero and the earlier frames provide a baseline.</p>
           <figure class="case-figure case-figure-compact">
             <img src="assets/ttd-growth-rates.webp?v=2" width="436" height="339" decoding="async" alt="The dashed line marks treatment at zero hours. The untreated reference stays near 0.25 per hour while the treated curve declines and eventually turns negative.">
@@ -90,14 +90,14 @@
             </figcaption>
           </figure>
 
-          <h2>Comparing five detectors</h2>
+          <h2 id="detectors">Comparing five detectors <a class="heading-anchor" href="#detectors" aria-label="Link to section: Comparing five detectors">#</a></h2>
           <p>I compared Gaussian process regression, PELT changepoint detection, bootstrap, a hidden Markov model, and a functional permutation test. They all use the same recordings, so comparing them shows how sensitive the estimates are to the choice of detector within this dataset.</p>
 
-          <h2>What a boundary estimate means</h2>
+          <h2 id="boundary">What a boundary estimate means <a class="heading-anchor" href="#boundary" aria-label="Link to section: What a boundary estimate means">#</a></h2>
           <p>The archived run requested a minimum search time of one hour on the treatment-relative clock. Several estimates land exactly at that cutoff. Those values show where the methods first reported within the chosen window. An estimate of the earliest onset would require evaluating a window that also includes the preceding hour.</p>
         </article>
         <aside class="case-aside" aria-label="Project resources">
-          <h2>Code and data</h2>
+          <h2 id="code">Code and data <a class="heading-anchor" href="#code" aria-label="Link to section: Code and data">#</a></h2>
           <p>The notebook and derived figures are public. To rerun the analysis, you need the segmentation masks distributed with the course.</p>
           <ul>
             <li><a href="https://github.com/rafallex/bacterial-growth-detection">Project repository</a></li>

@@ -29,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="assets/site-search.js?v=4"></script>
   <link rel="stylesheet" href="assets/microscopy-lab.css?v=4">
   <script defer src="assets/microscopy-viewer.js?v=1"></script>
   <script defer src="assets/microscopy-runs.js?v=1"></script>
@@ -197,10 +197,10 @@
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2 id="case-study" tabindex="-1">Training with two views</h2>
+          <h2 id="case-study" tabindex="-1">Training with two views <a class="heading-anchor" href="#case-study" aria-label="Link to section: Training with two views">#</a></h2>
           <p>Each cell had paired 128 × 128 grayscale images. I encoded brightfield and fluorescence in separate EfficientNet-B0 branches, then joined their features for classification. The supervised recipe used a patient-level auxiliary loss and adapted batch-normalisation statistics to account for differences across patients.</p>
 
-          <h2>What changed the score</h2>
+          <h2 id="score">What changed the score <a class="heading-anchor" href="#score" aria-label="Link to section: What changed the score">#</a></h2>
           <p>The v19 baseline scored 0.7455. Hard pseudo-labels raised the public score to 0.7812 by adding only confident predictions to training. In v46, I kept teacher probabilities for all 59,040 unlabelled test cells as soft targets and weighted their loss below that of labelled cells. Averaging predictions from three seeds produced the 0.8236 submission, which scored 0.8202 on the private leaderboard.</p>
           <figure class="case-figure chart-figure">
             <picture>
@@ -217,7 +217,7 @@
             </figcaption>
           </figure>
 
-          <h2 id="checks">What didn’t work, and how I checked the gains</h2>
+          <h2 id="checks">What didn’t work, and how I checked the gains <a class="heading-anchor" href="#checks" aria-label="Link to section: What didn’t work, and how I checked the gains">#</a></h2>
           <ul>
             <li><strong>Seed noise.</strong> The same v19 recipe with another seed (v23, <code>BASE_SEED=2</code>) scored 0.7154 against 0.7455, a 0.03 spread from the seed alone. So I scored each headline gain against the seed-to-seed noise floor, measured from three seeds per recipe. The soft-distillation gain from v44 to v46 sits about four standard errors above that floor.</li>
             <li><strong>Contrastive pretraining.</strong> Cross-modal InfoNCE pretraining (v42) reached a loss of 0.02 in the first epoch, far below the chance level of log(128) ≈ 4.85. The paired brightfield and fluorescence views of a cell always come from the same patient, while unpaired views usually do not, so the encoder could solve the task by learning patient identity. The run reached a training AUC of 0.96 and scored 0.5908 on the public leaderboard, whose patients are different.</li>
@@ -225,10 +225,10 @@
           </ul>
           <p><a href="model-debugging.html#microscopy">Diagnose the contrastive run in the model-debugging challenge</a></p>
 
-          <h2>What the evaluation measured</h2>
+          <h2 id="evaluation">What the evaluation measured <a class="heading-anchor" href="#evaluation" aria-label="Link to section: What the evaluation measured">#</a></h2>
           <p>Kaggle assigned different patients to the labelled training set and test set. The distillation recipe used unlabelled images from those test patients, making the result transductive. The reported gain applies to the public leaderboard and compares full recipes that differed in other settings as well as how they used pseudo-labels.</p>
 
-          <h2>Run the final recipe</h2>
+          <h2 id="recipe">Run the final recipe <a class="heading-anchor" href="#recipe" aria-label="Link to section: Run the final recipe">#</a></h2>
           <ol>
             <li>Import the <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/notebooks/improvedv46_source.ipynb">v46 notebook</a> into Kaggle and attach the <a href="https://www.kaggle.com/competitions/multimodal-cancer-classification-challenge-2026">competition data</a>.</li>
             <li>Attach the <a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/results/v44/submission_seed1.csv">v44 seed 1 teacher predictions</a> in a dataset named <code>submissionv44</code>, with the file named <code>submission.csv</code>.</li>
@@ -236,7 +236,7 @@
           </ol>
         </article>
         <aside class="case-aside" aria-label="Microscopy project links">
-          <h2>Project materials</h2>
+          <h2 id="materials">Project materials <a class="heading-anchor" href="#materials" aria-label="Link to section: Project materials">#</a></h2>
           <ul>
             <li><a href="https://github.com/rafallex/multimodal-microscopy-distillation">Source repository</a></li>
             <li><a href="https://github.com/rafallex/multimodal-microscopy-distillation/blob/main/LB_HISTORY.md">Experiment log</a></li>

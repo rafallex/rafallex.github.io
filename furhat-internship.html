@@ -29,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
-  <script defer src="assets/site-search.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="assets/site-search.js?v=4"></script>
   <style>
     .track-example {
       padding: clamp(.65rem, 2.4vw, 1.25rem);
@@ -246,10 +246,10 @@
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
-          <h2>The problem</h2>
+          <h2 id="problem">The problem <a class="heading-anchor" href="#problem" aria-label="Link to section: The problem">#</a></h2>
           <p>A robot in a conversation needs to know who is listening. Whether a person is looking at it, turning away, or waiting to speak changes what it should do next. My project focused on estimating attention and engagement from egocentric multimodal recordings captured by the robot’s own sensors.</p>
 
-          <h2>What I worked on</h2>
+          <h2 id="work">What I worked on <a class="heading-anchor" href="#work" aria-label="Link to section: What I worked on">#</a></h2>
           <p>I worked on collection, annotation and model training. I built the annotation tooling around a multi-object tracking pipeline, using BoT-SORT-ReID to link YOLOX detections across frames. The resulting tracks help annotators follow the same person across a recording and review labels in context.</p>
 
           <figure class="case-figure track-example">
@@ -290,7 +290,7 @@
             </ol>
           </figure>
 
-          <h2 id="related">Related projects</h2>
+          <h2 id="related">Related projects <a class="heading-anchor" href="#related" aria-label="Link to section: Related projects">#</a></h2>
           <p>I also worked with Furhat robots in course projects and on my own.</p>
           <ul>
             <li><a href="furhat.html">Emotion-aware Furhat tutor</a> uses a ViT facial-expression classifier to adapt a study dialogue.</li>
@@ -300,7 +300,7 @@
           </ul>
         </article>
         <aside class="case-aside" aria-label="Attention and engagement for a social robot materials">
-          <h2>Elsewhere</h2>
+          <h2 id="elsewhere">Elsewhere <a class="heading-anchor" href="#elsewhere" aria-label="Link to section: Elsewhere">#</a></h2>
           <ul>
             <li><a href="cv.html">CV</a></li>
             <li><a href="thesis.html">Master’s thesis at AI Sweden</a></li>
