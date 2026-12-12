@@ -700,6 +700,99 @@ def check_templates(root, pages, issues):
             issues.append(f"{label} differs from {TEMPLATE_SOURCE} on: {', '.join(differing)}")
 
 
+# Inline tags that do not break a run of text; every other tag counts as a word break.
+INLINE_TAGS = {"a", "abbr", "b", "cite", "code", "em", "i", "kbd", "mark", "q", "small", "span",
+               "strong", "sub", "sup", "time", "var"}
+# Text the reader never sees as page text.
+INVISIBLE_TAGS = {"head", "script", "style", "template"}
+
+
+def normalise(text):
+    return re.sub(r"\s+", " ", text).strip()
+
+
+class SourceText(HTMLParser):
+    """Collect a page's visible text and the text of every element with data-source."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden = 0
+        self.captures = []
+        self.sourced = []
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag in INVISIBLE_TAGS:
+            self.hidden += 1
+        if tag not in INLINE_TAGS:
+            self.add(" ")
+        for capture in self.captures:
+            if capture["tag"] == tag:
+                capture["depth"] += 1
+        if "data-source" in attrs:
+            line, _ = self.getpos()
+            capture = {"tag": tag, "depth": 1, "line": line, "source": attrs["data-source"] or "", "text": ""}
+            self.captures.append(capture)
+            self.sourced.append(capture)
+
+    def handle_startendtag(self, tag, attributes):
+        if tag not in INLINE_TAGS:
+            self.add(" ")
+
+    def handle_endtag(self, tag):
+        if tag in INVISIBLE_TAGS and self.hidden:
+            self.hidden -= 1
+        if tag not in INLINE_TAGS:
+            self.add(" ")
+        for capture in list(self.captures):
+            if capture["tag"] == tag:
+                capture["depth"] -= 1
+                if not capture["depth"]:
+                    self.captures.remove(capture)
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.add(data)
+
+    def add(self, text):
+        self.parts.append(text)
+        for capture in self.captures:
+            capture["text"] += text
+
+    def text(self):
+        return normalise("".join(self.parts))
+
+
+def source_text(root, path):
+    parser = SourceText()
+    parser.feed((root / path).read_text(encoding="utf-8-sig"))
+    parser.close()
+    return parser
+
+
+def check_sourced_text(root, pages, issues):
+    """Every element with data-source="page.html" must quote that page's visible text."""
+    texts = {}
+    for source in sorted(pages):
+        if "data-source" not in (root / source).read_text(encoding="utf-8-sig"):
+            continue
+        for item in source_text(root, source).sourced:
+            where = f"{source}:{item['line']}"
+            target = item["source"]
+            quoted = normalise(item["text"])
+            if target not in pages or target == source:
+                issues.append(f"{where}: data-source {target!r} is not another page on the site")
+                continue
+            if not quoted:
+                issues.append(f"{where}: element with data-source={target!r} has no text")
+                continue
+            if target not in texts:
+                texts[target] = source_text(root, target).text()
+            if quoted not in texts[target]:
+                issues.append(f"{where}: {quoted!r} does not appear in the visible text of {target}")
+
+
 def check_site(root, update_versions=False):
     # Compare URL paths with repository names exactly, even on Windows, to catch
     # case mismatches before GitHub Pages serves the files.
@@ -780,6 +873,7 @@ def check_site(root, update_versions=False):
     check_dependencies(root, files, pages, issues)
     check_case_ring(pages, issues)
     check_templates(root, pages, issues)
+    check_sourced_text(root, pages, issues)
 
     lastmods = check_sitemap(root, canonical_urls, issues)
     check_asset_versions(root, pages, issues, update_versions)

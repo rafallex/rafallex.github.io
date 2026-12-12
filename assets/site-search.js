@@ -39,6 +39,7 @@
     ["Interactive demos", "Page", "index.html#demos", "gallery"],
     ["Research & education", "Page", "index.html#research", "interests Uppsala University NOVA IMS Lund experience skills"],
     ["Project archive", "Page", "index.html#projects", "all projects filter topics"],
+    ["Results at a glance", "Page", "results.html", "all results metrics numbers scores ROC AUC F1 accuracy test sets evaluation caveats comparison table"],
     ["CV", "Page", "cv.html", "résumé curriculum vitae PDF download Rafael Proença"],
     ["Contact", "Page", "index.html#contact", "email LinkedIn GitHub ORCID Stockholm"]
   ];

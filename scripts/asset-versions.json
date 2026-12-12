@@ -92,15 +92,15 @@
     "v": "3"
   },
   "assets/site-search.js": {
-    "sha256": "aa3afef352656dc99b7021b38b15009cebe9348c8de284f2956ef6089a2973d9",
-    "v": "6"
+    "sha256": "047051284b5f1edad4763d180fe5b4bfb08473f52b423dbfb8ca67485cb71723",
+    "v": "7"
   },
   "secretary.js": {
     "sha256": "617a6bace426a6952236301502810626676fbaf435cdece365371f66aaf60851",
     "v": "4"
   },
   "style.css": {
-    "sha256": "07d76ade7233f62867dac874eae811d65b58c7958b84f0674cf0c4d8450dc444",
-    "v": "27"
+    "sha256": "42940bace6c5c5fa6c5016a90ab6adcdf271b7523ee00bbfdd45ed406f1cf702",
+    "v": "28"
   }
 }

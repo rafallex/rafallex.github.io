@@ -37,6 +37,7 @@ Runs offline with Python 3.9 or later and only the standard library. It fails on
 - `url()` in stylesheets and inline styles that points to a missing local file (exact case)
 - Previous and Next case-study links that don't pair up: if A's Next is B, B's Previous must be A
 - a masthead `<header>` or `<footer class="site-footer">` that differs from the one in `cv.html`, after collapsing whitespace and removing `aria-current` (`index.html` is exempt; `404.html` must use the same links written root-relative, `/cv.html` and `/` for the homepage)
+- an element with `data-source="page.html"` whose text, with whitespace collapsed, does not appear in the visible text of that page. `results.html` uses this for every number in its table, so when a result changes on a case page, change `results.html` too (the check names the cell)
 
 It warns, without failing, when a JSON-LD `dateModified` differs from the sitemap `lastmod`, when a sitemap page has no search entry, and when a review-by date has passed.
 
@@ -59,6 +60,7 @@ Needs Pillow. Renders every share card in memory and compares it with the PNG in
 - Bump the `?v=` on every page that loads a CSS or JS file you changed, then run `python scripts/check-site.py --update-versions`.
 - Update the page's `lastmod` in `sitemap.xml` and `dateModified` in its JSON-LD.
 - If the title or deck changes (`python scripts/render-og.py --check` tells you), run `python scripts/render-og.py` and bump the `?v=` on that page's `og:image`, `twitter:image` and JSON-LD `image` so LinkedIn and other sites fetch the new card.
+- If a reported number, test set or caveat changed, update its row in `results.html`.
 - Run the check.
 
 ## Dated text
