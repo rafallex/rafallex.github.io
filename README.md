@@ -30,6 +30,13 @@ Runs offline with Python 3.9 or later and only the standard library. It fails on
 - a script or stylesheet whose contents changed while its `?v=` stayed the same (see below)
 - search entries in `assets/site-search.js` that point to a missing page or anchor
 - archive cards (`.project-card`) without a `data-id`, or two cards with the same one (the ids are used in `?shortlist=a,b,c` links)
+- broken local links in the `url:` fields of `assets/debugging-cases.js`, which the HTML parser never sees
+- deep-link values that the page scripts would ignore, in page links, `assets/debugging-cases.js` and search entries: `topic` must be a `data-category` and every `shortlist` id a `data-id` of a homepage `.project-card`, `route` an id in `assets/frame-simulator-model.js`, and `first` and `second` ids in `assets/microscopy-runs.js` (other keys are not checked)
+- `twitter:title`, `twitter:description`, `twitter:image` and `twitter:image:alt` that differ from their `og:` twin, and JSON-LD `url` or `image` that differ from the canonical URL or `og:image`
+- anything the browser loads from another host: `<script src>`, `<link rel>` stylesheet, preload, modulepreload or icon, and CSS `@import` or `url()` in stylesheets and inline styles (ordinary `<a href>` links to other sites are fine)
+- `url()` in stylesheets and inline styles that points to a missing local file (exact case)
+- Previous and Next case-study links that don't pair up: if A's Next is B, B's Previous must be A
+- a masthead `<header>` or `<footer class="site-footer">` that differs from the one in `cv.html`, after collapsing whitespace and removing `aria-current` (`index.html` is exempt; `404.html` must use the same links written root-relative, `/cv.html` and `/` for the homepage)
 
 It warns, without failing, when a JSON-LD `dateModified` differs from the sitemap `lastmod`, when a sitemap page has no search entry, and when a review-by date has passed.
 
@@ -64,7 +71,11 @@ Text that goes out of date has a marker next to it:
 
 The check lists every marker whose date has passed. Known dates:
 
-- 1 Jan 2027: footer year on every page
+- 1 Jan 2027: footer year on every page. From the repository root, this replaces each marker and `© 2026` with `© 2026–2027` on every page, keeping line endings (check the diff, then run the check):
+
+  ```
+  python -c "import pathlib, re; [p.write_bytes(re.sub(r'<!-- review-by 2027-01-01: [^>]*-->\s*<p>\u00a9 2026 ', lambda m: '<p>\u00a9 2026\u20132027 ', p.read_bytes().decode('utf-8')).encode('utf-8')) for p in pathlib.Path('.').glob('*.html')]"
+  ```
 - 18 Jan 2027: thesis starts (CV profile)
 - 6 Jun 2027: thesis ends (thesis page status)
 - Jun 2027: degree ends (homepage Person JSON-LD)

@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote, unquote, urljoin, urlsplit
+from urllib.parse import parse_qsl, quote, unquote, urljoin, urlsplit
 
 
 SITE = "https://rafallex.github.io"
@@ -28,6 +28,23 @@ REVIEW_BY = re.compile(r"<!-- review-by (\d{4}-\d{2}-\d{2}): (.*?) -->")
 CASE_CONTAINERS = {"case-article", "case-aside"}
 MANIFEST_NAME = "scripts/asset-versions.json"
 MANIFEST = Path(__file__).resolve().parent / "asset-versions.json"
+# <link> types the browser loads by itself; with <script src> they must stay on this site.
+DEPENDENCY_RELS = {"stylesheet", "preload", "modulepreload", "icon", "apple-touch-icon"}
+# Twitter tags that must repeat their Open Graph twin when both are present.
+META_PAIRS = (("twitter:title", "og:title"), ("twitter:description", "og:description"),
+              ("twitter:image", "og:image"), ("twitter:image:alt", "og:image:alt"))
+CSS_URL = re.compile(r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s]*))\s*\)""", re.IGNORECASE)
+CSS_IMPORT = re.compile(r"""@import\s+(?:url\(\s*)?["']?([^"')\s;]+)""", re.IGNORECASE)
+# Query values that deep links pass to the page scripts. Other keys are not checked.
+QUERY_KEYS = {
+    "topic": "index.html .project-card data-category",
+    "shortlist": "index.html .project-card data-id",
+    "route": "assets/frame-simulator-model.js route id",
+    "first": "assets/microscopy-runs.js run id",
+    "second": "assets/microscopy-runs.js run id",
+}
+TEMPLATE_SOURCE = "cv.html"
+TEMPLATE_EXEMPT = {"index.html"}
 
 
 def srcset_urls(value):
@@ -57,10 +74,16 @@ class Page(HTMLParser):
         self.in_json_ld = False
         self.ids = []
         self.project_cards = []
+        self.card_categories = set()
         self.labelled_by = set()
         self.case_stack = []
         self.case_headings = []
         self.heading = None
+        self.meta_values = {}
+        self.case_nav = {}
+        self.dependencies = []
+        self.styles = []
+        self.in_style = False
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -71,6 +94,8 @@ class Page(HTMLParser):
         self.labelled_by.update((attrs.get("aria-labelledby") or "").split())
         if "project-card" in (attrs.get("class") or "").split():
             self.project_cards.append((line, attrs.get("data-id")))
+            if attrs.get("data-category"):
+                self.card_categories.add(attrs["data-category"])
         self.track_case_headings(tag, attrs, line)
         if tag == "a" and attrs.get("name"):
             self.fragments.add(attrs["name"])
@@ -87,6 +112,20 @@ class Page(HTMLParser):
         rels = (attrs.get("rel") or "").lower().split() if tag == "link" else []
         if attrs.get("href"):
             self.links.update(rels)
+        # Files the browser fetches on its own; these must all come from this site.
+        if tag == "script" and attrs.get("src"):
+            self.dependencies.append((line, "script src", attrs["src"]))
+        if attrs.get("href") and DEPENDENCY_RELS & set(rels):
+            self.dependencies.append((line, f"link rel={attrs.get('rel')}", attrs["href"]))
+        if tag == "style":
+            self.in_style = True
+            self.styles.append((line, ""))
+        if attrs.get("style"):
+            self.styles.append((line, attrs["style"]))
+        if tag == "a" and attrs.get("href"):
+            for direction in ("previous", "next"):
+                if f"case-navigation-{direction}" in (attrs.get("class") or "").split():
+                    self.case_nav.setdefault(direction, []).append((line, attrs["href"]))
         if "canonical" in rels:
             self.canonicals.append(attrs.get("href"))
         if tag == "script" and (attrs.get("type") or "").strip().lower() == "application/ld+json":
@@ -110,6 +149,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_json_ld = False
+        if tag == "style":
+            self.in_style = False
         if tag == "h2":
             self.heading = None
         if self.case_stack and tag == self.case_stack[-1][0]:
@@ -120,6 +161,9 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_json_ld:
             self.json_ld[-1]["text"] += data
+        if self.in_style:
+            line, text = self.styles[-1]
+            self.styles[-1] = (line, text + data)
 
     def read_metadata(self, attrs, line):
         name = (attrs.get("name") or "").lower()
@@ -127,6 +171,9 @@ class Page(HTMLParser):
         value = (attrs.get("content") or "").strip()
         if value:
             self.meta.update(key for key in (name, prop) if key)
+            for key in (name, prop):
+                if key:
+                    self.meta_values.setdefault(key, (line, value))
         if name == "robots" and "noindex" in re.split(r"[,\s]+", value.lower()):
             self.indexable = False
         if prop == "og:url":
@@ -298,7 +345,7 @@ def search_entries(root, issues):
     return entries
 
 
-def check_search(root, files, pages, cases, canonical_urls, issues, warnings):
+def check_search(root, files, pages, cases, canonical_urls, valid_queries, issues, warnings):
     # site-search.js resolves its paths against the site root.
     checked = 0
     covered = set()
@@ -312,13 +359,9 @@ def check_search(root, files, pages, cases, canonical_urls, issues, warnings):
         if target is None:
             continue
         checked += 1
-        path, fragment = target
-        covered.add(page_url(path))
-        if path not in files:
-            issues.append(f"{where}: search entry {reference!r} refers to missing {path}")
-        elif fragment and path in pages and fragment not in pages[path].fragments:
-            if path != "model-debugging.html" or fragment not in cases:
-                issues.append(f"{where}: search entry {reference!r} has no matching anchor")
+        check_query(where, f"{SITE}/", reference, valid_queries, issues)
+        covered.add(page_url(target[0]))
+        check_target(where, "search entry", reference, target, files, pages, cases, issues)
     for url in sorted(canonical_urls - covered):
         warnings.append(f"assets/site-search.js: no search entry for sitemap URL {url}")
     return checked
@@ -452,6 +495,211 @@ def check_review_dates(root, files, warnings, today=None):
                     warnings.append(f"past review date: {path}:{number} {match.group(2)}")
 
 
+def js_ids(root, path, pattern):
+    try:
+        text = (root / path).read_text(encoding="utf-8-sig")
+    except OSError:
+        return set()
+    return set(re.findall(pattern, text, re.MULTILINE))
+
+
+def case_data_urls(root):
+    # model-debugging.js renders these links from the case data, so the HTML
+    # parser never sees them. They resolve against model-debugging.html.
+    try:
+        text = (root / "assets/debugging-cases.js").read_text(encoding="utf-8-sig")
+    except OSError:
+        return []
+    return [
+        (text.count("\n", 0, match.start()) + 1, match.group(2))
+        for match in re.finditer(r"""\burl:\s*(['"])(.*?)\1""", text)
+    ]
+
+
+def check_target(where, label, reference, target, files, pages, cases, issues):
+    path, fragment = target
+    if path not in files:
+        issues.append(f"{where}: {label} {reference!r} refers to missing {path}")
+    elif fragment and path in pages and fragment not in pages[path].fragments:
+        if path != "model-debugging.html" or fragment not in cases:
+            issues.append(f"{where}: {label} {reference!r} has no matching anchor")
+
+
+def query_values(root, pages):
+    # The values each deep-link key accepts, read from the data the page scripts use.
+    home = pages.get("index.html")
+    runs = js_ids(root, "assets/microscopy-runs.js", r"""^\s*id:\s*['"]([^'"]+)['"],""")
+    return {
+        "topic": home.card_categories if home else set(),
+        "shortlist": {card for _, card in home.project_cards if card} if home else set(),
+        "route": js_ids(root, "assets/frame-simulator-model.js", r"""^\s*id:\s*['"]([^'"]+)['"],"""),
+        "first": runs,
+        "second": runs,
+    }
+
+
+def check_query(where, base, reference, valid, issues):
+    try:
+        if local_target(base, reference) is None:
+            return
+    except ValueError:
+        return
+    for key, value in parse_qsl(urlsplit(urljoin(base, reference)).query, keep_blank_values=True):
+        if key not in valid:
+            continue
+        values = [part.strip() for part in value.split(",")] if key == "shortlist" else [value]
+        for item in values:
+            if item not in valid[key]:
+                issues.append(f"{where}: {reference!r} has {key}={item!r}; no such {QUERY_KEYS[key]}")
+
+
+def check_meta_pairs(source, page, blocks, issues):
+    for twitter, open_graph in META_PAIRS:
+        if twitter in page.meta_values and open_graph in page.meta_values:
+            line, value = page.meta_values[twitter]
+            if value != page.meta_values[open_graph][1]:
+                issues.append(f"{source}:{line}: {twitter} {value!r} differs from {open_graph} "
+                              f"{page.meta_values[open_graph][1]!r}")
+    image = page.meta_values.get("og:image", (None, None))[1]
+    for block in blocks:
+        if not isinstance(block, dict):
+            continue
+        if "url" in block and block["url"] != page_url(source):
+            issues.append(f"{source}: JSON-LD url {block['url']!r} differs from canonical {page_url(source)!r}")
+        ld_image = block.get("image")
+        if isinstance(ld_image, list):
+            ld_image = ld_image[0] if ld_image else None
+        if isinstance(ld_image, dict):
+            ld_image = ld_image.get("url")
+        if ld_image is not None and image is not None and ld_image != image:
+            issues.append(f"{source}: JSON-LD image {ld_image!r} differs from og:image {image!r}")
+
+
+def external(base, reference):
+    # True for a URL on another host. data: and other non-network schemes are fine.
+    parts = urlsplit(urljoin(base, reference.strip()))
+    return parts.scheme in ("http", "https") and parts.hostname != HOST
+
+
+def check_css(where, base, text, files, issues, first_line=None):
+    # Fonts and images in stylesheets: local ones must exist, none may be external.
+    imports = []
+    for match in CSS_IMPORT.finditer(text):
+        imports.append(match.span())
+        if external(base, match.group(1)):
+            line = f"{where}:{(first_line or 1) + text.count(chr(10), 0, match.start())}"
+            issues.append(f"{line}: @import {match.group(1)!r} loads from another host")
+    for match in CSS_URL.finditer(text):
+        if any(start <= match.start() < end for start, end in imports):
+            continue
+        reference = next(group for group in match.groups() if group is not None).strip()
+        line = f"{where}:{(first_line or 1) + text.count(chr(10), 0, match.start())}"
+        if not reference or reference.startswith(("#", "data:")):
+            continue
+        if external(base, reference):
+            issues.append(f"{line}: url({reference}) loads from another host")
+            continue
+        try:
+            target = local_target(base, reference)
+        except ValueError:
+            issues.append(f"{line}: invalid url({reference})")
+            continue
+        if target and target[0] not in files:
+            issues.append(f"{line}: url({reference}) refers to missing {target[0]}")
+
+
+def check_dependencies(root, files, pages, issues):
+    for source, page in pages.items():
+        for line, kind, reference in page.dependencies:
+            if external(page_url(source), reference):
+                issues.append(f"{source}:{line}: {kind} {reference!r} loads from another host")
+        for line, text in page.styles:
+            check_css(source, page_url(source), text, files, issues, first_line=line)
+    for path in sorted(files):
+        if path.lower().endswith(".css"):
+            try:
+                text = (root / path).read_text(encoding="utf-8-sig")
+            except (OSError, UnicodeError) as error:
+                issues.append(f"{path}: {error}")
+                continue
+            check_css(path, page_url(path), text, files, issues)
+
+
+def check_case_ring(pages, issues):
+    # Previous and Next links on case pages must pair up: A -> B and B <- A.
+    def links(source, direction):
+        found = []
+        for line, reference in pages[source].case_nav.get(direction, []):
+            try:
+                target = local_target(page_url(source), reference)
+            except ValueError:
+                continue
+            if target:
+                found.append((line, target[0]))
+        return found
+
+    opposite = {"next": "previous", "previous": "next"}
+    for source in sorted(pages):
+        for direction in ("next", "previous"):
+            for line, target in links(source, direction):
+                if target not in pages:
+                    continue
+                back = [path for _, path in links(target, opposite[direction])]
+                if back != [source]:
+                    issues.append(
+                        f"{source}:{line}: {direction} case study is {target}, but {target}'s "
+                        f"{opposite[direction]} link is {', '.join(back) or 'missing'}"
+                    )
+
+
+def template_block(text, pattern):
+    match = re.search(pattern, text, re.DOTALL)
+    if not match:
+        return None
+    block = re.sub(r'\s+aria-current="[^"]*"', "", match.group(0))
+    return re.sub(r"\s+", " ", block).strip()
+
+
+TEMPLATE_PARTS = (
+    ("masthead <header>", r'<header class="masthead">.*?</header>'),
+    ('<footer class="site-footer">', r'<footer class="site-footer"[^>]*>.*?</footer>'),
+)
+
+
+def check_templates(root, pages, issues):
+    # The masthead and footer are copied by hand into every page; they must match cv.html.
+    texts = {}
+    for path in pages:
+        try:
+            texts[path] = (root / path).read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError):
+            pass
+    if TEMPLATE_SOURCE not in texts:
+        issues.append(f"{TEMPLATE_SOURCE}: missing, so headers and footers were not compared")
+        return
+    for label, pattern in TEMPLATE_PARTS:
+        expected = template_block(texts[TEMPLATE_SOURCE], pattern)
+        if expected is None:
+            issues.append(f"{TEMPLATE_SOURCE}: no {label} to compare other pages with")
+            continue
+        differing = []
+        for path in sorted(texts):
+            if path in TEMPLATE_EXEMPT or path == TEMPLATE_SOURCE:
+                continue
+            block = template_block(texts[path], pattern)
+            if block is not None and path == "404.html":
+                # The 404 page is served at any depth, so its links start at the root.
+                relative = [href for href in re.findall(r'href="([^"]*)"', block)
+                            if not href.startswith(("/", "#")) and not urlsplit(href).scheme]
+                if relative:
+                    issues.append(f"404.html: {label} has links that are not root-relative: {', '.join(relative)}")
+                block = re.sub(r'href="/(?!/)', 'href="', block).replace('href=""', 'href="index.html"')
+            if block != expected:
+                differing.append(path if block is not None else f"{path} (missing)")
+        if differing:
+            issues.append(f"{label} differs from {TEMPLATE_SOURCE} on: {', '.join(differing)}")
+
+
 def check_site(root, update_versions=False):
     # Compare URL paths with repository names exactly, even on Windows, to catch
     # case mismatches before GitHub Pages serves the files.
@@ -479,11 +727,13 @@ def check_site(root, update_versions=False):
     checked = 0
     cases = debug_fragments(root)
     json_ld = {}
+    valid_queries = query_values(root, pages)
     for source, page in pages.items():
         canonical = page_url(source)
         check_head(source, page, issues)
         check_ids(source, page, issues)
         json_ld[source] = parse_json_ld(source, page, issues)
+        check_meta_pairs(source, page, json_ld[source], issues)
         if page.indexable:
             canonical_urls.add(canonical)
             if page.canonicals != [canonical]:
@@ -506,24 +756,37 @@ def check_site(root, update_versions=False):
             if target is None:
                 continue
             checked += 1
-            path, fragment = target
-            if path not in files:
-                issues.append(f"{where}: {attribute} {reference!r} refers to missing {path}")
-            elif fragment and path in pages and fragment not in pages[path].fragments:
-                if path != "model-debugging.html" or fragment not in cases:
-                    issues.append(f"{where}: {attribute} {reference!r} has no matching anchor")
+            if attribute == "href":
+                check_query(where, canonical, reference, valid_queries, issues)
+            check_target(where, attribute, reference, target, files, pages, cases, issues)
+            path = target[0]
             if attribute == "og:image" and path in files:
                 found_previews[(line, reference)] = path
         for preview in page.previews:
             path = found_previews.get((preview["line"], preview["url"]))
             check_preview(root, source, preview, path, issues)
 
+    for line, reference in case_data_urls(root):
+        where = f"assets/debugging-cases.js:{line}"
+        try:
+            target = local_target(f"{SITE}/model-debugging.html", reference)
+        except ValueError:
+            issues.append(f"{where}: invalid url {reference!r}")
+            continue
+        if target is not None:
+            checked += 1
+            check_target(where, "url", reference, target, files, pages, cases, issues)
+            check_query(where, f"{SITE}/model-debugging.html", reference, valid_queries, issues)
+    check_dependencies(root, files, pages, issues)
+    check_case_ring(pages, issues)
+    check_templates(root, pages, issues)
+
     lastmods = check_sitemap(root, canonical_urls, issues)
     check_asset_versions(root, pages, issues, update_versions)
     warnings = []
     for source, blocks in json_ld.items():
         check_dates(source, blocks, lastmods, warnings)
-    searched = check_search(root, files, pages, cases, canonical_urls, issues, warnings)
+    searched = check_search(root, files, pages, cases, canonical_urls, valid_queries, issues, warnings)
     check_review_dates(root, files, warnings)
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
