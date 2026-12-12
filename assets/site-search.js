@@ -76,6 +76,10 @@
       .replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   }
 
+  // Short terms match the start of a word, so "ai" does not hit "trained".
+  const matchTerm = (entry, term) =>
+    term.length >= 4 ? entry.text.includes(term) : entry.words.some(word => word.startsWith(term));
+
   const entries = directory.map(([title, kind, path, keywords]) => {
     const url = new URL(path, root);
     const link = document.createElement("a");
@@ -85,13 +89,14 @@
     const samePage = url.pathname === location.pathname ||
       (path.startsWith("index.html#") && location.pathname === root.pathname);
     link.href = samePage && url.hash ? url.hash : url.href;
-    return { link, title: normalise(title), text: normalise([title, kind, keywords].join(" ")) };
+    const text = normalise([title, kind, keywords].join(" "));
+    return { link, title: normalise(title), text, words: text.split(" ") };
   });
 
   function search() {
     const query = normalise(input.value).replace(/\bml\b/g, "machine learning");
     const terms = query.split(" ");
-    const matches = entries.filter(entry => terms.every(term => entry.text.includes(term)));
+    const matches = entries.filter(entry => terms.every(term => matchTerm(entry, term)));
     if (query) {
       function rank(entry) {
         if (entry.title.startsWith(query)) return 0;
@@ -115,8 +120,15 @@
   trigger.addEventListener("click", openSearch);
   input.addEventListener("input", search);
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  // Close on the backdrop only when the press also started there, so a text
+  // selection dragged out of the input does not close the dialog.
+  let pressedBackdrop = false;
+  dialog.addEventListener("pointerdown", event => {
+    pressedBackdrop = event.target === dialog;
+  });
   dialog.addEventListener("click", event => {
-    if (event.target === dialog || event.target.closest("a")) dialog.close();
+    if ((event.target === dialog && pressedBackdrop) || event.target.closest("a")) dialog.close();
+    pressedBackdrop = false;
   });
   document.addEventListener("keydown", event => {
     if (event.isComposing || event.defaultPrevented) return;

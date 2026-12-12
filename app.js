@@ -48,7 +48,11 @@ if (sectionNav) {
 const projectTools = document.querySelector(".project-tools");
 
 if (projectTools) {
-  const clean = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const clean = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+    .replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  // Short terms match the start of a word, so "ai" does not hit "trained".
+  const matchTerm = (project, term) =>
+    term.length >= 4 ? project.text.includes(term) : project.words.some(word => word.startsWith(term));
   const projects = [...document.querySelectorAll(".project-card")].map(card => {
     const demo = card.querySelector("a[data-demo]");
     const details = [...card.querySelectorAll(".project-topic, .project-summary h3, .project-summary > p, .project-stack li")]
@@ -56,12 +60,14 @@ if (projectTools) {
     if (demo) details.push("interactive demo", demo.textContent.trim());
     if (card.dataset.category === "ML") details.push("machine learning");
     if (card.dataset.category === "Vision") details.push("computer vision");
+    const text = clean(details.join(" "));
     return {
       card,
       category: card.dataset.category,
       hasCaseStudy: card.querySelector("a[data-case-study]") !== null,
       hasDemo: demo !== null,
-      text: clean(details.join(" "))
+      text,
+      words: text.split(" ")
     };
   });
   const categories = new Set(projects.map(project => project.category));
@@ -83,14 +89,14 @@ if (projectTools) {
   }
 
   function updateProjects() {
-    const terms = clean(search.value).match(/\S+/g) ?? [];
+    const terms = clean(search.value).replace(/\bml\b/g, "machine learning").match(/\S+/g) ?? [];
     const counts = new Map();
     let count = 0;
 
     for (const project of projects) {
       const eligible = (!caseStudy.checked || project.hasCaseStudy) &&
         (!demo.checked || project.hasDemo) &&
-        terms.every(term => project.text.includes(term));
+        terms.every(term => matchTerm(project, term));
       if (eligible) {
         counts.set(project.category, (counts.get(project.category) ?? 0) + 1);
         counts.set("", (counts.get("") ?? 0) + 1);
