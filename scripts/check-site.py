@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the portfolio's HTML links and publishing metadata without network access."""
 
+import json
 import os
 import re
 import struct
@@ -14,6 +15,11 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 SITE = "https://rafallex.github.io"
 HOST = urlsplit(SITE).hostname
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+# Every page except 404.html needs these for search results and link previews.
+REQUIRED_META = ("description", "og:title", "og:description", "og:image", "og:url", "og:type",
+                 "twitter:card", "twitter:image")
+REQUIRED_LINKS = ("canonical", "icon", "apple-touch-icon", "manifest")
+HEAD_EXEMPT = {"404.html"}
 
 
 def srcset_urls(value):
@@ -37,6 +43,10 @@ class Page(HTMLParser):
         self.open_graph_url = None
         self.previews = []
         self.assets = []
+        self.meta = set()
+        self.links = set()
+        self.json_ld = []
+        self.in_json_ld = False
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -55,15 +65,31 @@ class Page(HTMLParser):
         if tag == "link" and "stylesheet" in (attrs.get("rel") or "").lower().split() and attrs.get("href"):
             self.assets.append((line, attrs["href"]))
 
-        if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+        rels = (attrs.get("rel") or "").lower().split() if tag == "link" else []
+        if attrs.get("href"):
+            self.links.update(rels)
+        if "canonical" in rels:
             self.canonicals.append(attrs.get("href"))
+        if tag == "script" and (attrs.get("type") or "").strip().lower() == "application/ld+json":
+            self.in_json_ld = True
+            self.json_ld.append({"line": line, "text": ""})
         if tag == "meta":
             self.read_metadata(attrs, line)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_json_ld = False
+
+    def handle_data(self, data):
+        if self.in_json_ld:
+            self.json_ld[-1]["text"] += data
 
     def read_metadata(self, attrs, line):
         name = (attrs.get("name") or "").lower()
         prop = (attrs.get("property") or "").lower()
         value = (attrs.get("content") or "").strip()
+        if value:
+            self.meta.update(key for key in (name, prop) if key)
         if name == "robots" and "noindex" in re.split(r"[,\s]+", value.lower()):
             self.indexable = False
         if prop == "og:url":
@@ -213,11 +239,12 @@ def check_sitemap(root, canonical_urls, issues):
         sitemap = ET.parse(root / "sitemap.xml").getroot()
     except (OSError, ET.ParseError) as error:
         issues.append(f"sitemap.xml: {error}")
-        return
+        return {}
     if sitemap.tag != f"{SITEMAP_NS}urlset":
         issues.append("sitemap.xml: expected a sitemap urlset")
-        return
+        return {}
     seen = set()
+    lastmods = {}
     for entry in sitemap.findall(f"{SITEMAP_NS}url"):
         url = entry.findtext(f"{SITEMAP_NS}loc", "").strip()
         if not url:
@@ -226,10 +253,43 @@ def check_sitemap(root, canonical_urls, issues):
         if url in seen:
             issues.append(f"sitemap.xml: duplicate URL {url}")
         seen.add(url)
+        lastmods[url] = entry.findtext(f"{SITEMAP_NS}lastmod", "").strip()
     for url in sorted(canonical_urls - seen):
         issues.append(f"sitemap.xml: missing {url}")
     for url in sorted(seen - canonical_urls):
         issues.append(f"sitemap.xml: no indexable page for {url}")
+    return lastmods
+
+
+def check_head(source, page, issues):
+    if source in HEAD_EXEMPT:
+        return
+    for key in REQUIRED_META:
+        if key not in page.meta:
+            issues.append(f"{source}: missing {key} meta tag")
+    for rel in REQUIRED_LINKS:
+        if rel not in page.links:
+            issues.append(f"{source}: missing {rel} link")
+    if len(page.json_ld) != 1:
+        issues.append(f"{source}: expected exactly one application/ld+json block, found {len(page.json_ld)}")
+
+
+def parse_json_ld(source, page, issues):
+    parsed = []
+    for block in page.json_ld:
+        try:
+            parsed.append(json.loads(block["text"]))
+        except ValueError as error:
+            issues.append(f"{source}:{block['line']}: JSON-LD does not parse: {error}")
+    return parsed
+
+
+def check_dates(source, blocks, lastmods, warnings):
+    lastmod = lastmods.get(page_url(source))
+    for data in blocks:
+        modified = data.get("dateModified") if isinstance(data, dict) else None
+        if modified and lastmod and modified != lastmod:
+            warnings.append(f"{source}: JSON-LD dateModified {modified} differs from sitemap lastmod {lastmod}")
 
 
 def check_site(root):
@@ -258,8 +318,11 @@ def check_site(root):
     canonical_urls = set()
     checked = 0
     cases = debug_fragments(root)
+    json_ld = {}
     for source, page in pages.items():
         canonical = page_url(source)
+        check_head(source, page, issues)
+        json_ld[source] = parse_json_ld(source, page, issues)
         if page.indexable:
             canonical_urls.add(canonical)
             if page.canonicals != [canonical]:
@@ -294,9 +357,11 @@ def check_site(root):
             path = found_previews.get((preview["line"], preview["url"]))
             check_preview(root, source, preview, path, issues)
 
-    check_sitemap(root, canonical_urls, issues)
+    lastmods = check_sitemap(root, canonical_urls, issues)
     check_asset_versions(pages, issues)
     warnings = []
+    for source, blocks in json_ld.items():
+        check_dates(source, blocks, lastmods, warnings)
     searched = check_search(root, files, pages, cases, canonical_urls, issues, warnings)
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
