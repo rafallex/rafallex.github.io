@@ -34,7 +34,7 @@ It warns, without failing, when a JSON-LD `dateModified` differs from the sitema
 
 - Bump the `?v=` on every page that loads a CSS or JS file you changed.
 - Update the page's `lastmod` in `sitemap.xml` and `dateModified` in its JSON-LD.
-- If the title changes, regenerate its share image in `assets/og/`.
+- If the title or deck changes, run `python scripts/render-og.py` and bump the `?v=` on that page's `og:image`, `twitter:image` and JSON-LD `image` so LinkedIn and other sites fetch the new card.
 - Run the check.
 
 ## Dated text
@@ -55,4 +55,5 @@ The check lists every marker whose date has passed. Known dates:
 ## Figures
 
 - `scripts/render-project-figures.py` rebuilds the project charts with matplotlib and Pillow.
+- `scripts/render-og.py` redraws the share cards in `assets/og/` from each page's title and deck with Pillow and the site font. Re-running it gives identical files.
 - `scripts/train-digit-demo.py` retrains the digit demo weights with CPU PyTorch and torchvision.
