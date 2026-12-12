@@ -4,6 +4,15 @@
   border-bottom: 1px solid var(--line);
 }
 
+.digit-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 #digit-help, #digit-fallback {
   margin-top: .65rem;
   color: var(--muted);

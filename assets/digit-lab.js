@@ -7,6 +7,7 @@
   const input = document.getElementById("digit-input");
   const thumbnail = input.getContext("2d", { willReadFrequently: true });
   const prediction = document.getElementById("digit-prediction");
+  const announcement = document.getElementById("digit-announcement");
   const undo = document.getElementById("digit-undo");
   const clear = document.getElementById("digit-clear");
   const example = document.getElementById("digit-example");
@@ -42,6 +43,9 @@
   let showingExample = false;
   let pointer = null;
   let frame = 0;
+  let announced = "";
+  // Button that should hand focus to "Next example" if render() disables it.
+  let focusSource = null;
   const strokes = [];
   ink.lineWidth = 28;
   ink.lineCap = ink.lineJoin = "round";
@@ -113,6 +117,11 @@
     const result = pixels && classifyDigit(pixels);
     const label = result ? `Prediction: ${result.prediction}` : "Prediction: –";
     if (prediction.value !== label) prediction.value = label;
+    // Announce only settled predictions, not every frame of a stroke.
+    if (pointer === null && label !== announced) {
+      announced = label;
+      announcement.textContent = label;
+    }
     showMaps(result?.maps);
     rows.forEach(({ row, bar, score }, index) => {
       const percent = result ? result.scores[index] * 100 : 0;
@@ -123,6 +132,8 @@
     clear.disabled = strokes.length === 0;
     cover.disabled = strokes.length === 0;
     undo.disabled = showingExample || strokes.length === 0;
+    if (focusSource?.disabled) example.focus();
+    focusSource = null;
   }
 
   function formatScore(percent) {
@@ -164,21 +175,25 @@
   });
   pad.addEventListener("pointerup", event => {
     if (event.pointerId !== pointer) return;
-    addPoint(event, false);
     pointer = null;
+    addPoint(event, false);
   });
   function endStroke(event) {
-    if (event.pointerId === pointer) pointer = null;
+    if (event.pointerId !== pointer) return;
+    pointer = null;
+    update();
   }
   pad.addEventListener("pointercancel", endStroke);
   pad.addEventListener("lostpointercapture", endStroke);
   undo.addEventListener("click", () => {
+    focusSource = document.activeElement === undo ? undo : null;
     pointer = null;
     strokes.pop();
     if (!strokes.length) cover.value = "0";
     update();
   });
   clear.addEventListener("click", () => {
+    focusSource = document.activeElement === clear ? clear : null;
     pointer = null;
     showingExample = false;
     strokes.length = 0;
