@@ -86,16 +86,17 @@
       <div class="frame case-grid">
         <article class="case-article">
           <h2 id="system">How the system fits together <a class="heading-anchor" href="#system" aria-label="Link to section: How the system fits together">#</a></h2>
-          <p>I fine-tuned the ViT-Base classifier and built the FastAPI service for this Uppsala University group project. My team built the conversation logic and robot integration together.</p>
+          <p>I fine-tuned the ViT-Base classifier (<code>vit_base_patch16_224</code> from timm, pretrained on ImageNet) and built the FastAPI service for this Uppsala University group project. My team built the conversation logic and robot integration together.</p>
           <ol class="case-flow">
-            <li><strong>Capture.</strong> A background worker reads webcam frames and crops the largest detected face.</li>
+            <li><strong>Capture.</strong> A background worker reads webcam frames, detects the largest face with a Haar cascade and crops it.</li>
             <li><strong>Classify.</strong> ViT-Base predicts one of four labels. FastAPI exposes the latest label and confidence through <code>GET /mood</code>.</li>
             <li><strong>Respond.</strong> The dialogue controller reads the prediction each turn and asks Gemini for a reply and a gesture. A missing face or a failed API call triggers the neutral response style.</li>
           </ol>
           <h2 id="evaluation">What the evaluation showed <a class="heading-anchor" href="#evaluation" aria-label="Link to section: What the evaluation showed">#</a></h2>
           <p>I trained the classification head for five epochs with the backbone frozen, then fine-tuned the full model for ten more. An earlier run that fine-tuned the whole network from the first epoch, for five epochs, reached 0.76 test accuracy. The two-phase schedule reached 0.96. The earlier run also trained for fewer epochs, so this is not a controlled comparison.</p>
           <p>Sad had the lowest recall. The model identified 134 of the 162 images labelled sad (82.7%). Of the 28 it missed, it classified 11 as happy, 9 as neutral and 8 as angry.</p>
-          <p>The scores measure agreement with four annotated facial-expression classes in RAF-DB. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
+          <p>The model used four of RAF-DB’s seven expression labels: angry, happy, neutral and sad. Surprise, disgust and fear were dropped because their labels were noisier. The scores are for this four-class task and are not comparable with seven-class RAF-DB results.</p>
+          <p>The scores measure agreement with these annotated labels. Evaluating a student’s emotional state or the tutor’s effect on learning would require a separate study.</p>
         </article>
         <aside class="case-aside" aria-label="Project resources">
           <h2 id="materials">Explore the project <a class="heading-anchor" href="#materials" aria-label="Link to section: Explore the project">#</a></h2>
