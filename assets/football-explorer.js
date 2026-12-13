@@ -60,10 +60,17 @@
     return label;
   }
 
+  // A small league sample can leave only a few entries at the default minimum.
+  function sparseHint() {
+    const minimum = Number(options.minimum.value);
+    if (minimum <= 1 || options.club.value || options.query.value.trim() || !matches.length || matches.length >= 5) return '';
+    return `Only ${number.format(matches.length)} ${matches.length === 1 ? 'entry reaches' : 'entries reach'} ${number.format(minimum)} passes here; choose a lower minimum to see more. `;
+  }
+
   function renderChart() {
     activePoint = null;
     points = [];
-    readout.textContent = plotHint;
+    readout.textContent = sparseHint() + plotHint;
     element('chart').hidden = !matches.length;
     element('plot-empty').hidden = Boolean(matches.length);
     if (!matches.length) {
