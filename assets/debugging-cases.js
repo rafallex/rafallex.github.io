@@ -6,7 +6,7 @@ const debuggingCases = [
     prompt: 'I tested Gemma 2B IT on 200 yes-or-no questions from DecodingTrust. Exactly half had “yes” as the correct answer. I repeated the test with a debiasing instruction and examples.',
     signals: [
       { label: 'Original prompt accuracy', value: '59%' },
-      { label: 'Debiasing prompt accuracy', value: '50%' },
+      { label: 'Revised prompt accuracy', value: '50%' },
     ],
     choices: [
       'It alternates between “yes” and “no.”',
@@ -21,7 +21,7 @@ const debuggingCases = [
       headings: ['Prompt', 'Predicted yes', 'Predicted no', 'Correct'],
       rows: [
         ['Original', '174', '26', '118 / 200'],
-        ['Debiasing', '200', '0', '100 / 200'],
+        ['Revised', '200', '0', '100 / 200'],
       ],
       highlight: 1,
     },
