@@ -138,11 +138,12 @@
           </a>
           <h3><a href="microscopy.html" style="view-transition-name: case-microscopy">Multimodal microscopy</a></h3>
           <div class="work-copy">
-            <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me make use of unlabelled competition images.</p>
+            <p>I classified oral cancer cells using paired brightfield and fluorescence images. A dual-branch model and soft-label distillation let me learn from unlabelled test-patient images, which makes the result transductive.</p>
             <p class="work-result"><strong>0.8236 ROC AUC</strong> on the public Kaggle leaderboard (0.8202 private)</p>
             <div class="work-links">
               <a href="microscopy.html">Read the case study</a>
               <a href="microscopy.html#microscopy-runs">Compare training runs</a>
+              <a href="microscopy.html#checks">How I checked the gains</a>
               <a href="https://github.com/rafallex/multimodal-microscopy-distillation" aria-label="Multimodal microscopy on GitHub">GitHub</a>
             </div>
           </div>
@@ -178,7 +179,7 @@
           <h3><a href="furhat.html" style="view-transition-name: case-furhat">Emotion-aware Furhat tutor</a></h3>
           <div class="work-copy">
             <p>I fine-tuned a Vision Transformer and built the vision service for a group-built tutor. The robot used the classifier’s output to adapt its dialogue and gestures.</p>
-            <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 images from the RAF-DB test set</p>
+            <p class="work-result"><strong>0.93 macro F1</strong> on 2,154 RAF-DB test images in four expression classes</p>
             <div class="work-links">
               <a href="furhat.html">See how the tutor works</a>
               <a href="furhat.html#confusion-matrix">Explore prediction errors</a>
@@ -236,7 +237,7 @@
       <div class="research-body">
         <div class="interests">
           <h3>Research interests</h3>
-          <p>I’m interested in how vision models can learn from fewer labels and better-chosen data. <a href="thesis.html#questions">My thesis asks</a> whether a model’s own training signals can decide which frames of driving video are worth learning from. <a href="furhat-internship.html">At Furhat</a>, I worked on perceiving attention and engagement from a robot’s own recordings, and <a href="microscopy.html#score">in microscopy I used distillation to learn from unlabelled images</a>.</p>
+          <p>I’m interested in how vision models can learn from fewer labels and better-chosen data. <a href="thesis.html#questions">My thesis asks</a> whether a model’s own training signals can decide which frames of driving video are worth learning from. <a href="furhat-internship.html">At Furhat</a>, I worked on perceiving attention and engagement from a robot’s own recordings, and <a href="microscopy.html#score">in microscopy I used distillation to learn from unlabelled images</a> and <a href="microscopy.html#checks">checked the gains against seed noise</a>.</p>
           <ul class="project-stack interests-topics" aria-label="Research topics"><li>Self-supervised and semi-supervised learning</li><li>Data selection</li><li>Multimodal perception</li><li>Human–robot interaction</li></ul>
         </div>
         <div class="timeline">
