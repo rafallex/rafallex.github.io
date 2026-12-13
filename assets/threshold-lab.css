@@ -143,6 +143,16 @@
   color: var(--muted);
 }
 
+.threshold-note {
+  margin-top: .25rem;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+
+.threshold-note:empty {
+  display: none;
+}
+
 .threshold-chart {
   position: relative;
   margin: .75rem .5rem 0;

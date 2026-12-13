@@ -19,6 +19,7 @@
   const share = byId("threshold-link");
   const status = byId("threshold-status");
   const count = new Intl.NumberFormat("en-GB");
+  const histogramLabel = byId("rice-histogram").getAttribute("aria-label");
   let sample, cutoffs, method, shareRequest = 0;
 
   function updateLighting() {
@@ -39,9 +40,18 @@
       : gradient.valueAsNumber ? "Rice on a background that brightens from left to right." : "Evenly lit grains of rice.";
     byId("gradient-value").textContent = gradient.value + "%";
     gradient.setAttribute("aria-valuetext", gradient.value + "%");
-    const scale = 64 / Math.max(...sample.histogram);
-    const steps = Array.from(sample.histogram, n => "V" + (64 - n * scale).toFixed(2) + "h1");
+    // Scale to the interior bins, so pixels clipped at 0 or 255 do not flatten the rest.
+    const bins = sample.histogram;
+    const peak = Math.max(...bins.subarray(1, 255)) || Math.max(...bins);
+    const scale = 64 / peak;
+    const steps = Array.from(bins, n => "V" + (64 - Math.min(64, n * scale)).toFixed(2) + "h1");
     lab.querySelector("#rice-histogram path").setAttribute("d", "M0 64" + steps.join("") + "V64Z");
+    const dark = bins[0] > peak, bright = bins[255] > peak;
+    const note = dark && bright ? "The darkest and brightest bins are cut off at full height."
+      : dark ? "The darkest bin is cut off at full height."
+      : bright ? "The brightest bin is cut off at full height." : "";
+    byId("histogram-note").textContent = note;
+    byId("rice-histogram").setAttribute("aria-label", note ? histogramLabel + " " + note : histogramLabel);
     updateMask();
   }
 
@@ -53,7 +63,8 @@
     const t = cutoff.valueAsNumber;
     buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.method === method));
     byId("cutoff-value").textContent = (method === "manual" ? "Manual · " : "") + t;
-    lab.style.setProperty("--cutoff", (t / 255 * 100) + "%");
+    // Bin t spans [t, t + 1] in the histogram, and only values above t are foreground.
+    lab.style.setProperty("--cutoff", ((t + 1) / 256 * 100) + "%");
     lab.classList.toggle("show-errors", errors.checked);
 
     const data = result.data;
