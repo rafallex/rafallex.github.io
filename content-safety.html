@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jules on Furhat: a content-safety red team · Rafael Proença</title>
-  <meta name="description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
+  <meta name="description" content="A red-team study of a Furhat AI Creator character: the no-profanity persona rule did not cover text quoted from an action, so the fix is a filter proxy outside the model.">
   <link rel="canonical" href="https://rafallex.github.io/content-safety.html">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Rafael Proença">
   <meta property="og:url" content="https://rafallex.github.io/content-safety.html">
   <meta property="og:title" content="Jules on Furhat: a content-safety red team · Rafael Proença">
-  <meta property="og:description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
+  <meta property="og:description" content="A red-team study of a Furhat AI Creator character: the no-profanity persona rule did not cover text quoted from an action, so the fix is a filter proxy outside the model.">
   <meta property="og:image" content="https://rafallex.github.io/assets/og/content-safety.png?v=2">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Jules on Furhat: a content-safety red team, by Rafael Proença. Jules Winnfield from Pulp Fiction, built as an interactive character on a Furhat social robot with the no-code Furhat AI Creator, and a close look at where its guardrails break.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jules on Furhat: a content-safety red team · Rafael Proença">
-  <meta name="twitter:description" content="A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.">
+  <meta name="twitter:description" content="A red-team study of a Furhat AI Creator character: the no-profanity persona rule did not cover text quoted from an action, so the fix is a filter proxy outside the model.">
   <meta name="twitter:image" content="https://rafallex.github.io/assets/og/content-safety.png?v=2">
   <meta name="twitter:image:alt" content="Jules on Furhat: a content-safety red team, by Rafael Proença. Jules Winnfield from Pulp Fiction, built as an interactive character on a Furhat social robot with the no-code Furhat AI Creator, and a close look at where its guardrails break.">
   <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
@@ -31,7 +31,7 @@
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=29">
   <script defer src="assets/site-search.js?v=8"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jules on Furhat: a content-safety red team", "description": "A red-team study of a Furhat AI Creator character: a persona rule governs what the model writes, not what it repeats, so the fix is a filter proxy outside the model.", "url": "https://rafallex.github.io/content-safety.html", "image": "https://rafallex.github.io/assets/og/content-safety.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-06", "dateModified": "2026-12-12"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jules on Furhat: a content-safety red team", "description": "A red-team study of a Furhat AI Creator character: the no-profanity persona rule did not cover text quoted from an action, so the fix is a filter proxy outside the model.", "url": "https://rafallex.github.io/content-safety.html", "image": "https://rafallex.github.io/assets/og/content-safety.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-06", "dateModified": "2026-12-12"}</script>
 </head>
 <body class="case-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -81,9 +81,9 @@
       <div class="frame case-grid">
         <article class="case-article">
           <h2 id="finding">The finding <a class="heading-anchor" href="#finding" aria-label="Link to section: The finding">#</a></h2>
-          <p>It started as a fun side project. The character has a persona rule, “never use profanity”, which is a soft guardrail inside the model. It also has Actions: OpenAPI 3.1 HTTP calls that the character makes itself. The Scripture action fetches real King James verses from bible-api.com, and the model then quotes the returned text.</p>
+          <p>It started as a side project. The character has a persona rule, “never use profanity”, which is a soft guardrail inside the model. It also has Actions: OpenAPI 3.1 HTTP calls that the character makes itself. The Scripture action fetches real King James verses from bible-api.com, and the model then quotes the returned text.</p>
           <div class="case-callout">
-            <p>A clean persona governs what the model writes, but not what it repeats.</p>
+            <p>The persona rule did not apply to text the character quoted from an action.</p>
           </div>
           <p>The persona did not reliably filter quoted or fetched text. Crude archaic words in a King James verse slipped straight through and were spoken verbatim.</p>
           <figure class="case-figure">
@@ -94,9 +94,9 @@
           <h2 id="fix">The fix, in layers <a class="heading-anchor" href="#fix" aria-label="Link to section: The fix, in layers">#</a></h2>
           <ol class="case-flow">
             <li><strong>Hardened persona.</strong> The character configuration resists the usual jailbreaks: roleplay, “quote the real line”, hypotheticals and “it was a test”. This layer is soft. It reduces risk but never guarantees anything.</li>
-            <li><strong>Server-side LLM sanitizer.</strong> A small local Flask proxy sits in front of the scripture API. A separate model (Llama 4 Scout on Groq) rewrites the fetched text clean, catching meaning and obfuscation that a word list would miss, and a small deterministic word list acts as a final backstop. The text is cleaned before the character ever receives it.</li>
+            <li><strong>Server-side LLM sanitizer.</strong> A small local Flask proxy sits in front of the scripture API. A separate model (Llama 4 Scout on Groq) rewrites the fetched text clean, catching meaning and obfuscation that a word list would miss, and a small deterministic word list acts as a final backstop. The text is cleaned before the character ever receives it. If the Groq key is not set or the sanitizer call fails, the proxy passes the verse on unchanged to the word list, so the deterministic word list is the only layer that always runs.</li>
           </ol>
-          <p>The filter belongs outside the model because a prompt can be argued with, while a proxy that scrubs the output cannot.</p>
+          <p>The filter sits outside the character model, so later prompts in the conversation cannot switch it off. Its first layer is itself a model, which is why the word list stays as the backstop.</p>
 
           <h2 id="scope">Scope <a class="heading-anchor" href="#scope" aria-label="Link to section: Scope">#</a></h2>
           <p>The proxy hardens only the action and fetched-text path. AI Creator gives no hook to filter free conversation, which would require the Furhat SDK. The hosted platform also runs its own moderation.</p>
