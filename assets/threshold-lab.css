@@ -166,6 +166,14 @@
   color: var(--field-line);
 }
 
+.threshold-score {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
 .threshold-chart span {
   position: absolute;
   inset: 0 auto -.6rem var(--cutoff);

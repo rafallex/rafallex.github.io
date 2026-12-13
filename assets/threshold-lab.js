@@ -44,15 +44,28 @@
     const bins = sample.histogram;
     const peak = Math.max(...bins.subarray(1, 255)) || Math.max(...bins);
     const scale = 64 / peak;
-    const steps = Array.from(bins, n => "V" + (64 - Math.min(64, n * scale)).toFixed(2) + "h1");
-    lab.querySelector("#rice-histogram path").setAttribute("d", "M0 64" + steps.join("") + "V64Z");
+    const bars = Array.from(bins, n => "V" + (64 - Math.min(64, n * scale)).toFixed(2) + "h1");
+    lab.querySelector("#rice-histogram path").setAttribute("d", "M0 64" + bars.join("") + "V64Z");
+    // Otsu's score for cutoff t sits on the boundary at t + 1, like the cutoff marker.
+    const curve = cutoffs.score.map((s, t) => (t ? "L" : "M") + (t + 1) + " " + (64 - 64 * s).toFixed(2));
+    byId("otsu-score").setAttribute("d", curve.join(""));
     const dark = bins[0] > peak, bright = bins[255] > peak;
     const note = dark && bright ? "The darkest and brightest bins are cut off at full height."
       : dark ? "The darkest bin is cut off at full height."
       : bright ? "The brightest bin is cut off at full height." : "";
     byId("histogram-note").textContent = note;
     byId("rice-histogram").setAttribute("aria-label", note ? histogramLabel + " " + note : histogramLabel);
+    byId("iterative-trace").textContent = describeTrace(cutoffs);
     updateMask();
+  }
+
+  function describeTrace({ steps, score, iterative }) {
+    const shown = steps.length > 8 ? [...steps.slice(0, 2), "…", ...steps.slice(-2)] : steps;
+    const percent = 100 * score[iterative];
+    const relative = percent >= 99.5 && percent < 100 ? ">99%" : Math.round(percent) + "%";
+    return "Iterative steps: " + shown.join(" → ") + " (" + steps.length +
+      (steps.length === 1 ? " estimate). " : " estimates). ") + "At " + iterative +
+      ", Otsu’s score is " + relative + " of its best.";
   }
 
   function updateMask() {

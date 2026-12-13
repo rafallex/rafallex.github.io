@@ -69,7 +69,7 @@ function findCutoffs({ histogram, foreground }) {
   const positives = foreground.reduce((sum, count) => sum + count, 0);
   let below = 0, intensity = 0, missed = 0;
   let otsu = 0, best = 0, maxVariance = -1, maxOverlap = -1;
-  const midpoints = [];
+  const midpoints = [], variances = [];
   for (let t = 0; t < 256; t++) {
     below += histogram[t];
     intensity += t * histogram[t];
@@ -80,6 +80,7 @@ function findCutoffs({ histogram, foreground }) {
       const highMean = (total - intensity) / above;
       midpoints[t] = (lowMean + highMean) / 2;
       const variance = (below / n) * (above / n) * (lowMean - highMean) ** 2;
+      variances[t] = variance;
       if (variance > maxVariance) {
         maxVariance = variance;
         otsu = t;
@@ -95,12 +96,18 @@ function findCutoffs({ histogram, foreground }) {
     }
   }
 
+  // Otsu's score for each cutoff, relative to the best one (0 where one side is empty).
+  const score = Array.from({ length: 256 }, (_, t) =>
+    variances[t] === undefined || maxVariance <= 0 ? 0 : variances[t] / maxVariance);
+
   let iterative = Math.floor(total / n + .2);
+  const steps = [iterative];
   // A fractional threshold and its floor give identical masks on 8-bit pixels.
   while (midpoints[iterative] !== undefined) {
     const next = Math.floor(midpoints[iterative]);
     if (next === iterative) break;
     iterative = next;
+    steps.push(iterative);
   }
-  return { otsu, iterative, best };
+  return { otsu, iterative, best, score, steps };
 }

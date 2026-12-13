@@ -57,11 +57,20 @@ for (let light = 0; light <= 100; light++) {
       if (field.truth[i]) rice[value]++;
     });
     const expected = reference(all, rice);
-    assert.deepEqual({ ...model.findCutoffs(sample) }, expected, "Lighting " + light + ", correction " + corrected);
+    const label = "Lighting " + light + ", correction " + corrected;
+    const { otsu, iterative, best, score, steps } = model.findCutoffs(sample);
+    assert.deepEqual({ otsu, iterative, best }, expected, label);
+    // The trace must end where the iteration stopped, and the score must peak at Otsu's cutoff.
+    assert.ok(steps.length >= 1, label);
+    assert.equal(steps[steps.length - 1], iterative, label);
+    assert.equal(score.length, 256, label);
+    assert.equal(score[otsu], 1, label);
+    assert.ok(score.every(s => s >= 0 && s <= 1), label);
   }
 }
 
 // The default example deliberately gives the two methods different masks.
 const initial = model.lightRiceField(field, 58, false);
-assert.deepEqual({ ...model.findCutoffs(initial) }, { otsu: 133, iterative: 118, best: 137 });
+const { otsu, iterative, best } = model.findCutoffs(initial);
+assert.deepEqual({ otsu, iterative, best }, { otsu: 133, iterative: 118, best: 137 });
 console.log("Thresholding lab passed all 202 lighting and correction settings.");

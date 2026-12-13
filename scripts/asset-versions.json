@@ -100,16 +100,16 @@
     "v": "8"
   },
   "assets/threshold-lab.css": {
-    "sha256": "009d08bd83afc4d6455b27af83dac16d30198b98b7a22e875c6741a09ee1b0fc",
-    "v": "2"
+    "sha256": "a9c377cb63bbf652e1fe95aaa5d78993b8c5a97c9c2aecef482294b582150b37",
+    "v": "3"
   },
   "assets/threshold-lab.js": {
-    "sha256": "9ee03eb5ed32ec21fe41bd970d7ce6d767ddfd00aaeddfb818f823e343e5fcaa",
-    "v": "2"
+    "sha256": "d065ebdc60ce8a9d0bf85030b2040497ebe209c191fd367a446e80e3b4ee12dd",
+    "v": "3"
   },
   "assets/threshold-model.js": {
-    "sha256": "e916887c8b4d16c502f418f6f795403f0eb09bc2ad437050bf472c0b9f4f894b",
-    "v": "1"
+    "sha256": "07ede344b76f5f593b3c140a0a6a5a1ebe24009972626f84460d9b323e1aaba0",
+    "v": "2"
   },
   "secretary.js": {
     "sha256": "7a80cf87204ff8f937e927e793993778be783de972c599465653f0cb25b71f38",
