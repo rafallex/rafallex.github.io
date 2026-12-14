@@ -840,7 +840,7 @@ html:has(.site-search[open]) {
 
 .demo-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.85rem, 1.6vw, 1.35rem);
   margin: 0;
   padding: 0;
@@ -2710,6 +2710,17 @@ h2:hover > .heading-anchor, .heading-anchor:focus-visible {
   .case-aside {
     position: sticky;
     top: 6rem;
+  }
+}
+
+@media (36rem < width <= 66rem) {
+  .demo-list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .demo-list li:last-child:nth-child(odd) .demo-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
   }
 }
 

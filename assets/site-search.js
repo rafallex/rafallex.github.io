@@ -7,6 +7,7 @@
   const directory = [
     ["Microscopy lab", "Demo", "microscopy.html#microscopy-lab", "computer vision brightfield fluorescence cells training runs distillation"],
     ["Driving-video frame simulator", "Demo", "thesis.html#frame-simulator", "AI Sweden thesis computer vision filter storage budget selection"],
+    ["Track review", "Demo", "furhat-internship.html#track-review", "Furhat Robotics internship multi-object tracking computer vision annotation ID switch identities crossing"],
     ["Handwritten digit lab", "Demo", "mnist.html#digit-lab", "MNIST neural network CNN draw classifier digits machine learning"],
     ["Thresholding lab", "Demo", "classical-image-analysis.html#threshold-lab", "image segmentation computer vision rice Otsu iterative lighting histogram mask IoU"],
     ["Football pass danger explorer", "Demo", "football.html#pass-danger-explorer", "soccer player rankings StatsBomb"],

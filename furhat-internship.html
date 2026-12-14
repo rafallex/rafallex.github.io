@@ -29,119 +29,11 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=30">
-  <script defer src="assets/site-search.js?v=8"></script>
+  <link rel="stylesheet" href="style.css?v=31">
+  <script defer src="assets/site-search.js?v=9"></script>
+  <link rel="stylesheet" href="assets/track-review.css?v=1">
+  <script defer src="assets/track-review.js?v=2"></script>
   <style>
-    .track-example {
-      padding: clamp(.65rem, 2.4vw, 1.25rem);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-    }
-
-    .track-example .track-frames,
-    .track-annotation {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(.35rem, 1.6vw, .85rem);
-    }
-
-    .track-example .track-frames {
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .track-frames li {
-      --track-position: 24%;
-      min-width: 0;
-      color: var(--muted);
-      font-size: var(--step--1);
-      line-height: 1.3;
-    }
-
-    .track-frames li:nth-child(2) {
-      --track-position: 50%;
-    }
-
-    .track-frames li:nth-child(3) {
-      --track-position: 76%;
-    }
-
-    .track-frame-view {
-      position: relative;
-      height: clamp(4.5rem, 11vw, 8rem);
-      margin-block: .35rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper);
-    }
-
-    .track-frame-view::before {
-      position: absolute;
-      inset: auto 0 16%;
-      border-top: 1px solid var(--line);
-      content: "";
-    }
-
-    .track-detection {
-      position: absolute;
-      bottom: 17%;
-      left: var(--track-position);
-      width: clamp(1.9rem, 35%, 3.95rem);
-      height: 66%;
-      transform: translateX(-50%);
-      border: 1px solid var(--accent);
-    }
-
-    .track-detection::before,
-    .track-detection::after {
-      position: absolute;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      content: "";
-    }
-
-    .track-detection::before {
-      top: 16%;
-      left: 34%;
-      width: 32%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-    }
-
-    .track-detection::after {
-      bottom: 12%;
-      left: 16%;
-      width: 68%;
-      height: 40%;
-      border-radius: 80% 80% 2px 2px;
-    }
-
-    .track-example .track-id {
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .track-annotation {
-      margin-block: .6rem .8rem;
-    }
-
-    .track-annotation > div {
-      grid-column: 2 / -1;
-      padding-block-start: .45rem;
-      border-top: 1px solid var(--accent);
-      color: var(--muted);
-      font-size: var(--step--1);
-      line-height: 1.4;
-    }
-
-    .track-annotation strong {
-      display: block;
-      color: var(--ink);
-    }
-
     .internship-workflow {
       container-type: inline-size;
     }
@@ -198,7 +90,7 @@
       }
     }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attention and engagement for a social robot", "description": "Rafael Proença’s research internship at Furhat Robotics, June to December 2026: attention and engagement estimation from the robot’s own multimodal recordings.", "url": "https://rafallex.github.io/furhat-internship.html", "image": "https://rafallex.github.io/assets/og/furhat-internship.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-09", "dateModified": "2026-12-12"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attention and engagement for a social robot", "description": "Rafael Proença’s research internship at Furhat Robotics, June to December 2026: attention and engagement estimation from the robot’s own multimodal recordings.", "url": "https://rafallex.github.io/furhat-internship.html", "image": "https://rafallex.github.io/assets/og/furhat-internship.png?v=2", "author": {"@type": "Person", "@id": "https://rafallex.github.io/#person", "name": "Rafael Proença", "url": "https://rafallex.github.io/"}, "datePublished": "2026-12-09", "dateModified": "2026-12-14"}</script>
 </head>
 <body class="case-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -224,7 +116,8 @@
         <p class="case-deck">I worked on estimating attention and engagement from the recordings a social robot captures during interactions. I built annotation tooling so each label could be tied to the same person across frames.</p>
         <p class="case-status"><span class="case-status-dot" aria-hidden="true"></span>The internship’s recordings and results are private.</p>
         <div class="case-actions">
-          <a class="primary-link" href="#work">What I worked on</a>
+          <a class="primary-link" href="#track-review">Try track review</a>
+          <a href="#work">What I worked on</a>
           <a href="#related">Related projects</a>
           <a href="cv.html#cv-experience">CV</a>
         </div>
@@ -244,6 +137,59 @@
         </dl>
       </div>
     </section>
+    <section class="track-lab" id="track-review" aria-labelledby="review-title">
+      <div class="frame">
+        <h2 id="review-title">Track review</h2>
+        <p>Follow the orange jumper. Find the first frame where its ID changes from 07 to 12, then swap the IDs from that frame onwards.</p>
+        <div class="review-grid">
+          <div class="review-player">
+            <svg viewBox="0 0 800 400" role="img" aria-labelledby="frame-description" class="review-scene">
+              <title id="frame-description">The person in orange starts on the left with ID 07. The person in blue starts on the right with ID 12.</title>
+              <image href="assets/track-room.svg?v=1" width="800" height="400"/>
+              <image id="blue-person" href="assets/track-blue.svg?v=1" x="-126" width="252" height="378" transform="translate(610 65)"/>
+              <image id="orange-person" href="assets/track-orange.svg?v=1" x="-140" width="280" height="420" transform="translate(190 96)"/>
+              <g id="blue-box" transform="translate(610 65)">
+                <rect x="-78" y="-4" width="156" height="190"/>
+                <text y="-15">12</text>
+              </g>
+              <g id="orange-box" transform="translate(190 96)">
+                <rect x="-86" y="-4" width="172" height="204"/>
+                <text y="238">07</text>
+              </g>
+            </svg>
+            <div class="review-controls" hidden>
+              <button id="review-play" type="button">Play</button>
+              <input type="range" min="1" max="24" value="1" id="review-frame" aria-label="Frame" autocomplete="off">
+              <span id="review-count"></span>
+            </div>
+            <div class="review-steps" hidden>
+              <button id="review-back" type="button">← Previous frame</button>
+              <button id="review-next" type="button">Next frame →</button>
+            </div>
+          </div>
+          <div class="review-panel" hidden>
+            <h3>Who has each ID?</h3>
+            <dl>
+              <div><dt>Orange jumper</dt><dd id="orange-id"></dd></div>
+              <div><dt>Blue jacket</dt><dd id="blue-id"></dd></div>
+            </dl>
+            <button type="button" id="review-swap">Swap IDs from this frame</button>
+            <div class="review-feedback" role="status"></div>
+            <div id="review-timeline" hidden>
+              <p></p>
+              <div aria-hidden="true"></div>
+            </div>
+            <div class="review-tools">
+              <button type="button" id="review-hint">Show ID switch</button>
+              <button type="button" id="review-compare" hidden>View original</button>
+              <button type="button" id="review-reset">Reset</button>
+            </div>
+          </div>
+          <p id="review-fallback">ID 07 starts on the person in orange. If a tracker assigns that ID to the person in blue after they cross, a label tied to ID 07 follows the wrong person. Enable JavaScript to review the sequence.</p>
+        </div>
+        <p class="review-note">I made this synthetic example for the portfolio. The people and the tracking error are invented. It uses no internship recordings or model outputs.</p>
+      </div>
+    </section>
     <section class="case-content" aria-label="Case study and materials">
       <div class="frame case-grid">
         <article class="case-article">
@@ -253,33 +199,7 @@
           <h2 id="work">What I worked on <a class="heading-anchor" href="#work" aria-label="Link to section: What I worked on">#</a></h2>
           <p>I worked on collection, annotation and model training. I built the annotation tooling around a multi-object tracking pipeline, using BoT-SORT-ReID to link YOLOX detections across frames. The resulting tracks help annotators follow the same person across a recording and review labels in context.</p>
 
-          <figure class="case-figure track-example">
-            <ol class="track-frames" aria-label="Three illustrative frames" role="list">
-              <li>
-                <span>Frame 1</span>
-                <div class="track-frame-view" aria-hidden="true"><span class="track-detection"></span></div>
-                <strong class="track-id">Track 07</strong>
-              </li>
-              <li>
-                <span>Frame 2</span>
-                <div class="track-frame-view" aria-hidden="true"><span class="track-detection"></span></div>
-                <strong class="track-id">Track 07</strong>
-              </li>
-              <li>
-                <span>Frame 3</span>
-                <div class="track-frame-view" aria-hidden="true"><span class="track-detection"></span></div>
-                <strong class="track-id">Track 07</strong>
-              </li>
-            </ol>
-            <div class="track-annotation">
-              <div>
-                <span>Example annotation</span>
-                <strong>Looking toward the robot</strong>
-                <span>Track 07 · Frames 2–3</span>
-              </div>
-            </div>
-            <figcaption>Illustrative example. The person moves from left to right and keeps the same track ID.</figcaption>
-          </figure>
+          <p>Imagine a reviewer marks a stretch of video where one person looks towards the robot. If the track changes hands halfway through, the timestamps can be right while the label ends up on the wrong person. Reviewing the frames on both sides of a crossing helps catch that mistake.</p>
 
           <figure class="case-figure internship-workflow" aria-labelledby="internship-workflow-title">
             <figcaption id="internship-workflow-title">Internship workflow</figcaption>

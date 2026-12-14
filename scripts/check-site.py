@@ -27,7 +27,6 @@ REVIEW_BY = re.compile(r"<!-- review-by (\d{4}-\d{2}-\d{2}): (.*?) -->")
 # Headings in these containers on case pages need an id so sections can be linked.
 CASE_CONTAINERS = {"case-article", "case-aside"}
 MANIFEST_NAME = "scripts/asset-versions.json"
-MANIFEST = Path(__file__).resolve().parent / "asset-versions.json"
 # <link> types the browser loads by itself; with <script src> they must stay on this site.
 DEPENDENCY_RELS = {"stylesheet", "preload", "modulepreload", "icon", "apple-touch-icon"}
 # Twitter tags that must repeat their Open Graph twin when both are present.
@@ -61,6 +60,15 @@ def srcset_urls(value):
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.doctype = False
+        self.lang = ""
+        self.utf8 = False
+        self.in_head = False
+        self.in_title = False
+        self.titles = []
+        self.landmarks = {"main": 0, "h1": 0}
+        self.id_references = []
+        self.images = []
         self.fragments = set()
         self.references = []
         self.canonicals = []
@@ -85,9 +93,31 @@ class Page(HTMLParser):
         self.styles = []
         self.in_style = False
 
+    def handle_decl(self, decl):
+        if decl.lower().split() == ["doctype", "html"]:
+            self.doctype = True
+
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         line, _ = self.getpos()
+        if tag == "html":
+            self.lang = (attrs.get("lang") or "").strip()
+        if tag == "head":
+            self.in_head = True
+        if tag == "meta" and self.in_head and (attrs.get("charset") or "").lower() == "utf-8":
+            self.utf8 = True
+        if tag == "title" and self.in_head:
+            self.titles.append("")
+            self.in_title = True
+        if tag in self.landmarks:
+            self.landmarks[tag] += 1
+        if tag == "img":
+            self.images.append((line, attrs))
+        for key in ("aria-labelledby", "aria-describedby", "aria-controls"):
+            for value in (attrs.get(key) or "").split():
+                self.id_references.append((line, key, value))
+        if tag == "label" and attrs.get("for"):
+            self.id_references.append((line, "for", attrs["for"]))
         if attrs.get("id"):
             self.fragments.add(attrs["id"])
             self.ids.append((line, attrs["id"]))
@@ -147,6 +177,10 @@ class Page(HTMLParser):
             self.heading["anchors"].append(attrs.get("href"))
 
     def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "title":
+            self.in_title = False
         if tag == "script":
             self.in_json_ld = False
         if tag == "style":
@@ -159,6 +193,8 @@ class Page(HTMLParser):
                 self.case_stack.pop()
 
     def handle_data(self, data):
+        if self.in_title:
+            self.titles[-1] += data
         if self.in_json_ld:
             self.json_ld[-1]["text"] += data
         if self.in_style:
@@ -228,8 +264,10 @@ def reference_version(reference):
 
 
 def file_hash(path):
-    # Hash with LF line endings so a CRLF checkout on Windows gives the same value.
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    data = path.read_bytes()
+    if path.suffix.lower() in {".js", ".css", ".svg", ".webmanifest"}:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def check_asset_versions(root, pages, issues, update=False):
@@ -267,12 +305,15 @@ def check_asset_versions(root, pages, issues, update=False):
 
 
 def check_manifest(root, versions, issues, update):
-    # scripts/asset-versions.json records each versioned script and stylesheet
+    manifest_path = root / MANIFEST_NAME
+    # scripts/asset-versions.json records each versioned asset
     # with its ?v= and a hash of its contents. A file whose hash changed while
     # its ?v= stayed the same would be served stale from caches.
     current = {}
     for path, seen in versions.items():
-        if not path.endswith((".js", ".css")) or len(seen) != 1 or None in seen:
+        if not path.endswith((".js", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".pdf", ".webmanifest", ".woff2")):
+            continue
+        if len(seen) != 1 or None in seen:
             continue
         if not (root / path).is_file():
             continue
@@ -280,7 +321,7 @@ def check_manifest(root, versions, issues, update):
         pages = len({place.rsplit(":", 1)[0] for place in places})
         current[path] = (version, file_hash(root / path), pages)
     try:
-        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         manifest = {}
         if not update:
@@ -316,10 +357,10 @@ def check_manifest(root, versions, issues, update):
         return False
     data = {path: {"v": version, "sha256": digest} for path, (version, digest, _) in current.items()}
     text = json.dumps(data, indent=2, sort_keys=True) + "\n"
-    if MANIFEST.exists() and MANIFEST.read_text(encoding="utf-8") == text:
+    if manifest_path.exists() and manifest_path.read_text(encoding="utf-8") == text:
         print(f"{MANIFEST_NAME} is already current ({len(data)} files).")
     else:
-        MANIFEST.write_bytes(text.encode("utf-8"))
+        manifest_path.write_bytes(text.encode("utf-8"))
         print(f"Updated {MANIFEST_NAME} ({len(data)} files).")
     return True
 
@@ -415,6 +456,32 @@ def check_sitemap(root, canonical_urls, issues):
     for url in sorted(seen - canonical_urls):
         issues.append(f"sitemap.xml: no indexable page for {url}")
     return lastmods
+
+
+def check_html(source, page, issues):
+    if not page.doctype:
+        issues.append(f"{source}: missing HTML5 doctype")
+    if not page.lang:
+        issues.append(f"{source}: missing html lang")
+    if not page.utf8:
+        issues.append(f"{source}: missing UTF-8 charset")
+    if "viewport" not in page.meta:
+        issues.append(f"{source}: missing viewport")
+    if len(page.titles) != 1 or not page.titles[0].strip():
+        issues.append(f"{source}: expected one nonempty title in head")
+    for tag, count in page.landmarks.items():
+        if count != 1:
+            issues.append(f"{source}: expected one {tag}, found {count}")
+    ids = {value for _, value in page.ids}
+    for line, key, target in page.id_references:
+        if target not in ids:
+            issues.append(f"{source}:{line}: {key} references missing id {target!r}")
+    for line, attrs in page.images:
+        if "alt" not in attrs:
+            issues.append(f"{source}:{line}: img needs alt (empty for decorative images)")
+        for axis in ("width", "height"):
+            if not re.fullmatch(r"0*[1-9][0-9]*", attrs.get(axis) or ""):
+                issues.append(f"{source}:{line}: img needs a positive integer {axis}")
 
 
 def check_head(source, page, issues):
@@ -823,6 +890,7 @@ def check_site(root, update_versions=False):
     valid_queries = query_values(root, pages)
     for source, page in pages.items():
         canonical = page_url(source)
+        check_html(source, page, issues)
         check_head(source, page, issues)
         check_ids(source, page, issues)
         json_ld[source] = parse_json_ld(source, page, issues)

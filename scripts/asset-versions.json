@@ -3,13 +3,61 @@
     "sha256": "8f69fac7d2dd750f0de9c8d942e583c6274d9f06545b2aa9a10b677f8f5f2670",
     "v": "11"
   },
+  "assets/Rafael_Proenca_CV.pdf": {
+    "sha256": "352dce6a3ecec39493c7a029d7fca2d71dbb458b8fa30d9820ac3e92984ee313",
+    "v": "23"
+  },
+  "assets/aang-turn-loop.svg": {
+    "sha256": "907460813786b8337aa75cd97095a38d2d03338b8c523e505ebea2be12d4589e",
+    "v": "2"
+  },
+  "assets/apple-touch-icon.png": {
+    "sha256": "ee6bba060366bc743649f07bdc6862b28f5f0f50e1c2402fb8bce2f12763a2b9",
+    "v": "2"
+  },
   "assets/case-nav.js": {
     "sha256": "65f7155928c0c564cb6322a496609dd7cd75ce6630262760d2e35cd9c09b53df",
+    "v": "2"
+  },
+  "assets/content-safety-flow.svg": {
+    "sha256": "dada35e169cab3ae66154731a1ff53aacc083184797db2d07ff00b0d63e65258",
     "v": "2"
   },
   "assets/debugging-cases.js": {
     "sha256": "f414672171fa30ace327d266e15913d978de565ca952e4ce0e32ff1ae1551807",
     "v": "6"
+  },
+  "assets/demo-previews/debugging.webp": {
+    "sha256": "dd581acc99022310595d3cdc28d78ceadacf71b3850a8c668c06f94953aee297",
+    "v": "2"
+  },
+  "assets/demo-previews/digits.webp": {
+    "sha256": "6e8e0a17d5bf0c054ccf9a6c45493e31786772070ee03e03b66d82cef3f850d1",
+    "v": "2"
+  },
+  "assets/demo-previews/football.webp": {
+    "sha256": "f089253d3b7b16767c79df6ab7949c6ff08bed36424d5bc7b5d46bfd47460918",
+    "v": "2"
+  },
+  "assets/demo-previews/frame-selection.webp": {
+    "sha256": "4919401a03f5033eb10957dd0b447f95c710d657118ac58562097b43f9242147",
+    "v": "2"
+  },
+  "assets/demo-previews/microscopy.webp": {
+    "sha256": "70b3805bec8c768de5b577746312d07927ed9d16513a34d9e234b5e4f77f0df8",
+    "v": "2"
+  },
+  "assets/demo-previews/stopping.webp": {
+    "sha256": "0139345b2256444267ffed502d24ed906d9fb7cf2ec6683aec21c5ad1bf7097f",
+    "v": "2"
+  },
+  "assets/demo-previews/threshold.webp": {
+    "sha256": "0d119da738096310c9f6ae4591aa0298b0c829c530f54dba7794beb1be41bd9d",
+    "v": "1"
+  },
+  "assets/demo-previews/track-review.webp": {
+    "sha256": "ef7c2a08f16901166449c915b1a00be82cc785e97d8272d7df68c2ac4b4f1906",
+    "v": "1"
   },
   "assets/digit-lab.css": {
     "sha256": "5b58370b75d5205261b55394b239ffae53849ccc1b7fb0080ebcbb9c4f9d7af8",
@@ -63,6 +111,14 @@
     "sha256": "79d3902b65708b4ddbe305fcaf35ab0a0bf40154f7d4e0209c78447c6b6e0f3a",
     "v": "3"
   },
+  "assets/icon-32.png": {
+    "sha256": "89618a608bc88cef60349fd58a696529f998729da6b82600013b77e89304beec",
+    "v": "2"
+  },
+  "assets/icon.svg": {
+    "sha256": "8766a8abe70997c5434b1b48e554304808167131752c8723b626ea1a4d0aeab9",
+    "v": "2"
+  },
   "assets/llm-confusion.js": {
     "sha256": "eb5cb84bf9d6b51b2af57f79a8401f8a9003e5c38e9652a32de901b477bf7aae",
     "v": "1"
@@ -91,13 +147,125 @@
     "sha256": "b90c54ed7c515531d00ce79b29975c22c6f6ee982ad8c73462d95bbab78d9f8a",
     "v": "3"
   },
+  "assets/og/aang.png": {
+    "sha256": "2b334eadcead6681f140b4101afc0af0b51ce5c49007ada2d07fb67fbe28d555",
+    "v": "2"
+  },
+  "assets/og/classical-image-analysis.png": {
+    "sha256": "bb1a098bfc4e57f6ef0eb4f50fac6a513443bc8734ce232f173af97467d8788b",
+    "v": "1"
+  },
+  "assets/og/content-safety.png": {
+    "sha256": "1d413498d23a9e56ea340da84d96c1e7bbc62827343c4aa848f258edf4c28581",
+    "v": "2"
+  },
+  "assets/og/cv.png": {
+    "sha256": "f2b0553a8db397551883233157fdfa00db77473c1c1c1c4d8f6951969d96ca74",
+    "v": "2"
+  },
+  "assets/og/football.png": {
+    "sha256": "946dc29e2179dc4593137f7023a6129b86748bfe489aebfcc97ee9c9c16f64a3",
+    "v": "2"
+  },
+  "assets/og/furhat-internship.png": {
+    "sha256": "902027c1ee9960298234eb39abd2aec9bac7783d7dae72e8943ad46b4767c354",
+    "v": "2"
+  },
+  "assets/og/furhat-wellbeing.png": {
+    "sha256": "a6e8ce1df75a745c715972a465ea3d6cb505d9be13715fc58de2e08edd036822",
+    "v": "2"
+  },
+  "assets/og/furhat.png": {
+    "sha256": "4cd178f668f17895c4a85a1ca4bc843a78d198b63e0e90163e90882132a809d1",
+    "v": "2"
+  },
+  "assets/og/llm-trustworthiness.png": {
+    "sha256": "e7aad91130defa8d358767ec4b6f41c6979dddf6c9b97bb5e4939f91d29b3343",
+    "v": "2"
+  },
+  "assets/og/microscopy.png": {
+    "sha256": "fd21bb209648c5f2055b9d732ca98203631477ebb2b0d2b2f4b24e2c3f18bce0",
+    "v": "2"
+  },
+  "assets/og/mnist.png": {
+    "sha256": "7b2864f862876dcdeab0213b2acf735f9c30ebabbe93a87e7d45a18db4ed8874",
+    "v": "2"
+  },
+  "assets/og/model-debugging.png": {
+    "sha256": "80426a0639e8a56851616d5b7470f3c16a84c199583e31e3764ee161f588ee2a",
+    "v": "3"
+  },
+  "assets/og/radiology.png": {
+    "sha256": "d58374d5482beed895f83f13fdfce765ece98905a1453690086ca8e4908f2b1a",
+    "v": "2"
+  },
+  "assets/og/results.png": {
+    "sha256": "45c6cd5afaff2b13e416f80b9a292d3c204c5ef4c8ec350c5d6a445aa75fd8bb",
+    "v": "2"
+  },
+  "assets/og/secretary-problem.png": {
+    "sha256": "a8946d1f8c211fe3726a9b1bdaf23b16cdd8e4654412cdd74f7ad504b238b427",
+    "v": "2"
+  },
+  "assets/og/thesis.png": {
+    "sha256": "cea6bf5478565563da335a62c12ebde2f70b269cfd8609b41715eabb530aebfb",
+    "v": "2"
+  },
+  "assets/og/time-to-detection.png": {
+    "sha256": "aa5ed37ded5fbc5b5a65c431a97c6b3221f89a511bb2e8796d9f8e29c58f9636",
+    "v": "2"
+  },
+  "assets/project-figures/football-precision-recall-dark.webp": {
+    "sha256": "9f4051fbd5cf55f0840e91e2de4639808b945684e156a319921441eec8dacae3",
+    "v": "2"
+  },
+  "assets/project-figures/football-precision-recall.webp": {
+    "sha256": "e349def36c9ffc66a973832bf0c1d5cb45b418508944f564dd00ae1a1cbf734b",
+    "v": "2"
+  },
+  "assets/project-figures/furhat-confusion-dark.webp": {
+    "sha256": "9425f19538f1ee5ebb153aa0cc8af22aff1caae1a8aa46fd62e73e4b0df11268",
+    "v": "2"
+  },
+  "assets/project-figures/furhat-confusion.webp": {
+    "sha256": "ef11e2a1c33b36e81ec64139bf3d0efb10d9bf14ce5e58d4f3e925e49994ffa7",
+    "v": "2"
+  },
+  "assets/project-figures/microscopy-leaderboard-dark.webp": {
+    "sha256": "3e1bfe02b60d2138136565392698c5e0ecfecf375cc6cf2fea38bb3eebfb3e72",
+    "v": "2"
+  },
+  "assets/project-figures/microscopy-leaderboard.webp": {
+    "sha256": "52c792a998381905ff82fa57b81ed667bf75790a0ef01b1f9136485ee1688433",
+    "v": "2"
+  },
+  "assets/project-figures/stopping-threshold-dark.webp": {
+    "sha256": "b45c7a48474cab101c3b4372d57d21465161451583548db3d969534954556210",
+    "v": "2"
+  },
+  "assets/project-figures/stopping-threshold.webp": {
+    "sha256": "0f31bd1963034e50428c51e986686a4d8c691f4b91707e3196f30190c183963e",
+    "v": "2"
+  },
+  "assets/radiology/reviewed-contour.webp": {
+    "sha256": "5ebb43e146973a2a40ca220ad859f9d4d07071398e0388f7bc790645c66bbbc9",
+    "v": "2"
+  },
   "assets/results.css": {
     "sha256": "00c181f41d290ea2df5a5adc353b6e7274df9f9cf74182c6bffcec6df3d4cfe5",
     "v": "1"
   },
   "assets/site-search.js": {
-    "sha256": "8cb7b057225a649891a3a33c65d180f8262e0920fc4391109b85c6f5f23a556b",
-    "v": "8"
+    "sha256": "c96871e918f22b55bc150c148acd101545ad418c72aa0e54d8301bbd6c21e8f8",
+    "v": "9"
+  },
+  "assets/social-preview.png": {
+    "sha256": "4781b77bc4426ac6852d4e487404f9825ad48facdc0a304c6e99bfefacf2fd89",
+    "v": "2"
+  },
+  "assets/thesis-loop.svg": {
+    "sha256": "0f9712fc69900a64a52c16f1c747dccbf50c1d1b5f1024bc6eb6a7282dfb754b",
+    "v": "2"
   },
   "assets/threshold-lab.css": {
     "sha256": "a9c377cb63bbf652e1fe95aaa5d78993b8c5a97c9c2aecef482294b582150b37",
@@ -111,12 +279,40 @@
     "sha256": "07ede344b76f5f593b3c140a0a6a5a1ebe24009972626f84460d9b323e1aaba0",
     "v": "2"
   },
+  "assets/track-blue.svg": {
+    "sha256": "bc55db3b38ce5d2c6233895750cb33ad797870556fd63e4fce4b8cc8b93fdf7b",
+    "v": "1"
+  },
+  "assets/track-orange.svg": {
+    "sha256": "5fe6ca95b8fadec6bfb44e53c0ea1eaf577981d905b6984d469809c789e1a353",
+    "v": "1"
+  },
+  "assets/track-review.css": {
+    "sha256": "220003996d303a067487932f9dc723e6f508d0eb0d895b9a58c5a4c4b47af412",
+    "v": "1"
+  },
+  "assets/track-review.js": {
+    "sha256": "3850863c444521df415dccd8608a42d8c4febe23fe993d274634fc19c05a6899",
+    "v": "2"
+  },
+  "assets/track-room.svg": {
+    "sha256": "49e5a7636a45a6ba14dd9000eebeb006ee9ff1905d87dcf886ba720e5d06ef7e",
+    "v": "1"
+  },
+  "assets/ttd-growth-rates.webp": {
+    "sha256": "42f881627382bf739dc4b4171ae7b5ed39dfa49afaa95b064d9c740abd2f1aa1",
+    "v": "2"
+  },
   "secretary.js": {
     "sha256": "7a80cf87204ff8f937e927e793993778be783de972c599465653f0cb25b71f38",
     "v": "5"
   },
+  "site.webmanifest": {
+    "sha256": "b5c49abdf89b71efdfc1a8f4fa67baa0090a69595de843c1d0112c83298c6a24",
+    "v": "2"
+  },
   "style.css": {
-    "sha256": "cd5a9e3242f46c5e9402ec3488ab52f5ee925bbbe0a24903b1693fdc692b9db3",
-    "v": "30"
+    "sha256": "67b57c591259fa4b734dc61ba21731f6add810da780cb3d6b2fa525c7e38c9f4",
+    "v": "31"
   }
 }

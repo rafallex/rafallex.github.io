@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 420">
+  <title>Person in an orange jumper</title>
+  <defs>
+    <linearGradient id="knit" x2="1" y2=".5">
+      <stop stop-color="#f8a15c"/><stop offset=".52" stop-color="#d86435"/><stop offset="1" stop-color="#ab4025"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".95" y2=".4">
+      <stop stop-color="#ad5f41"/><stop offset="1" stop-color="#e79d72"/>
+    </linearGradient>
+    <pattern id="rib" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path d="M2 0v9" stroke="#632213" opacity=".23" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#342b30" d="M66 110C48 70 74 31 130 34c51 1 77 23 73 79l-6 69H95z"/>
+  <path fill="#29262c" d="M92 75C59 85 43 53 53 33Q66 9 86 13q18-20 41 2 28 23-5 53Z"/>
+  <g fill="none" stroke="#554047" stroke-width="4" stroke-linecap="round">
+    <path d="M62 50Q64 23 96 21M73 56Q72 38 86 32M87 61Q97 30 120 33"/>
+  </g>
+  <path fill="none" stroke="#33272c" stroke-width="2" d="M52 53Q38 21 78 21M80 20Q97-9 118 9"/>
+  <path fill="#b36748" d="M106 131h62l12 82-80 17-11-18q22-10 17-81"/>
+  <path fill="#87432e" d="M107 141l62 10 3 27-65 17z"/>
+  <path fill="url(#skin)" d="M89 93c-1-26 26-46 60-43 33 3 49 25 48 53l2 21c-1 35-20 58-43 56-23-2-50-19-58-47Z"/>
+  <path fill="#36282b" d="M83 125Q55 95 80 61q22-33 77-24 47 7 47 65-32-14-42-43-14 40-55 43l-6 34Z"/>
+  <path fill="#261f25" d="M70 84c4 27 2 60 17 75l18 11-2-49-9-27z"/>
+  <path fill="none" stroke="#594147" stroke-width="3" stroke-linecap="round" d="M83 83Q88 54 134 46M97 86Q132 81 146 55M116 88Q137 82 149 64M171 50Q176 66 192 76"/>
+  <path fill="#c67b55" d="M106 117C87 96 77 123 94 137q7 6 13-1Z"/>
+  <path fill="none" stroke="#8c472e" stroke-width="3" stroke-linecap="round" d="M93 121q8-1 8 9"/>
+  <ellipse cx="99" cy="148" rx="8" ry="12" stroke="#f8d182" fill="none" stroke-width="3"/>
+  <g fill="none" stroke="#422b2a" stroke-linecap="round">
+    <path d="M121 105q9-6 22-1m27-2q8-4 18 2" stroke-width="4"/>
+    <path d="M120 116q12-8 22-1M171 114q8-6 17 1" stroke-width="2.6"/>
+  </g>
+  <g fill="#292126">
+    <ellipse cx="134" cy="117" rx="3.9" ry="5.3"/>
+    <ellipse cx="181" cy="116" rx="3.7" ry="5.1"/>
+  </g>
+  <path fill="#9e5035" d="m160 112 8 24-13 1 7-4z"/>
+  <path fill="#a64038" d="M141 148q10-2 15-1l6-1 11 1q-15 17-32 1"/>
+  <path fill="none" stroke="#662e27" stroke-linecap="round" stroke-width="2" d="M141 147q15 6 32-1"/>
+  <ellipse cx="128" cy="134" rx="10" ry="6" fill="#c35137" opacity=".38"/>
+  <path fill="url(#knit)" d="M96 197q29 23 81-3l50 26q29 13 36 58l16 142H3l12-137q4-49 37-64Z"/>
+  <path fill="#8a371f" opacity=".42" d="M92 207q23 34 85 19l17-18-28-7-45 3zM214 265q14 86 0 155h36q-25-57-36-155"/>
+  <path fill="#f3a05e" opacity=".88" d="M57 222q-33 19-33 80l-7 118h31l13-146 13-51z"/>
+  <path fill="#bb4c29" d="M93 179q33 20 85-1l6 37q-48 21-93-4z"/>
+  <path fill="url(#rib)" d="M93 179q33 20 85-1l6 37q-48 21-93-4z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#f9b578" stroke-width="2.5" d="M96 182q32 18 80-1M52 225q30 10 23 48"/>
+    <path stroke="#983d26" stroke-width="3" d="M222 226q-25 43-9 99M60 282q-10 62-4 120"/>
+    <path stroke="#ffdaa0" stroke-width="2.4" d="M84 206q66 162 106-7"/>
+  </g>
+  <circle cx="142" cy="283" r="8" fill="#ffce7e"/>
+  <circle cx="142" cy="283" r="4" fill="#f3ac52"/>
+</svg>

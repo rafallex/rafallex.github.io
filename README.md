@@ -20,6 +20,9 @@ python scripts/check-site.py
 
 Runs offline with Python 3.9 or later and only the standard library. It fails on:
 
+- missing HTML5 doctype, page language, UTF-8 charset or viewport, or a page without exactly one nonempty document title, one main and one h1
+- missing IDs referenced by labels, aria-labelledby, aria-describedby or aria-controls
+- images without alt text (empty is fine for decorative images) or positive integer width and height
 - broken local links, images and anchors (with exact file-name case, as GitHub Pages is case-sensitive)
 - missing head tags: description, Open Graph and Twitter tags, canonical, icon, apple-touch-icon and manifest links, and exactly one JSON-LD block that parses
 - canonical and `og:url` that don't match the page URL
@@ -27,7 +30,7 @@ Runs offline with Python 3.9 or later and only the standard library. It fails on
 - sitemap entries that are missing, duplicated or point to no indexable page
 - local scripts and stylesheets without a `?v=` version
 - any local file (script, stylesheet, image, share card) referenced with different `?v=` values, where no version counts as a value
-- a script or stylesheet whose contents changed while its `?v=` stayed the same (see below)
+- a versioned asset whose contents changed while its `?v=` stayed the same (see below)
 - search entries in `assets/site-search.js` that point to a missing page or anchor
 - archive cards (`.project-card`) without a `data-id`, or two cards with the same one (the ids are used in `?shortlist=a,b,c` links)
 - broken local links in the `url:` fields of `assets/debugging-cases.js`, which the HTML parser never sees
@@ -41,7 +44,7 @@ Runs offline with Python 3.9 or later and only the standard library. It fails on
 
 It warns, without failing, when a JSON-LD `dateModified` differs from the sitemap `lastmod`, when a sitemap page has no search entry, and when a review-by date has passed.
 
-`scripts/asset-versions.json` records every versioned script and stylesheet with its `?v=` and a SHA-256 of its contents (line endings normalised to LF). If a file's hash changes but the pages still load the recorded version, the check fails and says to bump `?v=`. Once the pages carry the new version, run
+`scripts/asset-versions.json` records versioned scripts, stylesheets, images, fonts, PDFs and the web manifest with their `?v=` and SHA-256 hashes. Text files use LF line endings for hashing. Binary files are hashed byte for byte. If a file's hash changes but the pages still load the recorded version, the check fails and says to bump `?v=`. Once the pages carry the new version, run
 
 ```
 python scripts/check-site.py --update-versions
@@ -54,6 +57,8 @@ python scripts/render-og.py --check
 ```
 
 Needs Pillow. Renders every share card in memory and compares it with the PNG in `assets/og/`; it exits 1 and names any card that is stale because a title, h1 or deck changed. It writes nothing.
+
+Run `python scripts/test-check-site.py` to test the markup checks and binary version handling against temporary fixtures.
 
 ### Thresholding lab
 

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <title>Illustrated room overlooking a waterfront</title>
+  <defs>
+    <linearGradient id="wall" x2="1" y2=".6">
+      <stop stop-color="#f6eee0"/><stop offset="1" stop-color="#d8d1c1"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#afcdd4"/><stop offset=".65" stop-color="#f3e5ca"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#a8c3c4"/><stop offset="1" stop-color="#78999c"/>
+    </linearGradient>
+    <pattern id="windows" width="17" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#647b7e" d="M4 3h7v11H4z"/>
+      <path stroke="#bcc3b9" d="M4 8h7"/>
+    </pattern>
+    <g id="house">
+      <path fill="currentColor" d="M0 0h83v88H0z"/>
+      <path fill="#697575" d="M-3 0 9-17h65L86 0zM54-15v-10h8v10"/>
+      <path fill="url(#windows)" opacity=".73" d="M0 0h83v78H0z"/>
+      <path stroke="#fff4dd" stroke-width="3" d="M0 2h82"/>
+    </g>
+    <path id="leaf" d="M0 0Q-7-26 8-47Q17-62 40-63Q43-32 31-20Q24-12 0 0"/>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h800v400H0z"/>
+  <path fill="#44676b" opacity=".14" d="M0 0h117v310L0 375zM584 0h51v321l-51-23z"/>
+  <path fill="url(#sky)" d="M101 0h508v294H101z"/>
+  <path fill="#fcf5e6" opacity=".7" d="M195 74q8-11 38-11 24-19 53 5 35 1 36 6zM373 105q9-10 34-7 12-24 48-5 36-4 44 12z"/>
+  <path fill="#94aca9" d="M101 189q93-41 142-18c53 25 86-47 169-10q49 16 93-4t105 3v74H101z"/>
+  <g fill="#728c8e">
+    <path d="M400 190v-57h9l5-44 4 44h8v55M404 133l10-17 10 17zM372 185v-22l13-18h40l15 18v22"/>
+    <path d="M483 182v-35h42v35m-84 0v-22h40v22M249 180v-32h33v39z"/>
+  </g>
+  <g opacity=".86">
+    <use href="#house" x="98" y="146" color="#bbc5be"/>
+    <use href="#house" x="182" y="158" color="#dfb090"/>
+    <use href="#house" x="266" y="173" color="#e2c699"/>
+    <use href="#house" x="350" y="187" color="#d5cdc0"/>
+    <use href="#house" x="434" y="178" color="#c59680"/>
+    <use href="#house" x="518" y="153" color="#e9d1ad"/>
+  </g>
+  <path fill="#657f7f" d="M100 217h510v16H100z"/>
+  <path fill="url(#water)" d="M100 226h510v73H100z"/>
+  <path stroke="#d8e2d9" stroke-width="2.5" opacity=".8" d="M149 237h48m39 12h72m-43 10h13m40-20h35m-33 33h73m-11-19h55m-14-14h26m43 15h64m-50 13h12"/>
+  <path fill="#f3eee1" d="M366 244h46l-6 7h-33zM389 241v-32l-17 32zM392 241h16l-16-26z"/>
+  <path fill="#fffdf3" opacity=".18" d="M106 0h502v296H106z"/>
+  <path fill="#475f5d" d="M97 0h12v295H97zM269 0h10v295h-10zM460 0h10v295h-10zM598 0h13v295h-13zM100 283h505v13H100z"/>
+  <path stroke="#f8efdc" stroke-width="3" d="M109 0v284M279 0v284M470 0v284M611 0v294"/>
+  <path fill="#faf7e9" d="M85 294h543v10H85z"/>
+  <path fill="#485d5b" opacity=".16" d="M85 304h543l-39 17H85z"/>
+  <path fill="#fff9e3" opacity=".45" d="M256 305h323L387 400H30z"/>
+  <g transform="translate(658 42)">
+    <path fill="#4a463d" d="M0 0h113v152H0z"/>
+    <path fill="#fbf6e8" d="M4 4h105v144H4z"/>
+    <path fill="#d5ddd1" d="M14 15h85v122H14z"/>
+    <circle cx="55" cy="58" r="26" fill="#ca704d"/>
+    <path fill="#728a79" d="M14 114Q37 79 99 75v62H14z"/>
+    <path fill="#344d4a" d="M14 91q52 8 85 46H14z"/>
+  </g>
+  <path fill="#93745b" d="M611 302h189v98H611z"/>
+  <path fill="#634d43" d="M623 312h177v88H623z"/>
+  <path fill="#cca584" d="M602 290h198v13H602z"/>
+  <path fill="#d8cbb1" d="M668 274h98v16h-98z"/>
+  <path fill="#637576" d="M677 261h90v13h-90z"/>
+  <path fill="#a7674e" d="M668 248h82v13h-82z"/>
+  <g transform="translate(46 342)">
+    <path fill="none" stroke="#43594c" stroke-width="3" d="M4-4Q8-102-35-198M4-4Q-4-85 20-228M6-4Q15-76 42-144"/>
+    <g fill="#4a7365">
+      <use href="#leaf" transform="translate(13 -170) rotate(-23)"/>
+      <use href="#leaf" transform="translate(32 -99) rotate(21)"/>
+      <use href="#leaf" transform="translate(-13 -108) rotate(-90)"/>
+      <use href="#leaf" transform="translate(10 -72) rotate(-7)"/>
+    </g>
+    <g fill="#2f534d">
+      <use href="#leaf" transform="translate(-25 -163) rotate(-65)"/>
+      <use href="#leaf" transform="translate(6 -111) rotate(-41)"/>
+      <use href="#leaf" transform="translate(20 -63) rotate(50)"/>
+      <use href="#leaf" transform="translate(0 -35) rotate(-95)"/>
+    </g>
+    <path fill="#b98364" d="M-41-15h91L39 66h-66z"/>
+    <path fill="#ddb497" d="M-44-20h96v16h-96z"/>
+  </g>
+</svg>
